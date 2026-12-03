@@ -1,7 +1,78 @@
 {
   "schema": "perf-ab/history-v1",
-  "updatedAt": "2026-12-03T14:38:16.611Z",
+  "updatedAt": "2026-12-03T14:45:12.613Z",
   "runs": [
+    {
+      "id": "47129759816-1",
+      "name": null,
+      "config": null,
+      "createdAt": "2026-12-03T14:42:27.000Z",
+      "finishedAt": "2026-12-03T14:44:58.000Z",
+      "status": "ok",
+      "conclusion": "success",
+      "url": "https://main--da-bacom--adobecom.aem.live/resources/holiday-shopping-report",
+      "profileKey": "lh13.6.0-mobile-devtools-rtt150-tput1638.4-lat562.5-down1474.56-up675-cpu4-412x823@1.75-mobile",
+      "profile": {
+        "name": "Lighthouse mobile, DevTools throttling (Slow 4G, Moto G Power)",
+        "lighthouseVersion": "13.6.0",
+        "chromeVersion": null,
+        "formFactor": "mobile",
+        "throttlingMethod": "devtools",
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.56,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4,
+        "maxWaitForLoad": null,
+        "width": 412,
+        "height": 823,
+        "deviceScaleFactor": 1.75
+      },
+      "egress": {
+        "country": "US",
+        "verified": true,
+        "documentGeo": "unavailable"
+      },
+      "samples": {
+        "requested": 5,
+        "before": 5,
+        "after": 5,
+        "pairs": 5,
+        "rejected": 0
+      },
+      "medians": {
+        "before": {
+          "performance": 73,
+          "FCP": 3704.324,
+          "LCP": 3704.324,
+          "SI": 4651,
+          "TBT": 346.755000000001,
+          "CLS": 0
+        },
+        "after": {
+          "performance": 52,
+          "FCP": 4944.136,
+          "LCP": 5616.348,
+          "SI": 5763,
+          "TBT": 556.9569999999985,
+          "CLS": 0
+        },
+        "delta": {
+          "performance": -9,
+          "FCP": 1095.3290000000002,
+          "LCP": 1595.8179999999998,
+          "SI": 959,
+          "TBT": -75.2120000001214,
+          "CLS": 0
+        }
+      },
+      "github": {
+        "runUrl": "https://github.com/adobecom/perf-tools/actions/runs/47129759816/attempts/1",
+        "sha": "68225d99c8f7b6e83602c8834a6175494d64bfaf"
+      },
+      "detailPath": "data/runs/47129759816-1.json"
+    },
     {
       "id": "47128363334-1",
       "name": null,

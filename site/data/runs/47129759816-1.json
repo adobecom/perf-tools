@@ -1,0 +1,4590 @@
+{
+  "schema": "perf-ab/run-v1",
+  "id": "47129759816-1",
+  "name": null,
+  "config": null,
+  "createdAt": "2026-12-03T14:42:27.000Z",
+  "finishedAt": "2026-12-03T14:44:58.000Z",
+  "status": "ok",
+  "conclusion": "success",
+  "url": "https://main--da-bacom--adobecom.aem.live/resources/holiday-shopping-report",
+  "profileKey": "lh13.6.0-mobile-devtools-rtt150-tput1638.4-lat562.5-down1474.56-up675-cpu4-412x823@1.75-mobile",
+  "profile": {
+    "name": "Lighthouse mobile, DevTools throttling (Slow 4G, Moto G Power)",
+    "lighthouseVersion": "13.6.0",
+    "chromeVersion": null,
+    "formFactor": "mobile",
+    "throttlingMethod": "devtools",
+    "rttMs": 150,
+    "throughputKbps": 1638.4,
+    "requestLatencyMs": 562.5,
+    "downloadThroughputKbps": 1474.56,
+    "uploadThroughputKbps": 675,
+    "cpuSlowdownMultiplier": 4,
+    "maxWaitForLoad": null,
+    "width": 412,
+    "height": 823,
+    "deviceScaleFactor": 1.75
+  },
+  "egress": {
+    "country": "US",
+    "verified": true,
+    "documentGeo": "unavailable"
+  },
+  "samples": {
+    "requested": 5,
+    "before": 5,
+    "after": 5,
+    "pairs": 5,
+    "rejected": 0
+  },
+  "medians": {
+    "before": {
+      "FCP": 3704.324,
+      "LCP": 3704.324,
+      "SI": 4651,
+      "CLS": 0,
+      "performance": 73,
+      "TBT": 346.755000000001
+    },
+    "after": {
+      "FCP": 4944.136,
+      "LCP": 5616.348,
+      "SI": 5763,
+      "CLS": 0,
+      "performance": 52,
+      "TBT": 556.9569999999985
+    },
+    "delta": {
+      "FCP": 1095.3290000000002,
+      "LCP": 1595.8179999999998,
+      "SI": 959,
+      "CLS": 0,
+      "performance": -9,
+      "TBT": -75.2120000001214
+    }
+  },
+  "github": {
+    "runUrl": "https://github.com/adobecom/perf-tools/actions/runs/47129759816/attempts/1",
+    "sha": "68225d99c8f7b6e83602c8834a6175494d64bfaf"
+  },
+  "detailPath": "data/runs/47129759816-1.json",
+  "pairs": [
+    {
+      "index": 1,
+      "before": {
+        "performance": 46,
+        "FCP": 4494.404,
+        "LCP": 4494.404,
+        "SI": 5579,
+        "TBT": 1306.3769999999995,
+        "CLS": 0
+      },
+      "after": {
+        "performance": 57,
+        "FCP": 4943.99,
+        "LCP": 5616.348,
+        "SI": 5747,
+        "TBT": 368.30399999999554,
+        "CLS": 0
+      },
+      "delta": {
+        "performance": 11,
+        "FCP": 449.58599999999933,
+        "LCP": 1121.9439999999995,
+        "SI": 168,
+        "TBT": -938.073000000004,
+        "CLS": 0
+      },
+      "job": {
+        "runAttempt": 1,
+        "order": [
+          "before",
+          "after"
+        ],
+        "orderPolicy": "counterbalanced",
+        "chromeVersion": "Chrome/158.0.8127.88",
+        "egressCountry": "US",
+        "benchmarkIndexes": {
+          "before": 1391.5,
+          "after": 2496
+        },
+        "benchmarkIndex": null
+      }
+    },
+    {
+      "index": 2,
+      "before": {
+        "performance": 75,
+        "FCP": 3499.246,
+        "LCP": 3499.246,
+        "SI": 4483,
+        "TBT": 292.621000000001,
+        "CLS": 0
+      },
+      "after": {
+        "performance": 40,
+        "FCP": 5928.409,
+        "LCP": 6427.793,
+        "SI": 6721,
+        "TBT": 986.9449999999952,
+        "CLS": 0
+      },
+      "delta": {
+        "performance": -35,
+        "FCP": 2429.1629999999996,
+        "LCP": 2928.5469999999996,
+        "SI": 2238,
+        "TBT": 694.3239999999942,
+        "CLS": 0
+      },
+      "job": {
+        "runAttempt": 1,
+        "order": [
+          "after",
+          "before"
+        ],
+        "orderPolicy": "counterbalanced",
+        "chromeVersion": "Chrome/158.0.8127.36",
+        "egressCountry": "US",
+        "benchmarkIndexes": {
+          "before": 3013,
+          "after": 2373.5
+        },
+        "benchmarkIndex": null
+      }
+    },
+    {
+      "index": 3,
+      "before": {
+        "performance": 51,
+        "FCP": 4093.137,
+        "LCP": 4093.137,
+        "SI": 5145,
+        "TBT": 1241.6070000000027,
+        "CLS": 0
+      },
+      "after": {
+        "performance": 52,
+        "FCP": 4944.136,
+        "LCP": 5385.559,
+        "SI": 5763,
+        "TBT": 556.9569999999985,
+        "CLS": 0
+      },
+      "delta": {
+        "performance": 1,
+        "FCP": 850.9990000000003,
+        "LCP": 1292.422,
+        "SI": 618,
+        "TBT": -684.6500000000042,
+        "CLS": 0
+      },
+      "job": {
+        "runAttempt": 1,
+        "order": [
+          "before",
+          "after"
+        ],
+        "orderPolicy": "counterbalanced",
+        "chromeVersion": "Chrome/158.0.8127.36",
+        "egressCountry": "US",
+        "benchmarkIndexes": {
+          "before": 1985.5,
+          "after": 2425
+        },
+        "benchmarkIndex": null
+      }
+    },
+    {
+      "index": 4,
+      "before": {
+        "performance": 74,
+        "FCP": 3459.087,
+        "LCP": 3459.087,
+        "SI": 4434,
+        "TBT": 346.755000000001,
+        "CLS": 0
+      },
+      "after": {
+        "performance": 43,
+        "FCP": 5361.241,
+        "LCP": 5976.284,
+        "SI": 6107,
+        "TBT": 862.7009999999973,
+        "CLS": 0
+      },
+      "delta": {
+        "performance": -31,
+        "FCP": 1902.154,
+        "LCP": 2517.1969999999997,
+        "SI": 1673,
+        "TBT": 515.9459999999963,
+        "CLS": 0
+      },
+      "job": {
+        "runAttempt": 1,
+        "order": [
+          "after",
+          "before"
+        ],
+        "orderPolicy": "counterbalanced",
+        "chromeVersion": "Chrome/158.0.8127.88",
+        "egressCountry": "US",
+        "benchmarkIndexes": {
+          "before": 2530.5,
+          "after": 2179.5
+        },
+        "benchmarkIndex": null
+      }
+    },
+    {
+      "index": 5,
+      "before": {
+        "performance": 73,
+        "FCP": 3704.324,
+        "LCP": 3704.324,
+        "SI": 4651,
+        "TBT": 282.89000000000215,
+        "CLS": 0
+      },
+      "after": {
+        "performance": 64,
+        "FCP": 4799.653,
+        "LCP": 5300.142,
+        "SI": 5610,
+        "TBT": 207.67799999988074,
+        "CLS": 0
+      },
+      "delta": {
+        "performance": -9,
+        "FCP": 1095.3290000000002,
+        "LCP": 1595.8179999999998,
+        "SI": 959,
+        "TBT": -75.2120000001214,
+        "CLS": 0
+      },
+      "job": {
+        "runAttempt": 1,
+        "order": [
+          "before",
+          "after"
+        ],
+        "orderPolicy": "counterbalanced",
+        "chromeVersion": "Chrome/158.0.8127.88",
+        "egressCountry": "US",
+        "benchmarkIndexes": {
+          "before": 3323.5,
+          "after": 3389
+        },
+        "benchmarkIndex": null
+      }
+    }
+  ],
+  "events": [
+    {
+      "name": "navigationStart",
+      "kind": "navigation",
+      "before": {
+        "ms": 0,
+        "n": 5
+      },
+      "after": {
+        "ms": 0,
+        "n": 5
+      },
+      "delta": {
+        "ms": 0
+      },
+      "pairs": [
+        {
+          "index": 1,
+          "before": {
+            "ms": 0,
+            "n": 1
+          },
+          "after": {
+            "ms": 0,
+            "n": 1
+          },
+          "delta": {
+            "ms": 0
+          }
+        },
+        {
+          "index": 2,
+          "before": {
+            "ms": 0,
+            "n": 1
+          },
+          "after": {
+            "ms": 0,
+            "n": 1
+          },
+          "delta": {
+            "ms": 0
+          }
+        },
+        {
+          "index": 3,
+          "before": {
+            "ms": 0,
+            "n": 1
+          },
+          "after": {
+            "ms": 0,
+            "n": 1
+          },
+          "delta": {
+            "ms": 0
+          }
+        },
+        {
+          "index": 4,
+          "before": {
+            "ms": 0,
+            "n": 1
+          },
+          "after": {
+            "ms": 0,
+            "n": 1
+          },
+          "delta": {
+            "ms": 0
+          }
+        },
+        {
+          "index": 5,
+          "before": {
+            "ms": 0,
+            "n": 1
+          },
+          "after": {
+            "ms": 0,
+            "n": 1
+          },
+          "delta": {
+            "ms": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "fetchStart",
+      "kind": "navigation",
+      "before": {
+        "ms": 5,
+        "n": 5
+      },
+      "after": {
+        "ms": 0.9,
+        "n": 5
+      },
+      "delta": {
+        "ms": -4.3
+      },
+      "pairs": [
+        {
+          "index": 1,
+          "before": {
+            "ms": 25.2,
+            "n": 1
+          },
+          "after": {
+            "ms": 0.9,
+            "n": 1
+          },
+          "delta": {
+            "ms": -24.3
+          }
+        },
+        {
+          "index": 2,
+          "before": {
+            "ms": 0.8,
+            "n": 1
+          },
+          "after": {
+            "ms": 9.7,
+            "n": 1
+          },
+          "delta": {
+            "ms": 8.9
+          }
+        },
+        {
+          "index": 3,
+          "before": {
+            "ms": 18.7,
+            "n": 1
+          },
+          "after": {
+            "ms": 0.8,
+            "n": 1
+          },
+          "delta": {
+            "ms": -17.9
+          }
+        },
+        {
+          "index": 4,
+          "before": {
+            "ms": 1.8,
+            "n": 1
+          },
+          "after": {
+            "ms": 18,
+            "n": 1
+          },
+          "delta": {
+            "ms": 16.2
+          }
+        },
+        {
+          "index": 5,
+          "before": {
+            "ms": 5,
+            "n": 1
+          },
+          "after": {
+            "ms": 0.7,
+            "n": 1
+          },
+          "delta": {
+            "ms": -4.3
+          }
+        }
+      ]
+    },
+    {
+      "name": "responseEnd",
+      "kind": "navigation",
+      "before": {
+        "ms": 624.6,
+        "n": 5
+      },
+      "after": {
+        "ms": 613.8,
+        "n": 5
+      },
+      "delta": {
+        "ms": -16.1
+      },
+      "pairs": [
+        {
+          "index": 1,
+          "before": {
+            "ms": 709.7,
+            "n": 1
+          },
+          "after": {
+            "ms": 613.2,
+            "n": 1
+          },
+          "delta": {
+            "ms": -96.5
+          }
+        },
+        {
+          "index": 2,
+          "before": {
+            "ms": 614.3,
+            "n": 1
+          },
+          "after": {
+            "ms": 950.7,
+            "n": 1
+          },
+          "delta": {
+            "ms": 336.4
+          }
+        },
+        {
+          "index": 3,
+          "before": {
+            "ms": 662.1,
+            "n": 1
+          },
+          "after": {
+            "ms": 613.8,
+            "n": 1
+          },
+          "delta": {
+            "ms": -48.3
+          }
+        },
+        {
+          "index": 4,
+          "before": {
+            "ms": 615.3,
+            "n": 1
+          },
+          "after": {
+            "ms": 655.9,
+            "n": 1
+          },
+          "delta": {
+            "ms": 40.6
+          }
+        },
+        {
+          "index": 5,
+          "before": {
+            "ms": 624.6,
+            "n": 1
+          },
+          "after": {
+            "ms": 608.5,
+            "n": 1
+          },
+          "delta": {
+            "ms": -16.1
+          }
+        }
+      ]
+    },
+    {
+      "name": "commitNavigationEnd",
+      "kind": "navigation",
+      "before": {
+        "ms": 664.5,
+        "n": 5
+      },
+      "after": {
+        "ms": 625,
+        "n": 5
+      },
+      "delta": {
+        "ms": -39.5
+      },
+      "pairs": [
+        {
+          "index": 1,
+          "before": {
+            "ms": 765.6,
+            "n": 1
+          },
+          "after": {
+            "ms": 593.7,
+            "n": 1
+          },
+          "delta": {
+            "ms": -171.9
+          }
+        },
+        {
+          "index": 2,
+          "before": {
+            "ms": 608.7,
+            "n": 1
+          },
+          "after": {
+            "ms": 1015.2,
+            "n": 1
+          },
+          "delta": {
+            "ms": 406.5
+          }
+        },
+        {
+          "index": 3,
+          "before": {
+            "ms": 717.1,
+            "n": 1
+          },
+          "after": {
+            "ms": 601.7,
+            "n": 1
+          },
+          "delta": {
+            "ms": -115.4
+          }
+        },
+        {
+          "index": 4,
+          "before": {
+            "ms": 602.5,
+            "n": 1
+          },
+          "after": {
+            "ms": 685.5,
+            "n": 1
+          },
+          "delta": {
+            "ms": 83
+          }
+        },
+        {
+          "index": 5,
+          "before": {
+            "ms": 664.5,
+            "n": 1
+          },
+          "after": {
+            "ms": 625,
+            "n": 1
+          },
+          "delta": {
+            "ms": -39.5
+          }
+        }
+      ]
+    },
+    {
+      "name": "domLoading",
+      "kind": "navigation",
+      "before": {
+        "ms": 665.3,
+        "n": 5
+      },
+      "after": {
+        "ms": 626.2,
+        "n": 5
+      },
+      "delta": {
+        "ms": -39.1
+      },
+      "pairs": [
+        {
+          "index": 1,
+          "before": {
+            "ms": 766.2,
+            "n": 1
+          },
+          "after": {
+            "ms": 594.7,
+            "n": 1
+          },
+          "delta": {
+            "ms": -171.5
+          }
+        },
+        {
+          "index": 2,
+          "before": {
+            "ms": 609.4,
+            "n": 1
+          },
+          "after": {
+            "ms": 1016.1,
+            "n": 1
+          },
+          "delta": {
+            "ms": 406.7
+          }
+        },
+        {
+          "index": 3,
+          "before": {
+            "ms": 717.7,
+            "n": 1
+          },
+          "after": {
+            "ms": 602.7,
+            "n": 1
+          },
+          "delta": {
+            "ms": -115
+          }
+        },
+        {
+          "index": 4,
+          "before": {
+            "ms": 605,
+            "n": 1
+          },
+          "after": {
+            "ms": 686.6,
+            "n": 1
+          },
+          "delta": {
+            "ms": 81.6
+          }
+        },
+        {
+          "index": 5,
+          "before": {
+            "ms": 665.3,
+            "n": 1
+          },
+          "after": {
+            "ms": 626.2,
+            "n": 1
+          },
+          "delta": {
+            "ms": -39.1
+          }
+        }
+      ]
+    },
+    {
+      "name": "domInteractive",
+      "kind": "navigation",
+      "before": {
+        "ms": 844.8,
+        "n": 5
+      },
+      "after": {
+        "ms": 661.5,
+        "n": 5
+      },
+      "delta": {
+        "ms": -183.3
+      },
+      "pairs": [
+        {
+          "index": 1,
+          "before": {
+            "ms": 1116.2,
+            "n": 1
+          },
+          "after": {
+            "ms": 648.5,
+            "n": 1
+          },
+          "delta": {
+            "ms": -467.7
+          }
+        },
+        {
+          "index": 2,
+          "before": {
+            "ms": 649.4,
+            "n": 1
+          },
+          "after": {
+            "ms": 1285.7,
+            "n": 1
+          },
+          "delta": {
+            "ms": 636.3
+          }
+        },
+        {
+          "index": 3,
+          "before": {
+            "ms": 1002.4,
+            "n": 1
+          },
+          "after": {
+            "ms": 647.3,
+            "n": 1
+          },
+          "delta": {
+            "ms": -355.1
+          }
+        },
+        {
+          "index": 4,
+          "before": {
+            "ms": 652.9,
+            "n": 1
+          },
+          "after": {
+            "ms": 927.7,
+            "n": 1
+          },
+          "delta": {
+            "ms": 274.8
+          }
+        },
+        {
+          "index": 5,
+          "before": {
+            "ms": 844.8,
+            "n": 1
+          },
+          "after": {
+            "ms": 661.5,
+            "n": 1
+          },
+          "delta": {
+            "ms": -183.3
+          }
+        }
+      ]
+    },
+    {
+      "name": "domContentLoadedEventStart",
+      "kind": "navigation",
+      "before": {
+        "ms": 1375.1,
+        "n": 5
+      },
+      "after": {
+        "ms": 1263.6,
+        "n": 5
+      },
+      "delta": {
+        "ms": -111.5
+      },
+      "pairs": [
+        {
+          "index": 1,
+          "before": {
+            "ms": 1618.9,
+            "n": 1
+          },
+          "after": {
+            "ms": 1250.2,
+            "n": 1
+          },
+          "delta": {
+            "ms": -368.7
+          }
+        },
+        {
+          "index": 2,
+          "before": {
+            "ms": 1252.9,
+            "n": 1
+          },
+          "after": {
+            "ms": 1818.6,
+            "n": 1
+          },
+          "delta": {
+            "ms": 565.7
+          }
+        },
+        {
+          "index": 3,
+          "before": {
+            "ms": 1527,
+            "n": 1
+          },
+          "after": {
+            "ms": 1254.6,
+            "n": 1
+          },
+          "delta": {
+            "ms": -272.4
+          }
+        },
+        {
+          "index": 4,
+          "before": {
+            "ms": 1256.1,
+            "n": 1
+          },
+          "after": {
+            "ms": 1459.6,
+            "n": 1
+          },
+          "delta": {
+            "ms": 203.5
+          }
+        },
+        {
+          "index": 5,
+          "before": {
+            "ms": 1375.1,
+            "n": 1
+          },
+          "after": {
+            "ms": 1263.6,
+            "n": 1
+          },
+          "delta": {
+            "ms": -111.5
+          }
+        }
+      ]
+    },
+    {
+      "name": "domContentLoadedEventEnd",
+      "kind": "navigation",
+      "before": {
+        "ms": 1375.2,
+        "n": 5
+      },
+      "after": {
+        "ms": 1264.1,
+        "n": 5
+      },
+      "delta": {
+        "ms": -111.1
+      },
+      "pairs": [
+        {
+          "index": 1,
+          "before": {
+            "ms": 1619.8,
+            "n": 1
+          },
+          "after": {
+            "ms": 1251.3,
+            "n": 1
+          },
+          "delta": {
+            "ms": -368.5
+          }
+        },
+        {
+          "index": 2,
+          "before": {
+            "ms": 1253.5,
+            "n": 1
+          },
+          "after": {
+            "ms": 1819,
+            "n": 1
+          },
+          "delta": {
+            "ms": 565.5
+          }
+        },
+        {
+          "index": 3,
+          "before": {
+            "ms": 1528.1,
+            "n": 1
+          },
+          "after": {
+            "ms": 1255.2,
+            "n": 1
+          },
+          "delta": {
+            "ms": -272.9
+          }
+        },
+        {
+          "index": 4,
+          "before": {
+            "ms": 1256.3,
+            "n": 1
+          },
+          "after": {
+            "ms": 1460.4,
+            "n": 1
+          },
+          "delta": {
+            "ms": 204.1
+          }
+        },
+        {
+          "index": 5,
+          "before": {
+            "ms": 1375.2,
+            "n": 1
+          },
+          "after": {
+            "ms": 1264.1,
+            "n": 1
+          },
+          "delta": {
+            "ms": -111.1
+          }
+        }
+      ]
+    },
+    {
+      "name": "domComplete",
+      "kind": "navigation",
+      "before": {
+        "ms": 1494.3,
+        "n": 5
+      },
+      "after": {
+        "ms": 1519.6,
+        "n": 5
+      },
+      "delta": {
+        "ms": -123.9
+      },
+      "pairs": [
+        {
+          "index": 1,
+          "before": {
+            "ms": 2005.9,
+            "n": 1
+          },
+          "after": {
+            "ms": 1333.1,
+            "n": 1
+          },
+          "delta": {
+            "ms": -672.8
+          }
+        },
+        {
+          "index": 2,
+          "before": {
+            "ms": 1407.5,
+            "n": 1
+          },
+          "after": {
+            "ms": 2001.3,
+            "n": 1
+          },
+          "delta": {
+            "ms": 593.8
+          }
+        },
+        {
+          "index": 3,
+          "before": {
+            "ms": 1792.9,
+            "n": 1
+          },
+          "after": {
+            "ms": 1519.6,
+            "n": 1
+          },
+          "delta": {
+            "ms": -273.3
+          }
+        },
+        {
+          "index": 4,
+          "before": {
+            "ms": 1334.2,
+            "n": 1
+          },
+          "after": {
+            "ms": 1596.2,
+            "n": 1
+          },
+          "delta": {
+            "ms": 262
+          }
+        },
+        {
+          "index": 5,
+          "before": {
+            "ms": 1494.3,
+            "n": 1
+          },
+          "after": {
+            "ms": 1370.4,
+            "n": 1
+          },
+          "delta": {
+            "ms": -123.9
+          }
+        }
+      ]
+    },
+    {
+      "name": "loadEventEnd",
+      "kind": "navigation",
+      "before": {
+        "ms": 1494.4,
+        "n": 5
+      },
+      "after": {
+        "ms": 1519.7,
+        "n": 5
+      },
+      "delta": {
+        "ms": -123.3
+      },
+      "pairs": [
+        {
+          "index": 1,
+          "before": {
+            "ms": 2006.7,
+            "n": 1
+          },
+          "after": {
+            "ms": 1333.2,
+            "n": 1
+          },
+          "delta": {
+            "ms": -673.5
+          }
+        },
+        {
+          "index": 2,
+          "before": {
+            "ms": 1408.3,
+            "n": 1
+          },
+          "after": {
+            "ms": 2001.3,
+            "n": 1
+          },
+          "delta": {
+            "ms": 593
+          }
+        },
+        {
+          "index": 3,
+          "before": {
+            "ms": 1792.9,
+            "n": 1
+          },
+          "after": {
+            "ms": 1519.7,
+            "n": 1
+          },
+          "delta": {
+            "ms": -273.2
+          }
+        },
+        {
+          "index": 4,
+          "before": {
+            "ms": 1334.2,
+            "n": 1
+          },
+          "after": {
+            "ms": 1597.3,
+            "n": 1
+          },
+          "delta": {
+            "ms": 263.1
+          }
+        },
+        {
+          "index": 5,
+          "before": {
+            "ms": 1494.4,
+            "n": 1
+          },
+          "after": {
+            "ms": 1371.1,
+            "n": 1
+          },
+          "delta": {
+            "ms": -123.3
+          }
+        }
+      ]
+    },
+    {
+      "name": "loadEventStart",
+      "kind": "navigation",
+      "before": {
+        "ms": 1494.4,
+        "n": 5
+      },
+      "after": {
+        "ms": 1519.7,
+        "n": 5
+      },
+      "delta": {
+        "ms": -123.3
+      },
+      "pairs": [
+        {
+          "index": 1,
+          "before": {
+            "ms": 2006.6,
+            "n": 1
+          },
+          "after": {
+            "ms": 1333.2,
+            "n": 1
+          },
+          "delta": {
+            "ms": -673.4
+          }
+        },
+        {
+          "index": 2,
+          "before": {
+            "ms": 1407.6,
+            "n": 1
+          },
+          "after": {
+            "ms": 2001.3,
+            "n": 1
+          },
+          "delta": {
+            "ms": 593.7
+          }
+        },
+        {
+          "index": 3,
+          "before": {
+            "ms": 1792.9,
+            "n": 1
+          },
+          "after": {
+            "ms": 1519.7,
+            "n": 1
+          },
+          "delta": {
+            "ms": -273.2
+          }
+        },
+        {
+          "index": 4,
+          "before": {
+            "ms": 1334.2,
+            "n": 1
+          },
+          "after": {
+            "ms": 1596.3,
+            "n": 1
+          },
+          "delta": {
+            "ms": 262.1
+          }
+        },
+        {
+          "index": 5,
+          "before": {
+            "ms": 1494.4,
+            "n": 1
+          },
+          "after": {
+            "ms": 1371.1,
+            "n": 1
+          },
+          "delta": {
+            "ms": -123.3
+          }
+        }
+      ]
+    },
+    {
+      "name": "Gnav-Init-Function-Time",
+      "kind": "measure",
+      "before": {
+        "ms": 3635.8,
+        "dur": 7948.8,
+        "n": 5
+      },
+      "after": {
+        "ms": 3573,
+        "dur": 8592.3,
+        "n": 5
+      },
+      "delta": {
+        "ms": -196,
+        "dur": -142.5
+      },
+      "pairs": [
+        {
+          "index": 1,
+          "before": {
+            "ms": 4320.6,
+            "dur": 9211.9,
+            "n": 1
+          },
+          "after": {
+            "ms": 3549.3,
+            "dur": 8282,
+            "n": 1
+          },
+          "delta": {
+            "ms": -771.3,
+            "dur": -929.9
+          }
+        },
+        {
+          "index": 2,
+          "before": {
+            "ms": 3459.5,
+            "dur": 7893.5,
+            "n": 1
+          },
+          "after": {
+            "ms": 4352.8,
+            "dur": 9143.2,
+            "n": 1
+          },
+          "delta": {
+            "ms": 893.3,
+            "dur": 1249.7
+          }
+        },
+        {
+          "index": 3,
+          "before": {
+            "ms": 3945.4,
+            "dur": 9053.2,
+            "n": 1
+          },
+          "after": {
+            "ms": 3573,
+            "dur": 8592.3,
+            "n": 1
+          },
+          "delta": {
+            "ms": -372.4,
+            "dur": -460.9
+          }
+        },
+        {
+          "index": 4,
+          "before": {
+            "ms": 3414,
+            "dur": 7948.8,
+            "n": 1
+          },
+          "after": {
+            "ms": 3801.4,
+            "dur": 8927.4,
+            "n": 1
+          },
+          "delta": {
+            "ms": 387.4,
+            "dur": 978.6
+          }
+        },
+        {
+          "index": 5,
+          "before": {
+            "ms": 3635.8,
+            "dur": 7865.2,
+            "n": 1
+          },
+          "after": {
+            "ms": 3439.8,
+            "dur": 7722.7,
+            "n": 1
+          },
+          "delta": {
+            "ms": -196,
+            "dur": -142.5
+          }
+        }
+      ]
+    },
+    {
+      "name": "Gnav-Start",
+      "kind": "mark",
+      "before": {
+        "ms": 3635.8,
+        "n": 5
+      },
+      "after": {
+        "ms": 3573,
+        "n": 5
+      },
+      "delta": {
+        "ms": -196
+      },
+      "pairs": [
+        {
+          "index": 1,
+          "before": {
+            "ms": 4320.6,
+            "n": 1
+          },
+          "after": {
+            "ms": 3549.3,
+            "n": 1
+          },
+          "delta": {
+            "ms": -771.3
+          }
+        },
+        {
+          "index": 2,
+          "before": {
+            "ms": 3459.5,
+            "n": 1
+          },
+          "after": {
+            "ms": 4352.8,
+            "n": 1
+          },
+          "delta": {
+            "ms": 893.3
+          }
+        },
+        {
+          "index": 3,
+          "before": {
+            "ms": 3945.4,
+            "n": 1
+          },
+          "after": {
+            "ms": 3573,
+            "n": 1
+          },
+          "delta": {
+            "ms": -372.4
+          }
+        },
+        {
+          "index": 4,
+          "before": {
+            "ms": 3414,
+            "n": 1
+          },
+          "after": {
+            "ms": 3801.4,
+            "n": 1
+          },
+          "delta": {
+            "ms": 387.4
+          }
+        },
+        {
+          "index": 5,
+          "before": {
+            "ms": 3635.8,
+            "n": 1
+          },
+          "after": {
+            "ms": 3439.8,
+            "n": 1
+          },
+          "delta": {
+            "ms": -196
+          }
+        }
+      ]
+    },
+    {
+      "name": "Gnav-Time-To-Visible",
+      "kind": "measure",
+      "before": {
+        "ms": 3635.8,
+        "dur": 3923.5,
+        "n": 5
+      },
+      "after": {
+        "ms": 3573,
+        "dur": 3932.9,
+        "n": 5
+      },
+      "delta": {
+        "ms": -196,
+        "dur": -42.6
+      },
+      "pairs": [
+        {
+          "index": 1,
+          "before": {
+            "ms": 4320.6,
+            "dur": 4471.7,
+            "n": 1
+          },
+          "after": {
+            "ms": 3549.3,
+            "dur": 3929.3,
+            "n": 1
+          },
+          "delta": {
+            "ms": -771.3,
+            "dur": -542.4
+          }
+        },
+        {
+          "index": 2,
+          "before": {
+            "ms": 3459.5,
+            "dur": 3864.5,
+            "n": 1
+          },
+          "after": {
+            "ms": 4352.8,
+            "dur": 4408.8,
+            "n": 1
+          },
+          "delta": {
+            "ms": 893.3,
+            "dur": 544.3
+          }
+        },
+        {
+          "index": 3,
+          "before": {
+            "ms": 3945.4,
+            "dur": 4341.1,
+            "n": 1
+          },
+          "after": {
+            "ms": 3573,
+            "dur": 3932.9,
+            "n": 1
+          },
+          "delta": {
+            "ms": -372.4,
+            "dur": -408.2
+          }
+        },
+        {
+          "index": 4,
+          "before": {
+            "ms": 3414,
+            "dur": 3923.5,
+            "n": 1
+          },
+          "after": {
+            "ms": 3801.4,
+            "dur": 4088.9,
+            "n": 1
+          },
+          "delta": {
+            "ms": 387.4,
+            "dur": 165.4
+          }
+        },
+        {
+          "index": 5,
+          "before": {
+            "ms": 3635.8,
+            "dur": 3837.7,
+            "n": 1
+          },
+          "after": {
+            "ms": 3439.8,
+            "dur": 3795.1,
+            "n": 1
+          },
+          "delta": {
+            "ms": -196,
+            "dur": -42.6
+          }
+        }
+      ]
+    },
+    {
+      "name": "firstContentfulPaint",
+      "kind": "paint",
+      "before": {
+        "ms": 3704.3,
+        "n": 5
+      },
+      "after": {
+        "ms": 4944.1,
+        "n": 5
+      },
+      "delta": {
+        "ms": 1095.4
+      },
+      "pairs": [
+        {
+          "index": 1,
+          "before": {
+            "ms": 4494.4,
+            "n": 1
+          },
+          "after": {
+            "ms": 4944,
+            "n": 1
+          },
+          "delta": {
+            "ms": 449.6
+          }
+        },
+        {
+          "index": 2,
+          "before": {
+            "ms": 3499.2,
+            "n": 1
+          },
+          "after": {
+            "ms": 5928.4,
+            "n": 1
+          },
+          "delta": {
+            "ms": 2429.2
+          }
+        },
+        {
+          "index": 3,
+          "before": {
+            "ms": 4093.1,
+            "n": 1
+          },
+          "after": {
+            "ms": 4944.1,
+            "n": 1
+          },
+          "delta": {
+            "ms": 851
+          }
+        },
+        {
+          "index": 4,
+          "before": {
+            "ms": 3459.1,
+            "n": 1
+          },
+          "after": {
+            "ms": 5361.2,
+            "n": 1
+          },
+          "delta": {
+            "ms": 1902.1
+          }
+        },
+        {
+          "index": 5,
+          "before": {
+            "ms": 3704.3,
+            "n": 1
+          },
+          "after": {
+            "ms": 4799.7,
+            "n": 1
+          },
+          "delta": {
+            "ms": 1095.4
+          }
+        }
+      ]
+    },
+    {
+      "name": "firstImagePaint",
+      "kind": "paint",
+      "before": {
+        "ms": 5006.7,
+        "n": 5
+      },
+      "after": {
+        "ms": 4944.1,
+        "n": 5
+      },
+      "delta": {
+        "ms": -207
+      },
+      "pairs": [
+        {
+          "index": 1,
+          "before": {
+            "ms": 5998.5,
+            "n": 1
+          },
+          "after": {
+            "ms": 4944,
+            "n": 1
+          },
+          "delta": {
+            "ms": -1054.5
+          }
+        },
+        {
+          "index": 2,
+          "before": {
+            "ms": 4809.2,
+            "n": 1
+          },
+          "after": {
+            "ms": 5928.4,
+            "n": 1
+          },
+          "delta": {
+            "ms": 1119.2
+          }
+        },
+        {
+          "index": 3,
+          "before": {
+            "ms": 5531.4,
+            "n": 1
+          },
+          "after": {
+            "ms": 4944.1,
+            "n": 1
+          },
+          "delta": {
+            "ms": -587.3
+          }
+        },
+        {
+          "index": 4,
+          "before": {
+            "ms": 4783.5,
+            "n": 1
+          },
+          "after": {
+            "ms": 5361.2,
+            "n": 1
+          },
+          "delta": {
+            "ms": 577.7
+          }
+        },
+        {
+          "index": 5,
+          "before": {
+            "ms": 5006.7,
+            "n": 1
+          },
+          "after": {
+            "ms": 4799.7,
+            "n": 1
+          },
+          "delta": {
+            "ms": -207
+          }
+        }
+      ]
+    },
+    {
+      "name": "firstMeaningfulPaintCandidate",
+      "kind": "paint",
+      "before": {
+        "ms": 3704.3,
+        "n": 5
+      },
+      "after": {
+        "ms": 4944.1,
+        "n": 5
+      },
+      "delta": {
+        "ms": 1095.4
+      },
+      "pairs": [
+        {
+          "index": 1,
+          "before": {
+            "ms": 4494.4,
+            "n": 1
+          },
+          "after": {
+            "ms": 4944,
+            "n": 1
+          },
+          "delta": {
+            "ms": 449.6
+          }
+        },
+        {
+          "index": 2,
+          "before": {
+            "ms": 3499.2,
+            "n": 1
+          },
+          "after": {
+            "ms": 5928.4,
+            "n": 1
+          },
+          "delta": {
+            "ms": 2429.2
+          }
+        },
+        {
+          "index": 3,
+          "before": {
+            "ms": 4093.1,
+            "n": 1
+          },
+          "after": {
+            "ms": 4944.1,
+            "n": 1
+          },
+          "delta": {
+            "ms": 851
+          }
+        },
+        {
+          "index": 4,
+          "before": {
+            "ms": 3459.1,
+            "n": 1
+          },
+          "after": {
+            "ms": 5361.2,
+            "n": 1
+          },
+          "delta": {
+            "ms": 1902.1
+          }
+        },
+        {
+          "index": 5,
+          "before": {
+            "ms": 3704.3,
+            "n": 1
+          },
+          "after": {
+            "ms": 4799.7,
+            "n": 1
+          },
+          "delta": {
+            "ms": 1095.4
+          }
+        }
+      ]
+    },
+    {
+      "name": "firstPaint",
+      "kind": "paint",
+      "before": {
+        "ms": 3704.3,
+        "n": 5
+      },
+      "after": {
+        "ms": 4944.1,
+        "n": 5
+      },
+      "delta": {
+        "ms": 1095.4
+      },
+      "pairs": [
+        {
+          "index": 1,
+          "before": {
+            "ms": 4494.4,
+            "n": 1
+          },
+          "after": {
+            "ms": 4944,
+            "n": 1
+          },
+          "delta": {
+            "ms": 449.6
+          }
+        },
+        {
+          "index": 2,
+          "before": {
+            "ms": 3499.2,
+            "n": 1
+          },
+          "after": {
+            "ms": 5928.4,
+            "n": 1
+          },
+          "delta": {
+            "ms": 2429.2
+          }
+        },
+        {
+          "index": 3,
+          "before": {
+            "ms": 4093.1,
+            "n": 1
+          },
+          "after": {
+            "ms": 4944.1,
+            "n": 1
+          },
+          "delta": {
+            "ms": 851
+          }
+        },
+        {
+          "index": 4,
+          "before": {
+            "ms": 3459.1,
+            "n": 1
+          },
+          "after": {
+            "ms": 5361.2,
+            "n": 1
+          },
+          "delta": {
+            "ms": 1902.1
+          }
+        },
+        {
+          "index": 5,
+          "before": {
+            "ms": 3704.3,
+            "n": 1
+          },
+          "after": {
+            "ms": 4799.7,
+            "n": 1
+          },
+          "delta": {
+            "ms": 1095.4
+          }
+        }
+      ]
+    },
+    {
+      "name": "LargestImagePaint::Candidate",
+      "kind": "paint",
+      "before": {
+        "ms": 5006.7,
+        "n": 5
+      },
+      "after": {
+        "ms": 4944.1,
+        "n": 5
+      },
+      "delta": {
+        "ms": -207
+      },
+      "pairs": [
+        {
+          "index": 1,
+          "before": {
+            "ms": 5998.5,
+            "n": 1
+          },
+          "after": {
+            "ms": 4944,
+            "n": 1
+          },
+          "delta": {
+            "ms": -1054.5
+          }
+        },
+        {
+          "index": 2,
+          "before": {
+            "ms": 4809.2,
+            "n": 1
+          },
+          "after": {
+            "ms": 5928.4,
+            "n": 1
+          },
+          "delta": {
+            "ms": 1119.2
+          }
+        },
+        {
+          "index": 3,
+          "before": {
+            "ms": 5531.4,
+            "n": 1
+          },
+          "after": {
+            "ms": 4944.1,
+            "n": 1
+          },
+          "delta": {
+            "ms": -587.3
+          }
+        },
+        {
+          "index": 4,
+          "before": {
+            "ms": 4783.5,
+            "n": 1
+          },
+          "after": {
+            "ms": 5361.2,
+            "n": 1
+          },
+          "delta": {
+            "ms": 577.7
+          }
+        },
+        {
+          "index": 5,
+          "before": {
+            "ms": 5006.7,
+            "n": 1
+          },
+          "after": {
+            "ms": 4799.7,
+            "n": 1
+          },
+          "delta": {
+            "ms": -207
+          }
+        }
+      ]
+    },
+    {
+      "name": "largestContentfulPaint::Candidate",
+      "kind": "paint",
+      "before": {
+        "ms": 3704.3,
+        "n": 5
+      },
+      "after": {
+        "ms": 5616.3,
+        "n": 5
+      },
+      "delta": {
+        "ms": 1595.8
+      },
+      "pairs": [
+        {
+          "index": 1,
+          "before": {
+            "ms": 4494.4,
+            "n": 1
+          },
+          "after": {
+            "ms": 5616.3,
+            "n": 1
+          },
+          "delta": {
+            "ms": 1121.9
+          }
+        },
+        {
+          "index": 2,
+          "before": {
+            "ms": 3499.2,
+            "n": 1
+          },
+          "after": {
+            "ms": 6427.8,
+            "n": 1
+          },
+          "delta": {
+            "ms": 2928.6
+          }
+        },
+        {
+          "index": 3,
+          "before": {
+            "ms": 4093.1,
+            "n": 1
+          },
+          "after": {
+            "ms": 5385.6,
+            "n": 1
+          },
+          "delta": {
+            "ms": 1292.5
+          }
+        },
+        {
+          "index": 4,
+          "before": {
+            "ms": 3459.1,
+            "n": 1
+          },
+          "after": {
+            "ms": 5976.3,
+            "n": 1
+          },
+          "delta": {
+            "ms": 2517.2
+          }
+        },
+        {
+          "index": 5,
+          "before": {
+            "ms": 3704.3,
+            "n": 1
+          },
+          "after": {
+            "ms": 5300.1,
+            "n": 1
+          },
+          "delta": {
+            "ms": 1595.8
+          }
+        }
+      ]
+    },
+    {
+      "name": "LargestTextPaint::Candidate",
+      "kind": "paint",
+      "before": {
+        "ms": 3704.3,
+        "n": 5
+      },
+      "after": {
+        "ms": 5616.3,
+        "n": 5
+      },
+      "delta": {
+        "ms": 1595.8
+      },
+      "pairs": [
+        {
+          "index": 1,
+          "before": {
+            "ms": 4494.4,
+            "n": 1
+          },
+          "after": {
+            "ms": 5616.3,
+            "n": 1
+          },
+          "delta": {
+            "ms": 1121.9
+          }
+        },
+        {
+          "index": 2,
+          "before": {
+            "ms": 3499.2,
+            "n": 1
+          },
+          "after": {
+            "ms": 6427.8,
+            "n": 1
+          },
+          "delta": {
+            "ms": 2928.6
+          }
+        },
+        {
+          "index": 3,
+          "before": {
+            "ms": 4093.1,
+            "n": 1
+          },
+          "after": {
+            "ms": 5385.6,
+            "n": 1
+          },
+          "delta": {
+            "ms": 1292.5
+          }
+        },
+        {
+          "index": 4,
+          "before": {
+            "ms": 3459.1,
+            "n": 1
+          },
+          "after": {
+            "ms": 5976.3,
+            "n": 1
+          },
+          "delta": {
+            "ms": 2517.2
+          }
+        },
+        {
+          "index": 5,
+          "before": {
+            "ms": 3704.3,
+            "n": 1
+          },
+          "after": {
+            "ms": 5300.1,
+            "n": 1
+          },
+          "delta": {
+            "ms": 1595.8
+          }
+        }
+      ]
+    },
+    {
+      "name": "Gnav-Aside-Start",
+      "kind": "mark",
+      "before": {
+        "ms": 6676,
+        "n": 5
+      },
+      "after": {
+        "ms": 6607.9,
+        "n": 5
+      },
+      "delta": {
+        "ms": -217.3
+      },
+      "pairs": [
+        {
+          "index": 1,
+          "before": {
+            "ms": 7743.6,
+            "n": 1
+          },
+          "after": {
+            "ms": 6588.4,
+            "n": 1
+          },
+          "delta": {
+            "ms": -1155.2
+          }
+        },
+        {
+          "index": 2,
+          "before": {
+            "ms": 6509.8,
+            "n": 1
+          },
+          "after": {
+            "ms": 7862.9,
+            "n": 1
+          },
+          "delta": {
+            "ms": 1353.1
+          }
+        },
+        {
+          "index": 3,
+          "before": {
+            "ms": 7233.1,
+            "n": 1
+          },
+          "after": {
+            "ms": 6607.9,
+            "n": 1
+          },
+          "delta": {
+            "ms": -625.2
+          }
+        },
+        {
+          "index": 4,
+          "before": {
+            "ms": 6452.3,
+            "n": 1
+          },
+          "after": {
+            "ms": 6992.4,
+            "n": 1
+          },
+          "delta": {
+            "ms": 540.1
+          }
+        },
+        {
+          "index": 5,
+          "before": {
+            "ms": 6676,
+            "n": 1
+          },
+          "after": {
+            "ms": 6458.7,
+            "n": 1
+          },
+          "delta": {
+            "ms": -217.3
+          }
+        }
+      ]
+    },
+    {
+      "name": "Decorate-MainNav-Start",
+      "kind": "mark",
+      "before": {
+        "ms": 6677.7,
+        "n": 5
+      },
+      "after": {
+        "ms": 6609.2,
+        "n": 5
+      },
+      "delta": {
+        "ms": -217.5
+      },
+      "pairs": [
+        {
+          "index": 1,
+          "before": {
+            "ms": 7745,
+            "n": 1
+          },
+          "after": {
+            "ms": 6590.8,
+            "n": 1
+          },
+          "delta": {
+            "ms": -1154.2
+          }
+        },
+        {
+          "index": 2,
+          "before": {
+            "ms": 6511.8,
+            "n": 1
+          },
+          "after": {
+            "ms": 7863.8,
+            "n": 1
+          },
+          "delta": {
+            "ms": 1352
+          }
+        },
+        {
+          "index": 3,
+          "before": {
+            "ms": 7235.3,
+            "n": 1
+          },
+          "after": {
+            "ms": 6609.2,
+            "n": 1
+          },
+          "delta": {
+            "ms": -626.1
+          }
+        },
+        {
+          "index": 4,
+          "before": {
+            "ms": 6453.6,
+            "n": 1
+          },
+          "after": {
+            "ms": 6994,
+            "n": 1
+          },
+          "delta": {
+            "ms": 540.4
+          }
+        },
+        {
+          "index": 5,
+          "before": {
+            "ms": 6677.7,
+            "n": 1
+          },
+          "after": {
+            "ms": 6460.2,
+            "n": 1
+          },
+          "delta": {
+            "ms": -217.5
+          }
+        }
+      ]
+    },
+    {
+      "name": "Breadcrumbs-Start",
+      "kind": "mark",
+      "before": {
+        "ms": 6678.1,
+        "n": 5
+      },
+      "after": {
+        "ms": 6609.9,
+        "n": 5
+      },
+      "delta": {
+        "ms": -217.9
+      },
+      "pairs": [
+        {
+          "index": 1,
+          "before": {
+            "ms": 7745.9,
+            "n": 1
+          },
+          "after": {
+            "ms": 6591.6,
+            "n": 1
+          },
+          "delta": {
+            "ms": -1154.3
+          }
+        },
+        {
+          "index": 2,
+          "before": {
+            "ms": 6512,
+            "n": 1
+          },
+          "after": {
+            "ms": 7863.8,
+            "n": 1
+          },
+          "delta": {
+            "ms": 1351.8
+          }
+        },
+        {
+          "index": 3,
+          "before": {
+            "ms": 7236.2,
+            "n": 1
+          },
+          "after": {
+            "ms": 6609.9,
+            "n": 1
+          },
+          "delta": {
+            "ms": -626.3
+          }
+        },
+        {
+          "index": 4,
+          "before": {
+            "ms": 6454.4,
+            "n": 1
+          },
+          "after": {
+            "ms": 6994.5,
+            "n": 1
+          },
+          "delta": {
+            "ms": 540.1
+          }
+        },
+        {
+          "index": 5,
+          "before": {
+            "ms": 6678.1,
+            "n": 1
+          },
+          "after": {
+            "ms": 6460.2,
+            "n": 1
+          },
+          "delta": {
+            "ms": -217.9
+          }
+        }
+      ]
+    },
+    {
+      "name": "Decorate-MainNav-Item-0-Start",
+      "kind": "mark",
+      "before": {
+        "ms": 6680.8,
+        "n": 5
+      },
+      "after": {
+        "ms": 6613.6,
+        "n": 5
+      },
+      "delta": {
+        "ms": -217.7
+      },
+      "pairs": [
+        {
+          "index": 1,
+          "before": {
+            "ms": 7750.5,
+            "n": 1
+          },
+          "after": {
+            "ms": 6595.4,
+            "n": 1
+          },
+          "delta": {
+            "ms": -1155.1
+          }
+        },
+        {
+          "index": 2,
+          "before": {
+            "ms": 6514.7,
+            "n": 1
+          },
+          "after": {
+            "ms": 7866.9,
+            "n": 1
+          },
+          "delta": {
+            "ms": 1352.2
+          }
+        },
+        {
+          "index": 3,
+          "before": {
+            "ms": 7239.2,
+            "n": 1
+          },
+          "after": {
+            "ms": 6613.6,
+            "n": 1
+          },
+          "delta": {
+            "ms": -625.6
+          }
+        },
+        {
+          "index": 4,
+          "before": {
+            "ms": 6458.4,
+            "n": 1
+          },
+          "after": {
+            "ms": 6998,
+            "n": 1
+          },
+          "delta": {
+            "ms": 539.6
+          }
+        },
+        {
+          "index": 5,
+          "before": {
+            "ms": 6680.8,
+            "n": 1
+          },
+          "after": {
+            "ms": 6463.1,
+            "n": 1
+          },
+          "delta": {
+            "ms": -217.7
+          }
+        }
+      ]
+    },
+    {
+      "name": "Decorate-MainNav-Item-0-End",
+      "kind": "mark",
+      "before": {
+        "ms": 6684.9,
+        "n": 5
+      },
+      "after": {
+        "ms": 6618.2,
+        "n": 5
+      },
+      "delta": {
+        "ms": -218.1
+      },
+      "pairs": [
+        {
+          "index": 1,
+          "before": {
+            "ms": 7755.8,
+            "n": 1
+          },
+          "after": {
+            "ms": 6600.6,
+            "n": 1
+          },
+          "delta": {
+            "ms": -1155.2
+          }
+        },
+        {
+          "index": 2,
+          "before": {
+            "ms": 6519.6,
+            "n": 1
+          },
+          "after": {
+            "ms": 7870.8,
+            "n": 1
+          },
+          "delta": {
+            "ms": 1351.2
+          }
+        },
+        {
+          "index": 3,
+          "before": {
+            "ms": 7244,
+            "n": 1
+          },
+          "after": {
+            "ms": 6618.2,
+            "n": 1
+          },
+          "delta": {
+            "ms": -625.8
+          }
+        },
+        {
+          "index": 4,
+          "before": {
+            "ms": 6463.4,
+            "n": 1
+          },
+          "after": {
+            "ms": 7002.4,
+            "n": 1
+          },
+          "delta": {
+            "ms": 539
+          }
+        },
+        {
+          "index": 5,
+          "before": {
+            "ms": 6684.9,
+            "n": 1
+          },
+          "after": {
+            "ms": 6466.8,
+            "n": 1
+          },
+          "delta": {
+            "ms": -218.1
+          }
+        }
+      ]
+    },
+    {
+      "name": "Decorate-MainNav-Item-1-Start",
+      "kind": "mark",
+      "before": {
+        "ms": 6685,
+        "n": 5
+      },
+      "after": {
+        "ms": 6620.4,
+        "n": 5
+      },
+      "delta": {
+        "ms": -216.7
+      },
+      "pairs": [
+        {
+          "index": 1,
+          "before": {
+            "ms": 7757.9,
+            "n": 1
+          },
+          "after": {
+            "ms": 6603.3,
+            "n": 1
+          },
+          "delta": {
+            "ms": -1154.6
+          }
+        },
+        {
+          "index": 2,
+          "before": {
+            "ms": 6521.2,
+            "n": 1
+          },
+          "after": {
+            "ms": 7871.2,
+            "n": 1
+          },
+          "delta": {
+            "ms": 1350
+          }
+        },
+        {
+          "index": 3,
+          "before": {
+            "ms": 7244.7,
+            "n": 1
+          },
+          "after": {
+            "ms": 6620.4,
+            "n": 1
+          },
+          "delta": {
+            "ms": -624.3
+          }
+        },
+        {
+          "index": 4,
+          "before": {
+            "ms": 6465.8,
+            "n": 1
+          },
+          "after": {
+            "ms": 7003.1,
+            "n": 1
+          },
+          "delta": {
+            "ms": 537.3
+          }
+        },
+        {
+          "index": 5,
+          "before": {
+            "ms": 6685,
+            "n": 1
+          },
+          "after": {
+            "ms": 6468.3,
+            "n": 1
+          },
+          "delta": {
+            "ms": -216.7
+          }
+        }
+      ]
+    },
+    {
+      "name": "Decorate-MainNav-Item-1-End",
+      "kind": "mark",
+      "before": {
+        "ms": 6686.5,
+        "n": 5
+      },
+      "after": {
+        "ms": 6622.5,
+        "n": 5
+      },
+      "delta": {
+        "ms": -216.5
+      },
+      "pairs": [
+        {
+          "index": 1,
+          "before": {
+            "ms": 7759.6,
+            "n": 1
+          },
+          "after": {
+            "ms": 6605.2,
+            "n": 1
+          },
+          "delta": {
+            "ms": -1154.4
+          }
+        },
+        {
+          "index": 2,
+          "before": {
+            "ms": 6523,
+            "n": 1
+          },
+          "after": {
+            "ms": 7872.5,
+            "n": 1
+          },
+          "delta": {
+            "ms": 1349.5
+          }
+        },
+        {
+          "index": 3,
+          "before": {
+            "ms": 7246.5,
+            "n": 1
+          },
+          "after": {
+            "ms": 6622.5,
+            "n": 1
+          },
+          "delta": {
+            "ms": -624
+          }
+        },
+        {
+          "index": 4,
+          "before": {
+            "ms": 6468.2,
+            "n": 1
+          },
+          "after": {
+            "ms": 7004.8,
+            "n": 1
+          },
+          "delta": {
+            "ms": 536.6
+          }
+        },
+        {
+          "index": 5,
+          "before": {
+            "ms": 6686.5,
+            "n": 1
+          },
+          "after": {
+            "ms": 6470,
+            "n": 1
+          },
+          "delta": {
+            "ms": -216.5
+          }
+        }
+      ]
+    },
+    {
+      "name": "Decorate-MainNav-Item-2-Start",
+      "kind": "mark",
+      "before": {
+        "ms": 6689,
+        "n": 5
+      },
+      "after": {
+        "ms": 6623.3,
+        "n": 5
+      },
+      "delta": {
+        "ms": -218.9
+      },
+      "pairs": [
+        {
+          "index": 1,
+          "before": {
+            "ms": 7760.6,
+            "n": 1
+          },
+          "after": {
+            "ms": 6605.8,
+            "n": 1
+          },
+          "delta": {
+            "ms": -1154.8
+          }
+        },
+        {
+          "index": 2,
+          "before": {
+            "ms": 6523.1,
+            "n": 1
+          },
+          "after": {
+            "ms": 7873.2,
+            "n": 1
+          },
+          "delta": {
+            "ms": 1350.1
+          }
+        },
+        {
+          "index": 3,
+          "before": {
+            "ms": 7246.6,
+            "n": 1
+          },
+          "after": {
+            "ms": 6623.3,
+            "n": 1
+          },
+          "delta": {
+            "ms": -623.3
+          }
+        },
+        {
+          "index": 4,
+          "before": {
+            "ms": 6469,
+            "n": 1
+          },
+          "after": {
+            "ms": 7005.6,
+            "n": 1
+          },
+          "delta": {
+            "ms": 536.6
+          }
+        },
+        {
+          "index": 5,
+          "before": {
+            "ms": 6689,
+            "n": 1
+          },
+          "after": {
+            "ms": 6470.1,
+            "n": 1
+          },
+          "delta": {
+            "ms": -218.9
+          }
+        }
+      ]
+    },
+    {
+      "name": "Decorate-MainNav-Item-2-End",
+      "kind": "mark",
+      "before": {
+        "ms": 6691.2,
+        "n": 5
+      },
+      "after": {
+        "ms": 6625.5,
+        "n": 5
+      },
+      "delta": {
+        "ms": -219.2
+      },
+      "pairs": [
+        {
+          "index": 1,
+          "before": {
+            "ms": 7762.4,
+            "n": 1
+          },
+          "after": {
+            "ms": 6607.9,
+            "n": 1
+          },
+          "delta": {
+            "ms": -1154.5
+          }
+        },
+        {
+          "index": 2,
+          "before": {
+            "ms": 6525.3,
+            "n": 1
+          },
+          "after": {
+            "ms": 7874.9,
+            "n": 1
+          },
+          "delta": {
+            "ms": 1349.6
+          }
+        },
+        {
+          "index": 3,
+          "before": {
+            "ms": 7249.6,
+            "n": 1
+          },
+          "after": {
+            "ms": 6625.5,
+            "n": 1
+          },
+          "delta": {
+            "ms": -624.1
+          }
+        },
+        {
+          "index": 4,
+          "before": {
+            "ms": 6470.9,
+            "n": 1
+          },
+          "after": {
+            "ms": 7007.4,
+            "n": 1
+          },
+          "delta": {
+            "ms": 536.5
+          }
+        },
+        {
+          "index": 5,
+          "before": {
+            "ms": 6691.2,
+            "n": 1
+          },
+          "after": {
+            "ms": 6472,
+            "n": 1
+          },
+          "delta": {
+            "ms": -219.2
+          }
+        }
+      ]
+    },
+    {
+      "name": "Decorate-MainNav-Item-3-Start",
+      "kind": "mark",
+      "before": {
+        "ms": 6695.6,
+        "n": 5
+      },
+      "after": {
+        "ms": 6629.7,
+        "n": 5
+      },
+      "delta": {
+        "ms": -218.7
+      },
+      "pairs": [
+        {
+          "index": 1,
+          "before": {
+            "ms": 7767.3,
+            "n": 1
+          },
+          "after": {
+            "ms": 6612.1,
+            "n": 1
+          },
+          "delta": {
+            "ms": -1155.2
+          }
+        },
+        {
+          "index": 2,
+          "before": {
+            "ms": 6529.5,
+            "n": 1
+          },
+          "after": {
+            "ms": 7879.1,
+            "n": 1
+          },
+          "delta": {
+            "ms": 1349.6
+          }
+        },
+        {
+          "index": 3,
+          "before": {
+            "ms": 7254.4,
+            "n": 1
+          },
+          "after": {
+            "ms": 6629.7,
+            "n": 1
+          },
+          "delta": {
+            "ms": -624.7
+          }
+        },
+        {
+          "index": 4,
+          "before": {
+            "ms": 6475.1,
+            "n": 1
+          },
+          "after": {
+            "ms": 7011.6,
+            "n": 1
+          },
+          "delta": {
+            "ms": 536.5
+          }
+        },
+        {
+          "index": 5,
+          "before": {
+            "ms": 6695.6,
+            "n": 1
+          },
+          "after": {
+            "ms": 6476.9,
+            "n": 1
+          },
+          "delta": {
+            "ms": -218.7
+          }
+        }
+      ]
+    },
+    {
+      "name": "Decorate-MainNav-Item-3-End",
+      "kind": "mark",
+      "before": {
+        "ms": 6697.2,
+        "n": 5
+      },
+      "after": {
+        "ms": 6634.1,
+        "n": 5
+      },
+      "delta": {
+        "ms": -218.5
+      },
+      "pairs": [
+        {
+          "index": 1,
+          "before": {
+            "ms": 7768.8,
+            "n": 1
+          },
+          "after": {
+            "ms": 6614.1,
+            "n": 1
+          },
+          "delta": {
+            "ms": -1154.7
+          }
+        },
+        {
+          "index": 2,
+          "before": {
+            "ms": 6531.1,
+            "n": 1
+          },
+          "after": {
+            "ms": 7880.7,
+            "n": 1
+          },
+          "delta": {
+            "ms": 1349.6
+          }
+        },
+        {
+          "index": 3,
+          "before": {
+            "ms": 7255.9,
+            "n": 1
+          },
+          "after": {
+            "ms": 6634.1,
+            "n": 1
+          },
+          "delta": {
+            "ms": -621.8
+          }
+        },
+        {
+          "index": 4,
+          "before": {
+            "ms": 6476.9,
+            "n": 1
+          },
+          "after": {
+            "ms": 7013.2,
+            "n": 1
+          },
+          "delta": {
+            "ms": 536.3
+          }
+        },
+        {
+          "index": 5,
+          "before": {
+            "ms": 6697.2,
+            "n": 1
+          },
+          "after": {
+            "ms": 6478.7,
+            "n": 1
+          },
+          "delta": {
+            "ms": -218.5
+          }
+        }
+      ]
+    },
+    {
+      "name": "Decorate-MainNav-Item-4-Start",
+      "kind": "mark",
+      "before": {
+        "ms": 6701.4,
+        "n": 5
+      },
+      "after": {
+        "ms": 6642.5,
+        "n": 5
+      },
+      "delta": {
+        "ms": -218.3
+      },
+      "pairs": [
+        {
+          "index": 1,
+          "before": {
+            "ms": 7774.1,
+            "n": 1
+          },
+          "after": {
+            "ms": 6618.8,
+            "n": 1
+          },
+          "delta": {
+            "ms": -1155.3
+          }
+        },
+        {
+          "index": 2,
+          "before": {
+            "ms": 6535.7,
+            "n": 1
+          },
+          "after": {
+            "ms": 7884.8,
+            "n": 1
+          },
+          "delta": {
+            "ms": 1349.1
+          }
+        },
+        {
+          "index": 3,
+          "before": {
+            "ms": 7261.4,
+            "n": 1
+          },
+          "after": {
+            "ms": 6642.5,
+            "n": 1
+          },
+          "delta": {
+            "ms": -618.9
+          }
+        },
+        {
+          "index": 4,
+          "before": {
+            "ms": 6481.2,
+            "n": 1
+          },
+          "after": {
+            "ms": 7017.9,
+            "n": 1
+          },
+          "delta": {
+            "ms": 536.7
+          }
+        },
+        {
+          "index": 5,
+          "before": {
+            "ms": 6701.4,
+            "n": 1
+          },
+          "after": {
+            "ms": 6483.1,
+            "n": 1
+          },
+          "delta": {
+            "ms": -218.3
+          }
+        }
+      ]
+    },
+    {
+      "name": "Decorate-MainNav-Item-4-End",
+      "kind": "mark",
+      "before": {
+        "ms": 6702.8,
+        "n": 5
+      },
+      "after": {
+        "ms": 6645.8,
+        "n": 5
+      },
+      "delta": {
+        "ms": -217.7
+      },
+      "pairs": [
+        {
+          "index": 1,
+          "before": {
+            "ms": 7776,
+            "n": 1
+          },
+          "after": {
+            "ms": 6621,
+            "n": 1
+          },
+          "delta": {
+            "ms": -1155
+          }
+        },
+        {
+          "index": 2,
+          "before": {
+            "ms": 6537.1,
+            "n": 1
+          },
+          "after": {
+            "ms": 7887.2,
+            "n": 1
+          },
+          "delta": {
+            "ms": 1350.1
+          }
+        },
+        {
+          "index": 3,
+          "before": {
+            "ms": 7263.7,
+            "n": 1
+          },
+          "after": {
+            "ms": 6645.8,
+            "n": 1
+          },
+          "delta": {
+            "ms": -617.9
+          }
+        },
+        {
+          "index": 4,
+          "before": {
+            "ms": 6483.4,
+            "n": 1
+          },
+          "after": {
+            "ms": 7020.4,
+            "n": 1
+          },
+          "delta": {
+            "ms": 537
+          }
+        },
+        {
+          "index": 5,
+          "before": {
+            "ms": 6702.8,
+            "n": 1
+          },
+          "after": {
+            "ms": 6485.1,
+            "n": 1
+          },
+          "delta": {
+            "ms": -217.7
+          }
+        }
+      ]
+    },
+    {
+      "name": "Decorate-MainNav-Item-5-Start",
+      "kind": "mark",
+      "before": {
+        "ms": 6707.4,
+        "n": 5
+      },
+      "after": {
+        "ms": 6650.1,
+        "n": 5
+      },
+      "delta": {
+        "ms": -218
+      },
+      "pairs": [
+        {
+          "index": 1,
+          "before": {
+            "ms": 7780.9,
+            "n": 1
+          },
+          "after": {
+            "ms": 6626.5,
+            "n": 1
+          },
+          "delta": {
+            "ms": -1154.4
+          }
+        },
+        {
+          "index": 2,
+          "before": {
+            "ms": 6541.8,
+            "n": 1
+          },
+          "after": {
+            "ms": 7892,
+            "n": 1
+          },
+          "delta": {
+            "ms": 1350.2
+          }
+        },
+        {
+          "index": 3,
+          "before": {
+            "ms": 7267.9,
+            "n": 1
+          },
+          "after": {
+            "ms": 6650.1,
+            "n": 1
+          },
+          "delta": {
+            "ms": -617.8
+          }
+        },
+        {
+          "index": 4,
+          "before": {
+            "ms": 6487.6,
+            "n": 1
+          },
+          "after": {
+            "ms": 7025.3,
+            "n": 1
+          },
+          "delta": {
+            "ms": 537.7
+          }
+        },
+        {
+          "index": 5,
+          "before": {
+            "ms": 6707.4,
+            "n": 1
+          },
+          "after": {
+            "ms": 6489.4,
+            "n": 1
+          },
+          "delta": {
+            "ms": -218
+          }
+        }
+      ]
+    },
+    {
+      "name": "Decorate-MainNav-Item-5-End",
+      "kind": "mark",
+      "before": {
+        "ms": 6708.9,
+        "n": 5
+      },
+      "after": {
+        "ms": 6652.4,
+        "n": 5
+      },
+      "delta": {
+        "ms": -218
+      },
+      "pairs": [
+        {
+          "index": 1,
+          "before": {
+            "ms": 7783,
+            "n": 1
+          },
+          "after": {
+            "ms": 6629.3,
+            "n": 1
+          },
+          "delta": {
+            "ms": -1153.7
+          }
+        },
+        {
+          "index": 2,
+          "before": {
+            "ms": 6543.8,
+            "n": 1
+          },
+          "after": {
+            "ms": 7893.7,
+            "n": 1
+          },
+          "delta": {
+            "ms": 1349.9
+          }
+        },
+        {
+          "index": 3,
+          "before": {
+            "ms": 7270.1,
+            "n": 1
+          },
+          "after": {
+            "ms": 6652.4,
+            "n": 1
+          },
+          "delta": {
+            "ms": -617.7
+          }
+        },
+        {
+          "index": 4,
+          "before": {
+            "ms": 6489.6,
+            "n": 1
+          },
+          "after": {
+            "ms": 7027.1,
+            "n": 1
+          },
+          "delta": {
+            "ms": 537.5
+          }
+        },
+        {
+          "index": 5,
+          "before": {
+            "ms": 6708.9,
+            "n": 1
+          },
+          "after": {
+            "ms": 6490.9,
+            "n": 1
+          },
+          "delta": {
+            "ms": -218
+          }
+        }
+      ]
+    },
+    {
+      "name": "Decorate-MainNav-Item-6-Start",
+      "kind": "mark",
+      "before": {
+        "ms": 6713.5,
+        "n": 5
+      },
+      "after": {
+        "ms": 6657.4,
+        "n": 5
+      },
+      "delta": {
+        "ms": -217.7
+      },
+      "pairs": [
+        {
+          "index": 1,
+          "before": {
+            "ms": 7787.5,
+            "n": 1
+          },
+          "after": {
+            "ms": 6634.1,
+            "n": 1
+          },
+          "delta": {
+            "ms": -1153.4
+          }
+        },
+        {
+          "index": 2,
+          "before": {
+            "ms": 6548.6,
+            "n": 1
+          },
+          "after": {
+            "ms": 7898.2,
+            "n": 1
+          },
+          "delta": {
+            "ms": 1349.6
+          }
+        },
+        {
+          "index": 3,
+          "before": {
+            "ms": 7274.3,
+            "n": 1
+          },
+          "after": {
+            "ms": 6657.4,
+            "n": 1
+          },
+          "delta": {
+            "ms": -616.9
+          }
+        },
+        {
+          "index": 4,
+          "before": {
+            "ms": 6494,
+            "n": 1
+          },
+          "after": {
+            "ms": 7031.3,
+            "n": 1
+          },
+          "delta": {
+            "ms": 537.3
+          }
+        },
+        {
+          "index": 5,
+          "before": {
+            "ms": 6713.5,
+            "n": 1
+          },
+          "after": {
+            "ms": 6495.8,
+            "n": 1
+          },
+          "delta": {
+            "ms": -217.7
+          }
+        }
+      ]
+    },
+    {
+      "name": "Decorate-MainNav-Item-6-End",
+      "kind": "mark",
+      "before": {
+        "ms": 6715.1,
+        "n": 5
+      },
+      "after": {
+        "ms": 6658.9,
+        "n": 5
+      },
+      "delta": {
+        "ms": -218.1
+      },
+      "pairs": [
+        {
+          "index": 1,
+          "before": {
+            "ms": 7789.1,
+            "n": 1
+          },
+          "after": {
+            "ms": 6636.2,
+            "n": 1
+          },
+          "delta": {
+            "ms": -1152.9
+          }
+        },
+        {
+          "index": 2,
+          "before": {
+            "ms": 6549.9,
+            "n": 1
+          },
+          "after": {
+            "ms": 7899,
+            "n": 1
+          },
+          "delta": {
+            "ms": 1349.1
+          }
+        },
+        {
+          "index": 3,
+          "before": {
+            "ms": 7275.3,
+            "n": 1
+          },
+          "after": {
+            "ms": 6658.9,
+            "n": 1
+          },
+          "delta": {
+            "ms": -616.4
+          }
+        },
+        {
+          "index": 4,
+          "before": {
+            "ms": 6495.2,
+            "n": 1
+          },
+          "after": {
+            "ms": 7032.6,
+            "n": 1
+          },
+          "delta": {
+            "ms": 537.4
+          }
+        },
+        {
+          "index": 5,
+          "before": {
+            "ms": 6715.1,
+            "n": 1
+          },
+          "after": {
+            "ms": 6497,
+            "n": 1
+          },
+          "delta": {
+            "ms": -218.1
+          }
+        }
+      ]
+    },
+    {
+      "name": "Decorate-MainNav-End",
+      "kind": "mark",
+      "before": {
+        "ms": 6716.1,
+        "n": 5
+      },
+      "after": {
+        "ms": 6660.3,
+        "n": 5
+      },
+      "delta": {
+        "ms": -217.9
+      },
+      "pairs": [
+        {
+          "index": 1,
+          "before": {
+            "ms": 7790.9,
+            "n": 1
+          },
+          "after": {
+            "ms": 6639.1,
+            "n": 1
+          },
+          "delta": {
+            "ms": -1151.8
+          }
+        },
+        {
+          "index": 2,
+          "before": {
+            "ms": 6551.1,
+            "n": 1
+          },
+          "after": {
+            "ms": 7900.6,
+            "n": 1
+          },
+          "delta": {
+            "ms": 1349.5
+          }
+        },
+        {
+          "index": 3,
+          "before": {
+            "ms": 7276.6,
+            "n": 1
+          },
+          "after": {
+            "ms": 6660.3,
+            "n": 1
+          },
+          "delta": {
+            "ms": -616.3
+          }
+        },
+        {
+          "index": 4,
+          "before": {
+            "ms": 6496.9,
+            "n": 1
+          },
+          "after": {
+            "ms": 7034,
+            "n": 1
+          },
+          "delta": {
+            "ms": 537.1
+          }
+        },
+        {
+          "index": 5,
+          "before": {
+            "ms": 6716.1,
+            "n": 1
+          },
+          "after": {
+            "ms": 6498.2,
+            "n": 1
+          },
+          "delta": {
+            "ms": -217.9
+          }
+        }
+      ]
+    },
+    {
+      "name": "Gnav-Visible",
+      "kind": "mark",
+      "before": {
+        "ms": 7473.4,
+        "n": 5
+      },
+      "after": {
+        "ms": 7505.8,
+        "n": 5
+      },
+      "delta": {
+        "ms": -238.4
+      },
+      "pairs": [
+        {
+          "index": 1,
+          "before": {
+            "ms": 8792.3,
+            "n": 1
+          },
+          "after": {
+            "ms": 7478.7,
+            "n": 1
+          },
+          "delta": {
+            "ms": -1313.6
+          }
+        },
+        {
+          "index": 2,
+          "before": {
+            "ms": 7324.1,
+            "n": 1
+          },
+          "after": {
+            "ms": 8761.5,
+            "n": 1
+          },
+          "delta": {
+            "ms": 1437.4
+          }
+        },
+        {
+          "index": 3,
+          "before": {
+            "ms": 8286.5,
+            "n": 1
+          },
+          "after": {
+            "ms": 7505.8,
+            "n": 1
+          },
+          "delta": {
+            "ms": -780.7
+          }
+        },
+        {
+          "index": 4,
+          "before": {
+            "ms": 7337.6,
+            "n": 1
+          },
+          "after": {
+            "ms": 7890.3,
+            "n": 1
+          },
+          "delta": {
+            "ms": 552.7
+          }
+        },
+        {
+          "index": 5,
+          "before": {
+            "ms": 7473.4,
+            "n": 1
+          },
+          "after": {
+            "ms": 7235,
+            "n": 1
+          },
+          "delta": {
+            "ms": -238.4
+          }
+        }
+      ]
+    },
+    {
+      "name": "DecorateMenu-0-Start",
+      "kind": "mark",
+      "before": {
+        "ms": 8312.8,
+        "n": 5
+      },
+      "after": {
+        "ms": 8076.8,
+        "n": 5
+      },
+      "delta": {
+        "ms": -247.5
+      },
+      "pairs": [
+        {
+          "index": 1,
+          "before": {
+            "ms": 9197.5,
+            "n": 1
+          },
+          "after": {
+            "ms": 8072.2,
+            "n": 1
+          },
+          "delta": {
+            "ms": -1125.3
+          }
+        },
+        {
+          "index": 2,
+          "before": {
+            "ms": 8176.8,
+            "n": 1
+          },
+          "after": {
+            "ms": 9490.1,
+            "n": 1
+          },
+          "delta": {
+            "ms": 1313.3
+          }
+        },
+        {
+          "index": 3,
+          "before": {
+            "ms": 8705.4,
+            "n": 1
+          },
+          "after": {
+            "ms": 8076.8,
+            "n": 1
+          },
+          "delta": {
+            "ms": -628.6
+          }
+        },
+        {
+          "index": 4,
+          "before": {
+            "ms": 8074.3,
+            "n": 1
+          },
+          "after": {
+            "ms": 8467.4,
+            "n": 1
+          },
+          "delta": {
+            "ms": 393.1
+          }
+        },
+        {
+          "index": 5,
+          "before": {
+            "ms": 8312.8,
+            "n": 1
+          },
+          "after": {
+            "ms": 8065.3,
+            "n": 1
+          },
+          "delta": {
+            "ms": -247.5
+          }
+        }
+      ]
+    },
+    {
+      "name": "DecorateMenu-1-End",
+      "kind": "mark",
+      "before": {
+        "ms": 9975.6,
+        "n": 5
+      },
+      "after": {
+        "ms": 10267.8,
+        "n": 5
+      },
+      "delta": {
+        "ms": -299.2
+      },
+      "pairs": [
+        {
+          "index": 1,
+          "before": {
+            "ms": 11371.2,
+            "n": 1
+          },
+          "after": {
+            "ms": 9993.1,
+            "n": 1
+          },
+          "delta": {
+            "ms": -1378.1
+          }
+        },
+        {
+          "index": 2,
+          "before": {
+            "ms": 9975.6,
+            "n": 1
+          },
+          "after": {
+            "ms": 11592.6,
+            "n": 1
+          },
+          "delta": {
+            "ms": 1617
+          }
+        },
+        {
+          "index": 3,
+          "before": {
+            "ms": 10819.8,
+            "n": 1
+          },
+          "after": {
+            "ms": 10267.8,
+            "n": 1
+          },
+          "delta": {
+            "ms": -552
+          }
+        },
+        {
+          "index": 4,
+          "before": {
+            "ms": 9940.9,
+            "n": 1
+          },
+          "after": {
+            "ms": 10618,
+            "n": 1
+          },
+          "delta": {
+            "ms": 677.1
+          }
+        },
+        {
+          "index": 5,
+          "before": {
+            "ms": 9879.9,
+            "n": 1
+          },
+          "after": {
+            "ms": 9580.7,
+            "n": 1
+          },
+          "delta": {
+            "ms": -299.2
+          }
+        }
+      ]
+    },
+    {
+      "name": "DecorateMenu-2-End",
+      "kind": "mark",
+      "before": {
+        "ms": 9985.1,
+        "n": 5
+      },
+      "after": {
+        "ms": 10277.3,
+        "n": 5
+      },
+      "delta": {
+        "ms": -299.5
+      },
+      "pairs": [
+        {
+          "index": 1,
+          "before": {
+            "ms": 11436.5,
+            "n": 1
+          },
+          "after": {
+            "ms": 10059.5,
+            "n": 1
+          },
+          "delta": {
+            "ms": -1377
+          }
+        },
+        {
+          "index": 2,
+          "before": {
+            "ms": 9985.1,
+            "n": 1
+          },
+          "after": {
+            "ms": 11601.2,
+            "n": 1
+          },
+          "delta": {
+            "ms": 1616.1
+          }
+        },
+        {
+          "index": 3,
+          "before": {
+            "ms": 10894.9,
+            "n": 1
+          },
+          "after": {
+            "ms": 10277.3,
+            "n": 1
+          },
+          "delta": {
+            "ms": -617.6
+          }
+        },
+        {
+          "index": 4,
+          "before": {
+            "ms": 9953.6,
+            "n": 1
+          },
+          "after": {
+            "ms": 10632.5,
+            "n": 1
+          },
+          "delta": {
+            "ms": 678.9
+          }
+        },
+        {
+          "index": 5,
+          "before": {
+            "ms": 9890.9,
+            "n": 1
+          },
+          "after": {
+            "ms": 9591.4,
+            "n": 1
+          },
+          "delta": {
+            "ms": -299.5
+          }
+        }
+      ]
+    },
+    {
+      "name": "DecorateMenu-3-End",
+      "kind": "mark",
+      "before": {
+        "ms": 10078.8,
+        "n": 5
+      },
+      "after": {
+        "ms": 10342.5,
+        "n": 5
+      },
+      "delta": {
+        "ms": -297.6
+      },
+      "pairs": [
+        {
+          "index": 1,
+          "before": {
+            "ms": 11460.4,
+            "n": 1
+          },
+          "after": {
+            "ms": 10072.4,
+            "n": 1
+          },
+          "delta": {
+            "ms": -1388
+          }
+        },
+        {
+          "index": 2,
+          "before": {
+            "ms": 9994.8,
+            "n": 1
+          },
+          "after": {
+            "ms": 11658.3,
+            "n": 1
+          },
+          "delta": {
+            "ms": 1663.5
+          }
+        },
+        {
+          "index": 3,
+          "before": {
+            "ms": 11114.6,
+            "n": 1
+          },
+          "after": {
+            "ms": 10342.5,
+            "n": 1
+          },
+          "delta": {
+            "ms": -772.1
+          }
+        },
+        {
+          "index": 4,
+          "before": {
+            "ms": 10078.8,
+            "n": 1
+          },
+          "after": {
+            "ms": 10687.3,
+            "n": 1
+          },
+          "delta": {
+            "ms": 608.5
+          }
+        },
+        {
+          "index": 5,
+          "before": {
+            "ms": 9992.9,
+            "n": 1
+          },
+          "after": {
+            "ms": 9695.3,
+            "n": 1
+          },
+          "delta": {
+            "ms": -297.6
+          }
+        }
+      ]
+    },
+    {
+      "name": "DecorateMenu-4-End",
+      "kind": "mark",
+      "before": {
+        "ms": 10173.9,
+        "n": 5
+      },
+      "after": {
+        "ms": 10447.9,
+        "n": 5
+      },
+      "delta": {
+        "ms": -274.8
+      },
+      "pairs": [
+        {
+          "index": 1,
+          "before": {
+            "ms": 11601,
+            "n": 1
+          },
+          "after": {
+            "ms": 10192.1,
+            "n": 1
+          },
+          "delta": {
+            "ms": -1408.9
+          }
+        },
+        {
+          "index": 2,
+          "before": {
+            "ms": 10090.5,
+            "n": 1
+          },
+          "after": {
+            "ms": 11712.3,
+            "n": 1
+          },
+          "delta": {
+            "ms": 1621.8
+          }
+        },
+        {
+          "index": 3,
+          "before": {
+            "ms": 11126.1,
+            "n": 1
+          },
+          "after": {
+            "ms": 10447.9,
+            "n": 1
+          },
+          "delta": {
+            "ms": -678.2
+          }
+        },
+        {
+          "index": 4,
+          "before": {
+            "ms": 10173.9,
+            "n": 1
+          },
+          "after": {
+            "ms": 10824.9,
+            "n": 1
+          },
+          "delta": {
+            "ms": 651
+          }
+        },
+        {
+          "index": 5,
+          "before": {
+            "ms": 10044.6,
+            "n": 1
+          },
+          "after": {
+            "ms": 9769.8,
+            "n": 1
+          },
+          "delta": {
+            "ms": -274.8
+          }
+        }
+      ]
+    },
+    {
+      "name": "DecorateMenu-5-End",
+      "kind": "mark",
+      "before": {
+        "ms": 10323.6,
+        "n": 5
+      },
+      "after": {
+        "ms": 10587.6,
+        "n": 5
+      },
+      "delta": {
+        "ms": -394.6
+      },
+      "pairs": [
+        {
+          "index": 1,
+          "before": {
+            "ms": 11828.9,
+            "n": 1
+          },
+          "after": {
+            "ms": 10356.1,
+            "n": 1
+          },
+          "delta": {
+            "ms": -1472.8
+          }
+        },
+        {
+          "index": 2,
+          "before": {
+            "ms": 10164.1,
+            "n": 1
+          },
+          "after": {
+            "ms": 11910.7,
+            "n": 1
+          },
+          "delta": {
+            "ms": 1746.6
+          }
+        },
+        {
+          "index": 3,
+          "before": {
+            "ms": 11449.6,
+            "n": 1
+          },
+          "after": {
+            "ms": 10587.6,
+            "n": 1
+          },
+          "delta": {
+            "ms": -862
+          }
+        },
+        {
+          "index": 4,
+          "before": {
+            "ms": 10323.6,
+            "n": 1
+          },
+          "after": {
+            "ms": 10948.4,
+            "n": 1
+          },
+          "delta": {
+            "ms": 624.8
+          }
+        },
+        {
+          "index": 5,
+          "before": {
+            "ms": 10217.1,
+            "n": 1
+          },
+          "after": {
+            "ms": 9822.5,
+            "n": 1
+          },
+          "delta": {
+            "ms": -394.6
+          }
+        }
+      ]
+    },
+    {
+      "name": "DecorateMenu-6-End",
+      "kind": "mark",
+      "before": {
+        "ms": 10718.6,
+        "n": 5
+      },
+      "after": {
+        "ms": 10967.5,
+        "n": 5
+      },
+      "delta": {
+        "ms": -378.7
+      },
+      "pairs": [
+        {
+          "index": 1,
+          "before": {
+            "ms": 12300.9,
+            "n": 1
+          },
+          "after": {
+            "ms": 10794.6,
+            "n": 1
+          },
+          "delta": {
+            "ms": -1506.3
+          }
+        },
+        {
+          "index": 2,
+          "before": {
+            "ms": 10588.4,
+            "n": 1
+          },
+          "after": {
+            "ms": 12207.8,
+            "n": 1
+          },
+          "delta": {
+            "ms": 1619.4
+          }
+        },
+        {
+          "index": 3,
+          "before": {
+            "ms": 11840.5,
+            "n": 1
+          },
+          "after": {
+            "ms": 10967.5,
+            "n": 1
+          },
+          "delta": {
+            "ms": -873
+          }
+        },
+        {
+          "index": 4,
+          "before": {
+            "ms": 10718.6,
+            "n": 1
+          },
+          "after": {
+            "ms": 11406.7,
+            "n": 1
+          },
+          "delta": {
+            "ms": 688.1
+          }
+        },
+        {
+          "index": 5,
+          "before": {
+            "ms": 10559.2,
+            "n": 1
+          },
+          "after": {
+            "ms": 10180.5,
+            "n": 1
+          },
+          "delta": {
+            "ms": -378.7
+          }
+        }
+      ]
+    },
+    {
+      "name": "Gnav-Init-End",
+      "kind": "mark",
+      "before": {
+        "ms": 11501,
+        "n": 5
+      },
+      "after": {
+        "ms": 12165.2,
+        "n": 5
+      },
+      "delta": {
+        "ms": -338.5
+      },
+      "pairs": [
+        {
+          "index": 1,
+          "before": {
+            "ms": 13532.4,
+            "n": 1
+          },
+          "after": {
+            "ms": 11831.4,
+            "n": 1
+          },
+          "delta": {
+            "ms": -1701
+          }
+        },
+        {
+          "index": 2,
+          "before": {
+            "ms": 11353.1,
+            "n": 1
+          },
+          "after": {
+            "ms": 13495.9,
+            "n": 1
+          },
+          "delta": {
+            "ms": 2142.8
+          }
+        },
+        {
+          "index": 3,
+          "before": {
+            "ms": 12998.6,
+            "n": 1
+          },
+          "after": {
+            "ms": 12165.2,
+            "n": 1
+          },
+          "delta": {
+            "ms": -833.4
+          }
+        },
+        {
+          "index": 4,
+          "before": {
+            "ms": 11362.8,
+            "n": 1
+          },
+          "after": {
+            "ms": 12728.9,
+            "n": 1
+          },
+          "delta": {
+            "ms": 1366.1
+          }
+        },
+        {
+          "index": 5,
+          "before": {
+            "ms": 11501,
+            "n": 1
+          },
+          "after": {
+            "ms": 11162.5,
+            "n": 1
+          },
+          "delta": {
+            "ms": -338.5
+          }
+        }
+      ]
+    }
+  ],
+  "preloads": {
+    "before": {
+      "total": 8,
+      "unused": 1
+    },
+    "after": {
+      "total": 8,
+      "unused": 1
+    },
+    "rows": [
+      {
+        "url": "https://stage--milo--adobecom.aem.live/libs/styles/iconography.css",
+        "source": "script",
+        "type": "Stylesheet",
+        "before": {
+          "loads": 5,
+          "unused": 5
+        },
+        "after": null
+      },
+      {
+        "url": "https://vh-perfseed-fade--milo--adobecom.aem.live/libs/styles/iconography.css",
+        "source": "script",
+        "type": "Stylesheet",
+        "before": null,
+        "after": {
+          "loads": 5,
+          "unused": 5
+        }
+      }
+    ]
+  },
+  "rejectedAttempts": [],
+  "changes": {
+    "kinds": [
+      "query"
+    ],
+    "hints": null,
+    "patchPaths": [],
+    "sourcePaths": [],
+    "prSources": [],
+    "sourceDrift": []
+  },
+  "warnings": [
+    {
+      "kind": "environment-variability",
+      "benchmark": {
+        "min": 1391.5,
+        "max": 3389,
+        "ratio": 2.436,
+        "threshold": 1.2
+      },
+      "pairs": [
+        {
+          "pair": 1,
+          "before": 1391.5,
+          "after": 2496,
+          "ratio": 1.794
+        },
+        {
+          "pair": 2,
+          "before": 3013,
+          "after": 2373.5,
+          "ratio": 1.269
+        },
+        {
+          "pair": 3,
+          "before": 1985.5,
+          "after": 2425,
+          "ratio": 1.221
+        },
+        {
+          "pair": 4,
+          "before": 2530.5,
+          "after": 2179.5,
+          "ratio": 1.161
+        },
+        {
+          "pair": 5,
+          "before": 3323.5,
+          "after": 3389,
+          "ratio": 1.02
+        }
+      ]
+    }
+  ],
+  "artifact": {
+    "name": "perf-ab-mx7nysqw-phksphwh",
+    "url": "https://github.com/adobecom/perf-tools/actions/runs/47129759816/artifacts/15734693251",
+    "expiresAt": "2027-03-03T14:42:29.000Z",
+    "expired": false
+  }
+}
