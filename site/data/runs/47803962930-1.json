@@ -1,0 +1,2897 @@
+{
+  "schema": "perf-ab/run-v1",
+  "id": "47803962930-1",
+  "name": null,
+  "config": null,
+  "createdAt": "2026-12-07T10:49:33.000Z",
+  "finishedAt": "2026-12-07T10:51:38.000Z",
+  "status": "ok",
+  "conclusion": "success",
+  "url": "https://main--da-milo--adobecom.aem.live/drafts/sino/homepage-ideal",
+  "profileKey": "lh13.6.0-mobile-devtools-rtt150-tput1638.4-lat562.5-down1474.56-up675-cpu4-412x823@1.75-mobile",
+  "profile": {
+    "name": "Lighthouse mobile, DevTools throttling (Slow 4G, Moto G Power)",
+    "lighthouseVersion": "13.6.0",
+    "chromeVersion": null,
+    "formFactor": "mobile",
+    "throttlingMethod": "devtools",
+    "rttMs": 150,
+    "throughputKbps": 1638.4,
+    "requestLatencyMs": 562.5,
+    "downloadThroughputKbps": 1474.56,
+    "uploadThroughputKbps": 675,
+    "cpuSlowdownMultiplier": 4,
+    "maxWaitForLoad": null,
+    "width": 412,
+    "height": 823,
+    "deviceScaleFactor": 1.75
+  },
+  "egress": {
+    "country": "US",
+    "verified": true,
+    "documentGeo": "unavailable"
+  },
+  "samples": {
+    "requested": 5,
+    "before": 0,
+    "after": 5,
+    "pairs": 5,
+    "rejected": 0
+  },
+  "medians": {
+    "before": null,
+    "after": {
+      "FCP": 7979.423,
+      "LCP": 7979.423,
+      "SI": 10754,
+      "CLS": 0,
+      "performance": 28,
+      "TBT": 2405.753000000006
+    },
+    "delta": null
+  },
+  "github": {
+    "runUrl": "https://github.com/adobecom/perf-tools/actions/runs/47803962930/attempts/1",
+    "sha": "79eaab2706eb59f88bfa7f947dcf96f1e4e64b99"
+  },
+  "detailPath": "data/runs/47803962930-1.json",
+  "pairs": [
+    {
+      "index": 1,
+      "before": null,
+      "after": {
+        "performance": 30,
+        "FCP": 7295.237,
+        "LCP": 7295.237,
+        "SI": 10153,
+        "TBT": 1818.2300000000014,
+        "CLS": 0.01262970582895089
+      },
+      "delta": null,
+      "job": {
+        "runAttempt": 1,
+        "order": [
+          "after"
+        ],
+        "orderPolicy": "single-variant",
+        "chromeVersion": "Chrome/158.0.8127.88",
+        "egressCountry": "US",
+        "benchmarkIndexes": {
+          "before": null,
+          "after": 3848.5
+        },
+        "benchmarkIndex": null
+      }
+    },
+    {
+      "index": 2,
+      "before": null,
+      "after": {
+        "performance": 31,
+        "FCP": 7979.423,
+        "LCP": 7979.423,
+        "SI": 10742,
+        "TBT": 1398.6189999999988,
+        "CLS": 0
+      },
+      "delta": null,
+      "job": {
+        "runAttempt": 1,
+        "order": [
+          "after"
+        ],
+        "orderPolicy": "single-variant",
+        "chromeVersion": "Chrome/158.0.8127.88",
+        "egressCountry": "US",
+        "benchmarkIndexes": {
+          "before": null,
+          "after": 2570
+        },
+        "benchmarkIndex": null
+      }
+    },
+    {
+      "index": 3,
+      "before": null,
+      "after": {
+        "performance": 28,
+        "FCP": 7970.358,
+        "LCP": 7970.358,
+        "SI": 10754,
+        "TBT": 2456.2509999999966,
+        "CLS": 0
+      },
+      "delta": null,
+      "job": {
+        "runAttempt": 1,
+        "order": [
+          "after"
+        ],
+        "orderPolicy": "single-variant",
+        "chromeVersion": "Chrome/158.0.8127.88",
+        "egressCountry": "US",
+        "benchmarkIndexes": {
+          "before": null,
+          "after": 2310.5
+        },
+        "benchmarkIndex": null
+      }
+    },
+    {
+      "index": 4,
+      "before": null,
+      "after": {
+        "performance": 28,
+        "FCP": 8032.757,
+        "LCP": 8032.757,
+        "SI": 10784,
+        "TBT": 2405.753000000006,
+        "CLS": 0
+      },
+      "delta": null,
+      "job": {
+        "runAttempt": 1,
+        "order": [
+          "after"
+        ],
+        "orderPolicy": "single-variant",
+        "chromeVersion": "Chrome/158.0.8127.88",
+        "egressCountry": "US",
+        "benchmarkIndexes": {
+          "before": null,
+          "after": 1933
+        },
+        "benchmarkIndex": null
+      }
+    },
+    {
+      "index": 5,
+      "before": null,
+      "after": {
+        "performance": 26,
+        "FCP": 8282.116,
+        "LCP": 8282.116,
+        "SI": 15157,
+        "TBT": 3669.558000000008,
+        "CLS": 0
+      },
+      "delta": null,
+      "job": {
+        "runAttempt": 1,
+        "order": [
+          "after"
+        ],
+        "orderPolicy": "single-variant",
+        "chromeVersion": "Chrome/158.0.8127.88",
+        "egressCountry": "US",
+        "benchmarkIndexes": {
+          "before": null,
+          "after": 1560.5
+        },
+        "benchmarkIndex": null
+      }
+    }
+  ],
+  "events": [
+    {
+      "name": "navigationStart",
+      "kind": "navigation",
+      "before": null,
+      "after": {
+        "ms": 0,
+        "n": 5
+      },
+      "delta": null,
+      "pairs": [
+        {
+          "index": 1,
+          "before": null,
+          "after": {
+            "ms": 0,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 2,
+          "before": null,
+          "after": {
+            "ms": 0,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 3,
+          "before": null,
+          "after": {
+            "ms": 0,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 4,
+          "before": null,
+          "after": {
+            "ms": 0,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 5,
+          "before": null,
+          "after": {
+            "ms": 0,
+            "n": 1
+          },
+          "delta": null
+        }
+      ]
+    },
+    {
+      "name": "fetchStart",
+      "kind": "navigation",
+      "before": null,
+      "after": {
+        "ms": 14.6,
+        "n": 5
+      },
+      "delta": null,
+      "pairs": [
+        {
+          "index": 1,
+          "before": null,
+          "after": {
+            "ms": 2.7,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 2,
+          "before": null,
+          "after": {
+            "ms": 17.2,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 3,
+          "before": null,
+          "after": {
+            "ms": 10.5,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 4,
+          "before": null,
+          "after": {
+            "ms": 17.1,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 5,
+          "before": null,
+          "after": {
+            "ms": 14.6,
+            "n": 1
+          },
+          "delta": null
+        }
+      ]
+    },
+    {
+      "name": "responseEnd",
+      "kind": "navigation",
+      "before": null,
+      "after": {
+        "ms": 658.3,
+        "n": 5
+      },
+      "delta": null,
+      "pairs": [
+        {
+          "index": 1,
+          "before": null,
+          "after": {
+            "ms": 609.1,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 2,
+          "before": null,
+          "after": {
+            "ms": 676.6,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 3,
+          "before": null,
+          "after": {
+            "ms": 633.9,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 4,
+          "before": null,
+          "after": {
+            "ms": 671,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 5,
+          "before": null,
+          "after": {
+            "ms": 658.3,
+            "n": 1
+          },
+          "delta": null
+        }
+      ]
+    },
+    {
+      "name": "commitNavigationEnd",
+      "kind": "navigation",
+      "before": null,
+      "after": {
+        "ms": 722.9,
+        "n": 5
+      },
+      "delta": null,
+      "pairs": [
+        {
+          "index": 1,
+          "before": null,
+          "after": {
+            "ms": 614.8,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 2,
+          "before": null,
+          "after": {
+            "ms": 740.4,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 3,
+          "before": null,
+          "after": {
+            "ms": 691.8,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 4,
+          "before": null,
+          "after": {
+            "ms": 722.9,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 5,
+          "before": null,
+          "after": {
+            "ms": 752,
+            "n": 1
+          },
+          "delta": null
+        }
+      ]
+    },
+    {
+      "name": "domLoading",
+      "kind": "navigation",
+      "before": null,
+      "after": {
+        "ms": 723.7,
+        "n": 5
+      },
+      "delta": null,
+      "pairs": [
+        {
+          "index": 1,
+          "before": null,
+          "after": {
+            "ms": 615.6,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 2,
+          "before": null,
+          "after": {
+            "ms": 740.9,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 3,
+          "before": null,
+          "after": {
+            "ms": 692.6,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 4,
+          "before": null,
+          "after": {
+            "ms": 723.7,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 5,
+          "before": null,
+          "after": {
+            "ms": 753.3,
+            "n": 1
+          },
+          "delta": null
+        }
+      ]
+    },
+    {
+      "name": "domInteractive",
+      "kind": "navigation",
+      "before": null,
+      "after": {
+        "ms": 942.5,
+        "n": 5
+      },
+      "delta": null,
+      "pairs": [
+        {
+          "index": 1,
+          "before": null,
+          "after": {
+            "ms": 686,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 2,
+          "before": null,
+          "after": {
+            "ms": 942.5,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 3,
+          "before": null,
+          "after": {
+            "ms": 876.6,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 4,
+          "before": null,
+          "after": {
+            "ms": 960.3,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 5,
+          "before": null,
+          "after": {
+            "ms": 960.5,
+            "n": 1
+          },
+          "delta": null
+        }
+      ]
+    },
+    {
+      "name": "loadpage",
+      "kind": "mark",
+      "before": null,
+      "after": {
+        "ms": 2310.9,
+        "n": 5
+      },
+      "delta": null,
+      "pairs": [
+        {
+          "index": 1,
+          "before": null,
+          "after": {
+            "ms": 2011.5,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 2,
+          "before": null,
+          "after": {
+            "ms": 2364.5,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 3,
+          "before": null,
+          "after": {
+            "ms": 2255.4,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 4,
+          "before": null,
+          "after": {
+            "ms": 2310.9,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 5,
+          "before": null,
+          "after": {
+            "ms": 2357.2,
+            "n": 1
+          },
+          "delta": null
+        }
+      ]
+    },
+    {
+      "name": "domContentLoadedEventStart",
+      "kind": "navigation",
+      "before": null,
+      "after": {
+        "ms": 2445.5,
+        "n": 5
+      },
+      "delta": null,
+      "pairs": [
+        {
+          "index": 1,
+          "before": null,
+          "after": {
+            "ms": 2043.4,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 2,
+          "before": null,
+          "after": {
+            "ms": 2498.7,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 3,
+          "before": null,
+          "after": {
+            "ms": 2381,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 4,
+          "before": null,
+          "after": {
+            "ms": 2445.5,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 5,
+          "before": null,
+          "after": {
+            "ms": 2509.2,
+            "n": 1
+          },
+          "delta": null
+        }
+      ]
+    },
+    {
+      "name": "domContentLoadedEventEnd",
+      "kind": "navigation",
+      "before": null,
+      "after": {
+        "ms": 2446.3,
+        "n": 5
+      },
+      "delta": null,
+      "pairs": [
+        {
+          "index": 1,
+          "before": null,
+          "after": {
+            "ms": 2044.6,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 2,
+          "before": null,
+          "after": {
+            "ms": 2500.6,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 3,
+          "before": null,
+          "after": {
+            "ms": 2382.8,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 4,
+          "before": null,
+          "after": {
+            "ms": 2446.3,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 5,
+          "before": null,
+          "after": {
+            "ms": 2511.3,
+            "n": 1
+          },
+          "delta": null
+        }
+      ]
+    },
+    {
+      "name": "domComplete",
+      "kind": "navigation",
+      "before": null,
+      "after": {
+        "ms": 4242.3,
+        "n": 5
+      },
+      "delta": null,
+      "pairs": [
+        {
+          "index": 1,
+          "before": null,
+          "after": {
+            "ms": 3881.3,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 2,
+          "before": null,
+          "after": {
+            "ms": 4241.4,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 3,
+          "before": null,
+          "after": {
+            "ms": 4865.9,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 4,
+          "before": null,
+          "after": {
+            "ms": 5013.8,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 5,
+          "before": null,
+          "after": {
+            "ms": 4242.3,
+            "n": 1
+          },
+          "delta": null
+        }
+      ]
+    },
+    {
+      "name": "loadEventStart",
+      "kind": "navigation",
+      "before": null,
+      "after": {
+        "ms": 4242.3,
+        "n": 5
+      },
+      "delta": null,
+      "pairs": [
+        {
+          "index": 1,
+          "before": null,
+          "after": {
+            "ms": 3881.3,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 2,
+          "before": null,
+          "after": {
+            "ms": 4241.4,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 3,
+          "before": null,
+          "after": {
+            "ms": 4865.9,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 4,
+          "before": null,
+          "after": {
+            "ms": 5013.8,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 5,
+          "before": null,
+          "after": {
+            "ms": 4242.3,
+            "n": 1
+          },
+          "delta": null
+        }
+      ]
+    },
+    {
+      "name": "loadEventEnd",
+      "kind": "navigation",
+      "before": null,
+      "after": {
+        "ms": 4243,
+        "n": 5
+      },
+      "delta": null,
+      "pairs": [
+        {
+          "index": 1,
+          "before": null,
+          "after": {
+            "ms": 3881.3,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 2,
+          "before": null,
+          "after": {
+            "ms": 4241.5,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 3,
+          "before": null,
+          "after": {
+            "ms": 4865.9,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 4,
+          "before": null,
+          "after": {
+            "ms": 5013.8,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 5,
+          "before": null,
+          "after": {
+            "ms": 4243,
+            "n": 1
+          },
+          "delta": null
+        }
+      ]
+    },
+    {
+      "name": "mas-commerce-service:ready",
+      "kind": "measure",
+      "before": null,
+      "after": {
+        "ms": 5346.1,
+        "dur": 10.6,
+        "n": 5
+      },
+      "delta": null,
+      "pairs": [
+        {
+          "index": 1,
+          "before": null,
+          "after": {
+            "ms": 5020.9,
+            "dur": 10.6,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 2,
+          "before": null,
+          "after": {
+            "ms": 5442,
+            "dur": 8.4,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 3,
+          "before": null,
+          "after": {
+            "ms": 5294.7,
+            "dur": 10.3,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 4,
+          "before": null,
+          "after": {
+            "ms": 5346.1,
+            "dur": 10.6,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 5,
+          "before": null,
+          "after": {
+            "ms": 5447.1,
+            "dur": 15.6,
+            "n": 1
+          },
+          "delta": null
+        }
+      ]
+    },
+    {
+      "name": "mas-commerce-service:start",
+      "kind": "mark",
+      "before": null,
+      "after": {
+        "ms": 5346.1,
+        "n": 5
+      },
+      "delta": null,
+      "pairs": [
+        {
+          "index": 1,
+          "before": null,
+          "after": {
+            "ms": 5020.9,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 2,
+          "before": null,
+          "after": {
+            "ms": 5442,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 3,
+          "before": null,
+          "after": {
+            "ms": 5294.7,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 4,
+          "before": null,
+          "after": {
+            "ms": 5346.1,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 5,
+          "before": null,
+          "after": {
+            "ms": 5447.1,
+            "n": 1
+          },
+          "delta": null
+        }
+      ]
+    },
+    {
+      "name": "mas-commerce-service:ready",
+      "kind": "mark",
+      "before": null,
+      "after": {
+        "ms": 5356.7,
+        "n": 5
+      },
+      "delta": null,
+      "pairs": [
+        {
+          "index": 1,
+          "before": null,
+          "after": {
+            "ms": 5031.5,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 2,
+          "before": null,
+          "after": {
+            "ms": 5450.4,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 3,
+          "before": null,
+          "after": {
+            "ms": 5305,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 4,
+          "before": null,
+          "after": {
+            "ms": 5356.7,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 5,
+          "before": null,
+          "after": {
+            "ms": 5462.6,
+            "n": 1
+          },
+          "delta": null
+        }
+      ]
+    },
+    {
+      "name": "aem-fragment:369630bd-47aa-4eeb-9660-0fa52158d910-prod-default:1:start",
+      "kind": "mark",
+      "before": null,
+      "after": {
+        "ms": 5358.7,
+        "n": 5
+      },
+      "delta": null,
+      "pairs": [
+        {
+          "index": 1,
+          "before": null,
+          "after": {
+            "ms": 5034,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 2,
+          "before": null,
+          "after": {
+            "ms": 5452.1,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 3,
+          "before": null,
+          "after": {
+            "ms": 5306.3,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 4,
+          "before": null,
+          "after": {
+            "ms": 5358.7,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 5,
+          "before": null,
+          "after": {
+            "ms": 5464.9,
+            "n": 1
+          },
+          "delta": null
+        }
+      ]
+    },
+    {
+      "name": "aem-fragment:369630bd-47aa-4eeb-9660-0fa52158d910-prod-default:1:duration",
+      "kind": "measure",
+      "before": null,
+      "after": {
+        "ms": 5967.7,
+        "dur": 67.6,
+        "n": 5
+      },
+      "delta": null,
+      "pairs": [
+        {
+          "index": 1,
+          "before": null,
+          "after": {
+            "ms": 5655.8,
+            "dur": 43.4,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 2,
+          "before": null,
+          "after": {
+            "ms": 6070.7,
+            "dur": 24.2,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 3,
+          "before": null,
+          "after": {
+            "ms": 5926,
+            "dur": 75,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 4,
+          "before": null,
+          "after": {
+            "ms": 5967.7,
+            "dur": 70.6,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 5,
+          "before": null,
+          "after": {
+            "ms": 6116,
+            "dur": 67.6,
+            "n": 1
+          },
+          "delta": null
+        }
+      ]
+    },
+    {
+      "name": "aem-fragment:45b98b9f-55cf-4cbd-97ea-ece1175a0a83-prod-default:1:duration",
+      "kind": "measure",
+      "before": null,
+      "after": {
+        "ms": 5982.7,
+        "dur": 702.7,
+        "n": 5
+      },
+      "delta": null,
+      "pairs": [
+        {
+          "index": 1,
+          "before": null,
+          "after": {
+            "ms": 5638.1,
+            "dur": 574.6,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 2,
+          "before": null,
+          "after": {
+            "ms": 6072.4,
+            "dur": 746.7,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 3,
+          "before": null,
+          "after": {
+            "ms": 5982.7,
+            "dur": 717.4,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 4,
+          "before": null,
+          "after": {
+            "ms": 5978.7,
+            "dur": 576.1,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 5,
+          "before": null,
+          "after": {
+            "ms": 6139.6,
+            "dur": 702.7,
+            "n": 1
+          },
+          "delta": null
+        }
+      ]
+    },
+    {
+      "name": "aem-fragment:45b98b9f-55cf-4cbd-97ea-ece1175a0a83-prod-default:1:start",
+      "kind": "mark",
+      "before": null,
+      "after": {
+        "ms": 5982.7,
+        "n": 5
+      },
+      "delta": null,
+      "pairs": [
+        {
+          "index": 1,
+          "before": null,
+          "after": {
+            "ms": 5638.1,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 2,
+          "before": null,
+          "after": {
+            "ms": 6072.4,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 3,
+          "before": null,
+          "after": {
+            "ms": 5982.7,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 4,
+          "before": null,
+          "after": {
+            "ms": 5978.7,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 5,
+          "before": null,
+          "after": {
+            "ms": 6139.6,
+            "n": 1
+          },
+          "delta": null
+        }
+      ]
+    },
+    {
+      "name": "aem-fragment:883af3cb-8dcb-45c7-bd0c-1dfbe6196079-prod-default:1:duration",
+      "kind": "measure",
+      "before": null,
+      "after": {
+        "ms": 5988.4,
+        "dur": 579.6,
+        "n": 5
+      },
+      "delta": null,
+      "pairs": [
+        {
+          "index": 1,
+          "before": null,
+          "after": {
+            "ms": 5662.3,
+            "dur": 612.8,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 2,
+          "before": null,
+          "after": {
+            "ms": 6069.1,
+            "dur": 748.1,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 3,
+          "before": null,
+          "after": {
+            "ms": 5955.1,
+            "dur": 568.5,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 4,
+          "before": null,
+          "after": {
+            "ms": 5988.4,
+            "dur": 579.6,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 5,
+          "before": null,
+          "after": {
+            "ms": 6075.2,
+            "dur": 570.6,
+            "n": 1
+          },
+          "delta": null
+        }
+      ]
+    },
+    {
+      "name": "aem-fragment:883af3cb-8dcb-45c7-bd0c-1dfbe6196079-prod-default:1:start",
+      "kind": "mark",
+      "before": null,
+      "after": {
+        "ms": 5988.4,
+        "n": 5
+      },
+      "delta": null,
+      "pairs": [
+        {
+          "index": 1,
+          "before": null,
+          "after": {
+            "ms": 5662.3,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 2,
+          "before": null,
+          "after": {
+            "ms": 6069.1,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 3,
+          "before": null,
+          "after": {
+            "ms": 5955.1,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 4,
+          "before": null,
+          "after": {
+            "ms": 5988.4,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 5,
+          "before": null,
+          "after": {
+            "ms": 6075.2,
+            "n": 1
+          },
+          "delta": null
+        }
+      ]
+    },
+    {
+      "name": "aem-fragment:1f0f7ca5-bdcc-4294-8dc7-5497bedd54a7-prod-default:1:duration",
+      "kind": "measure",
+      "before": null,
+      "after": {
+        "ms": 6003.3,
+        "dur": 614.4,
+        "n": 5
+      },
+      "delta": null,
+      "pairs": [
+        {
+          "index": 1,
+          "before": null,
+          "after": {
+            "ms": 5644.2,
+            "dur": 614.4,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 2,
+          "before": null,
+          "after": {
+            "ms": 6075.5,
+            "dur": 743.8,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 3,
+          "before": null,
+          "after": {
+            "ms": 5958.9,
+            "dur": 607.1,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 4,
+          "before": null,
+          "after": {
+            "ms": 6003.3,
+            "dur": 584.5,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 5,
+          "before": null,
+          "after": {
+            "ms": 6098.3,
+            "dur": 738.7,
+            "n": 1
+          },
+          "delta": null
+        }
+      ]
+    },
+    {
+      "name": "aem-fragment:1f0f7ca5-bdcc-4294-8dc7-5497bedd54a7-prod-default:1:start",
+      "kind": "mark",
+      "before": null,
+      "after": {
+        "ms": 6003.3,
+        "n": 5
+      },
+      "delta": null,
+      "pairs": [
+        {
+          "index": 1,
+          "before": null,
+          "after": {
+            "ms": 5644.2,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 2,
+          "before": null,
+          "after": {
+            "ms": 6075.5,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 3,
+          "before": null,
+          "after": {
+            "ms": 5958.9,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 4,
+          "before": null,
+          "after": {
+            "ms": 6003.3,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 5,
+          "before": null,
+          "after": {
+            "ms": 6098.3,
+            "n": 1
+          },
+          "delta": null
+        }
+      ]
+    },
+    {
+      "name": "aem-fragment:4e3e071a-1d80-47a8-ab9f-d25ca2eb3592-prod-default:1:duration",
+      "kind": "measure",
+      "before": null,
+      "after": {
+        "ms": 6005.6,
+        "dur": 654.9,
+        "n": 5
+      },
+      "delta": null,
+      "pairs": [
+        {
+          "index": 1,
+          "before": null,
+          "after": {
+            "ms": 5672.6,
+            "dur": 654.9,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 2,
+          "before": null,
+          "after": {
+            "ms": 6044.2,
+            "dur": 569.8,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 3,
+          "before": null,
+          "after": {
+            "ms": 5962.6,
+            "dur": 731.8,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 4,
+          "before": null,
+          "after": {
+            "ms": 6005.6,
+            "dur": 637.2,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 5,
+          "before": null,
+          "after": {
+            "ms": 6087.5,
+            "dur": 745.2,
+            "n": 1
+          },
+          "delta": null
+        }
+      ]
+    },
+    {
+      "name": "aem-fragment:4e3e071a-1d80-47a8-ab9f-d25ca2eb3592-prod-default:1:start",
+      "kind": "mark",
+      "before": null,
+      "after": {
+        "ms": 6005.6,
+        "n": 5
+      },
+      "delta": null,
+      "pairs": [
+        {
+          "index": 1,
+          "before": null,
+          "after": {
+            "ms": 5672.6,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 2,
+          "before": null,
+          "after": {
+            "ms": 6044.2,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 3,
+          "before": null,
+          "after": {
+            "ms": 5962.6,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 4,
+          "before": null,
+          "after": {
+            "ms": 6005.6,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 5,
+          "before": null,
+          "after": {
+            "ms": 6087.5,
+            "n": 1
+          },
+          "delta": null
+        }
+      ]
+    },
+    {
+      "name": "aem-fragment:08350c9b-b3aa-4dbb-8905-95fb10d7784b-prod-default:1:duration",
+      "kind": "measure",
+      "before": null,
+      "after": {
+        "ms": 6010.4,
+        "dur": 725.4,
+        "n": 5
+      },
+      "delta": null,
+      "pairs": [
+        {
+          "index": 1,
+          "before": null,
+          "after": {
+            "ms": 5631,
+            "dur": 574.1,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 2,
+          "before": null,
+          "after": {
+            "ms": 6058.4,
+            "dur": 751.4,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 3,
+          "before": null,
+          "after": {
+            "ms": 5970.8,
+            "dur": 725.4,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 4,
+          "before": null,
+          "after": {
+            "ms": 6010.4,
+            "dur": 775.3,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 5,
+          "before": null,
+          "after": {
+            "ms": 6130,
+            "dur": 709.3,
+            "n": 1
+          },
+          "delta": null
+        }
+      ]
+    },
+    {
+      "name": "aem-fragment:08350c9b-b3aa-4dbb-8905-95fb10d7784b-prod-default:1:start",
+      "kind": "mark",
+      "before": null,
+      "after": {
+        "ms": 6010.4,
+        "n": 5
+      },
+      "delta": null,
+      "pairs": [
+        {
+          "index": 1,
+          "before": null,
+          "after": {
+            "ms": 5631,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 2,
+          "before": null,
+          "after": {
+            "ms": 6058.4,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 3,
+          "before": null,
+          "after": {
+            "ms": 5970.8,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 4,
+          "before": null,
+          "after": {
+            "ms": 6010.4,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 5,
+          "before": null,
+          "after": {
+            "ms": 6130,
+            "n": 1
+          },
+          "delta": null
+        }
+      ]
+    },
+    {
+      "name": "aem-fragment:f9f95414-f970-4027-818d-8af6708faacf-prod-default:1:duration",
+      "kind": "measure",
+      "before": null,
+      "after": {
+        "ms": 6018.1,
+        "dur": 623.3,
+        "n": 5
+      },
+      "delta": null,
+      "pairs": [
+        {
+          "index": 1,
+          "before": null,
+          "after": {
+            "ms": 5648.8,
+            "dur": 623.3,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 2,
+          "before": null,
+          "after": {
+            "ms": 6050.2,
+            "dur": 579.9,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 3,
+          "before": null,
+          "after": {
+            "ms": 5932.8,
+            "dur": 567.7,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 4,
+          "before": null,
+          "after": {
+            "ms": 6018.1,
+            "dur": 772,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 5,
+          "before": null,
+          "after": {
+            "ms": 6143.8,
+            "dur": 700.1,
+            "n": 1
+          },
+          "delta": null
+        }
+      ]
+    },
+    {
+      "name": "aem-fragment:f9f95414-f970-4027-818d-8af6708faacf-prod-default:1:start",
+      "kind": "mark",
+      "before": null,
+      "after": {
+        "ms": 6018.1,
+        "n": 5
+      },
+      "delta": null,
+      "pairs": [
+        {
+          "index": 1,
+          "before": null,
+          "after": {
+            "ms": 5648.8,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 2,
+          "before": null,
+          "after": {
+            "ms": 6050.2,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 3,
+          "before": null,
+          "after": {
+            "ms": 5932.8,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 4,
+          "before": null,
+          "after": {
+            "ms": 6018.1,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 5,
+          "before": null,
+          "after": {
+            "ms": 6143.8,
+            "n": 1
+          },
+          "delta": null
+        }
+      ]
+    },
+    {
+      "name": "wcs:r_JXAnlFI7xD6FxWKl2ODvZriLYBoSL701Kd1hRyhe8:1796640605579qsdzp:duration",
+      "kind": "measure",
+      "before": null,
+      "after": {
+        "ms": 6341.1,
+        "dur": 574.7,
+        "n": 1
+      },
+      "delta": null,
+      "pairs": [
+        {
+          "index": 1,
+          "before": null,
+          "after": {
+            "ms": 6341.1,
+            "dur": 574.7,
+            "n": 1
+          },
+          "delta": null
+        }
+      ]
+    },
+    {
+      "name": "wcs:r_JXAnlFI7xD6FxWKl2ODvZriLYBoSL701Kd1hRyhe8:1796640605579qsdzp:start",
+      "kind": "mark",
+      "before": null,
+      "after": {
+        "ms": 6341.1,
+        "n": 1
+      },
+      "delta": null,
+      "pairs": [
+        {
+          "index": 1,
+          "before": null,
+          "after": {
+            "ms": 6341.1,
+            "n": 1
+          },
+          "delta": null
+        }
+      ]
+    },
+    {
+      "name": "wcs:r_JXAnlFI7xD6FxWKl2ODvZriLYBoSL701Kd1hRyhe8:1796640619588gwsvo:duration",
+      "kind": "measure",
+      "before": null,
+      "after": {
+        "ms": 6648.4,
+        "dur": 574.4,
+        "n": 1
+      },
+      "delta": null,
+      "pairs": [
+        {
+          "index": 4,
+          "before": null,
+          "after": {
+            "ms": 6648.4,
+            "dur": 574.4,
+            "n": 1
+          },
+          "delta": null
+        }
+      ]
+    },
+    {
+      "name": "wcs:r_JXAnlFI7xD6FxWKl2ODvZriLYBoSL701Kd1hRyhe8:1796640619588gwsvo:start",
+      "kind": "mark",
+      "before": null,
+      "after": {
+        "ms": 6648.4,
+        "n": 1
+      },
+      "delta": null,
+      "pairs": [
+        {
+          "index": 4,
+          "before": null,
+          "after": {
+            "ms": 6648.4,
+            "n": 1
+          },
+          "delta": null
+        }
+      ]
+    },
+    {
+      "name": "wcs:r_JXAnlFI7xD6FxWKl2ODvZriLYBoSL701Kd1hRyhe8:1796640615686xf7ar:duration",
+      "kind": "measure",
+      "before": null,
+      "after": {
+        "ms": 6861.4,
+        "dur": 571.6,
+        "n": 1
+      },
+      "delta": null,
+      "pairs": [
+        {
+          "index": 3,
+          "before": null,
+          "after": {
+            "ms": 6861.4,
+            "dur": 571.6,
+            "n": 1
+          },
+          "delta": null
+        }
+      ]
+    },
+    {
+      "name": "wcs:r_JXAnlFI7xD6FxWKl2ODvZriLYBoSL701Kd1hRyhe8:1796640615686xf7ar:start",
+      "kind": "mark",
+      "before": null,
+      "after": {
+        "ms": 6861.4,
+        "n": 1
+      },
+      "delta": null,
+      "pairs": [
+        {
+          "index": 3,
+          "before": null,
+          "after": {
+            "ms": 6861.4,
+            "n": 1
+          },
+          "delta": null
+        }
+      ]
+    },
+    {
+      "name": "wcs:r_JXAnlFI7xD6FxWKl2ODvZriLYBoSL701Kd1hRyhe8:1796640621739lliyj:duration",
+      "kind": "measure",
+      "before": null,
+      "after": {
+        "ms": 6930,
+        "dur": 575.6,
+        "n": 1
+      },
+      "delta": null,
+      "pairs": [
+        {
+          "index": 2,
+          "before": null,
+          "after": {
+            "ms": 6930,
+            "dur": 575.6,
+            "n": 1
+          },
+          "delta": null
+        }
+      ]
+    },
+    {
+      "name": "wcs:r_JXAnlFI7xD6FxWKl2ODvZriLYBoSL701Kd1hRyhe8:1796640621739lliyj:start",
+      "kind": "mark",
+      "before": null,
+      "after": {
+        "ms": 6930,
+        "n": 1
+      },
+      "delta": null,
+      "pairs": [
+        {
+          "index": 2,
+          "before": null,
+          "after": {
+            "ms": 6930,
+            "n": 1
+          },
+          "delta": null
+        }
+      ]
+    },
+    {
+      "name": "wcs:r_JXAnlFI7xD6FxWKl2ODvZriLYBoSL701Kd1hRyhe8:17966406182243wuhg:duration",
+      "kind": "measure",
+      "before": null,
+      "after": {
+        "ms": 7054,
+        "dur": 578.6,
+        "n": 1
+      },
+      "delta": null,
+      "pairs": [
+        {
+          "index": 5,
+          "before": null,
+          "after": {
+            "ms": 7054,
+            "dur": 578.6,
+            "n": 1
+          },
+          "delta": null
+        }
+      ]
+    },
+    {
+      "name": "wcs:r_JXAnlFI7xD6FxWKl2ODvZriLYBoSL701Kd1hRyhe8:17966406182243wuhg:start",
+      "kind": "mark",
+      "before": null,
+      "after": {
+        "ms": 7054,
+        "n": 1
+      },
+      "delta": null,
+      "pairs": [
+        {
+          "index": 5,
+          "before": null,
+          "after": {
+            "ms": 7054,
+            "n": 1
+          },
+          "delta": null
+        }
+      ]
+    },
+    {
+      "name": "Gnav-Start",
+      "kind": "mark",
+      "before": null,
+      "after": {
+        "ms": 7602.3,
+        "n": 5
+      },
+      "delta": null,
+      "pairs": [
+        {
+          "index": 1,
+          "before": null,
+          "after": {
+            "ms": 7179.6,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 2,
+          "before": null,
+          "after": {
+            "ms": 7602.3,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 3,
+          "before": null,
+          "after": {
+            "ms": 7599.1,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 4,
+          "before": null,
+          "after": {
+            "ms": 7615.3,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 5,
+          "before": null,
+          "after": {
+            "ms": 7844,
+            "n": 1
+          },
+          "delta": null
+        }
+      ]
+    },
+    {
+      "name": "firstContentfulPaint",
+      "kind": "paint",
+      "before": null,
+      "after": {
+        "ms": 7979.4,
+        "n": 5
+      },
+      "delta": null,
+      "pairs": [
+        {
+          "index": 1,
+          "before": null,
+          "after": {
+            "ms": 7295.2,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 2,
+          "before": null,
+          "after": {
+            "ms": 7979.4,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 3,
+          "before": null,
+          "after": {
+            "ms": 7970.4,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 4,
+          "before": null,
+          "after": {
+            "ms": 8032.8,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 5,
+          "before": null,
+          "after": {
+            "ms": 8282.1,
+            "n": 1
+          },
+          "delta": null
+        }
+      ]
+    },
+    {
+      "name": "firstImagePaint",
+      "kind": "paint",
+      "before": null,
+      "after": {
+        "ms": 7979.4,
+        "n": 5
+      },
+      "delta": null,
+      "pairs": [
+        {
+          "index": 1,
+          "before": null,
+          "after": {
+            "ms": 7295.2,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 2,
+          "before": null,
+          "after": {
+            "ms": 7979.4,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 3,
+          "before": null,
+          "after": {
+            "ms": 7970.4,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 4,
+          "before": null,
+          "after": {
+            "ms": 8032.8,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 5,
+          "before": null,
+          "after": {
+            "ms": 8282.1,
+            "n": 1
+          },
+          "delta": null
+        }
+      ]
+    },
+    {
+      "name": "firstMeaningfulPaint",
+      "kind": "paint",
+      "before": null,
+      "after": {
+        "ms": 7979.4,
+        "n": 5
+      },
+      "delta": null,
+      "pairs": [
+        {
+          "index": 1,
+          "before": null,
+          "after": {
+            "ms": 7295.2,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 2,
+          "before": null,
+          "after": {
+            "ms": 7979.4,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 3,
+          "before": null,
+          "after": {
+            "ms": 7970.4,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 4,
+          "before": null,
+          "after": {
+            "ms": 8032.8,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 5,
+          "before": null,
+          "after": {
+            "ms": 8282.1,
+            "n": 1
+          },
+          "delta": null
+        }
+      ]
+    },
+    {
+      "name": "firstMeaningfulPaintCandidate",
+      "kind": "paint",
+      "before": null,
+      "after": {
+        "ms": 7979.4,
+        "n": 5
+      },
+      "delta": null,
+      "pairs": [
+        {
+          "index": 1,
+          "before": null,
+          "after": {
+            "ms": 7295.2,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 2,
+          "before": null,
+          "after": {
+            "ms": 7979.4,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 3,
+          "before": null,
+          "after": {
+            "ms": 7970.4,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 4,
+          "before": null,
+          "after": {
+            "ms": 8032.8,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 5,
+          "before": null,
+          "after": {
+            "ms": 8282.1,
+            "n": 1
+          },
+          "delta": null
+        }
+      ]
+    },
+    {
+      "name": "firstPaint",
+      "kind": "paint",
+      "before": null,
+      "after": {
+        "ms": 7979.4,
+        "n": 5
+      },
+      "delta": null,
+      "pairs": [
+        {
+          "index": 1,
+          "before": null,
+          "after": {
+            "ms": 7295.2,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 2,
+          "before": null,
+          "after": {
+            "ms": 7979.4,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 3,
+          "before": null,
+          "after": {
+            "ms": 7970.4,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 4,
+          "before": null,
+          "after": {
+            "ms": 8032.8,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 5,
+          "before": null,
+          "after": {
+            "ms": 8282.1,
+            "n": 1
+          },
+          "delta": null
+        }
+      ]
+    },
+    {
+      "name": "largestContentfulPaint::Candidate",
+      "kind": "paint",
+      "before": null,
+      "after": {
+        "ms": 7979.4,
+        "n": 5
+      },
+      "delta": null,
+      "pairs": [
+        {
+          "index": 1,
+          "before": null,
+          "after": {
+            "ms": 7295.2,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 2,
+          "before": null,
+          "after": {
+            "ms": 7979.4,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 3,
+          "before": null,
+          "after": {
+            "ms": 7970.4,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 4,
+          "before": null,
+          "after": {
+            "ms": 8032.8,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 5,
+          "before": null,
+          "after": {
+            "ms": 8282.1,
+            "n": 1
+          },
+          "delta": null
+        }
+      ]
+    },
+    {
+      "name": "LargestImagePaint::Candidate",
+      "kind": "paint",
+      "before": null,
+      "after": {
+        "ms": 7979.4,
+        "n": 5
+      },
+      "delta": null,
+      "pairs": [
+        {
+          "index": 1,
+          "before": null,
+          "after": {
+            "ms": 7295.2,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 2,
+          "before": null,
+          "after": {
+            "ms": 7979.4,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 3,
+          "before": null,
+          "after": {
+            "ms": 7970.4,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 4,
+          "before": null,
+          "after": {
+            "ms": 8032.8,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 5,
+          "before": null,
+          "after": {
+            "ms": 8282.1,
+            "n": 1
+          },
+          "delta": null
+        }
+      ]
+    },
+    {
+      "name": "LargestTextPaint::Candidate",
+      "kind": "paint",
+      "before": null,
+      "after": {
+        "ms": 8051.7,
+        "n": 5
+      },
+      "delta": null,
+      "pairs": [
+        {
+          "index": 1,
+          "before": null,
+          "after": {
+            "ms": 7399,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 2,
+          "before": null,
+          "after": {
+            "ms": 8025,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 3,
+          "before": null,
+          "after": {
+            "ms": 8051.7,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 4,
+          "before": null,
+          "after": {
+            "ms": 8092.6,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 5,
+          "before": null,
+          "after": {
+            "ms": 8392.9,
+            "n": 1
+          },
+          "delta": null
+        }
+      ]
+    },
+    {
+      "name": "aem-fragment:6d0902bd-9876-4beb-b3f0-73115678afb8-prod-default:1:duration",
+      "kind": "measure",
+      "before": null,
+      "after": {
+        "ms": 13700.2,
+        "dur": 575.8,
+        "n": 5
+      },
+      "delta": null,
+      "pairs": [
+        {
+          "index": 1,
+          "before": null,
+          "after": {
+            "ms": 12923.6,
+            "dur": 575.8,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 2,
+          "before": null,
+          "after": {
+            "ms": 13516.3,
+            "dur": 578.3,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 3,
+          "before": null,
+          "after": {
+            "ms": 13700.2,
+            "dur": 572.3,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 4,
+          "before": null,
+          "after": {
+            "ms": 13883.2,
+            "dur": 571.8,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 5,
+          "before": null,
+          "after": {
+            "ms": 14067.5,
+            "dur": 576.1,
+            "n": 1
+          },
+          "delta": null
+        }
+      ]
+    },
+    {
+      "name": "aem-fragment:6d0902bd-9876-4beb-b3f0-73115678afb8-prod-default:1:start",
+      "kind": "mark",
+      "before": null,
+      "after": {
+        "ms": 13700.2,
+        "n": 5
+      },
+      "delta": null,
+      "pairs": [
+        {
+          "index": 1,
+          "before": null,
+          "after": {
+            "ms": 12923.6,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 2,
+          "before": null,
+          "after": {
+            "ms": 13516.3,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 3,
+          "before": null,
+          "after": {
+            "ms": 13700.2,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 4,
+          "before": null,
+          "after": {
+            "ms": 13883.2,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 5,
+          "before": null,
+          "after": {
+            "ms": 14067.5,
+            "n": 1
+          },
+          "delta": null
+        }
+      ]
+    },
+    {
+      "name": "snaptr",
+      "kind": "mark",
+      "before": null,
+      "after": {
+        "ms": 21821.1,
+        "n": 5
+      },
+      "delta": null,
+      "pairs": [
+        {
+          "index": 1,
+          "before": null,
+          "after": {
+            "ms": 22371.6,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 2,
+          "before": null,
+          "after": {
+            "ms": 22076.4,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 3,
+          "before": null,
+          "after": {
+            "ms": 21266.1,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 4,
+          "before": null,
+          "after": {
+            "ms": 21352.5,
+            "n": 1
+          },
+          "delta": null
+        },
+        {
+          "index": 5,
+          "before": null,
+          "after": {
+            "ms": 21821.1,
+            "n": 1
+          },
+          "delta": null
+        }
+      ]
+    }
+  ],
+  "preloads": {
+    "before": null,
+    "after": {
+      "total": 8,
+      "unused": 2
+    },
+    "rows": [
+      {
+        "url": "https://assets.adobedtm.com/d4d114c60e50/a0e989131fd5/launch-2c94beadc94f-development.min.js",
+        "source": "script",
+        "type": "Script",
+        "before": null,
+        "after": {
+          "loads": 5,
+          "unused": 5
+        }
+      },
+      {
+        "url": "https://main--federal--adobecom.aem.live/federal/assets/data/mep-xlg-tags.json",
+        "source": "script",
+        "type": "Other",
+        "before": null,
+        "after": {
+          "loads": 5,
+          "unused": 5
+        }
+      }
+    ]
+  },
+  "rejectedAttempts": [],
+  "changes": {
+    "kinds": [
+      "query"
+    ],
+    "hints": null,
+    "patchPaths": [],
+    "sourcePaths": [],
+    "prSources": [],
+    "sourceDrift": []
+  },
+  "warnings": [
+    {
+      "kind": "environment-variability",
+      "benchmark": {
+        "min": 1560.5,
+        "max": 3848.5,
+        "ratio": 2.466,
+        "threshold": 1.2
+      },
+      "pairs": [
+        {
+          "pair": 1,
+          "before": null,
+          "after": 3848.5,
+          "ratio": 1
+        },
+        {
+          "pair": 2,
+          "before": null,
+          "after": 2570,
+          "ratio": 1
+        },
+        {
+          "pair": 3,
+          "before": null,
+          "after": 2310.5,
+          "ratio": 1
+        },
+        {
+          "pair": 4,
+          "before": null,
+          "after": 1933,
+          "ratio": 1
+        },
+        {
+          "pair": 5,
+          "before": null,
+          "after": 1560.5,
+          "ratio": 1
+        }
+      ]
+    }
+  ],
+  "artifact": {
+    "name": "perf-ab-mxd5eond-3dxvfzjm",
+    "url": "https://github.com/adobecom/perf-tools/actions/runs/47803962930/artifacts/16053295448",
+    "expiresAt": "2027-03-07T10:49:34.000Z",
+    "expired": false
+  }
+}
