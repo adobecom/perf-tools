@@ -1,6 +1,6 @@
 {
   "schema": "perf-ab/history-v1",
-  "updatedAt": "2026-12-07T10:52:06.884Z",
+  "updatedAt": "2026-12-07T10:53:23.527Z",
   "runs": [
     {
       "id": "47803962972-1",
@@ -115,6 +115,61 @@
         "sha": "79eaab2706eb59f88bfa7f947dcf96f1e4e64b99"
       },
       "detailPath": "data/runs/47803962930-1.json"
+    },
+    {
+      "id": "47803962840-1",
+      "name": null,
+      "config": null,
+      "createdAt": "2026-12-07T10:49:33.000Z",
+      "finishedAt": "2026-12-07T10:53:06.000Z",
+      "status": "ok",
+      "conclusion": "success",
+      "url": "https://main--upp--adobecom.aem.live/homepage/index-loggedout",
+      "profileKey": "lh13.6.0-mobile-devtools-rtt150-tput1638.4-lat562.5-down1474.56-up675-cpu4-412x823@1.75-mobile",
+      "profile": {
+        "name": "Lighthouse mobile, DevTools throttling (Slow 4G, Moto G Power)",
+        "lighthouseVersion": "13.6.0",
+        "chromeVersion": null,
+        "formFactor": "mobile",
+        "throttlingMethod": "devtools",
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.56,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4,
+        "maxWaitForLoad": null,
+        "width": 412,
+        "height": 823,
+        "deviceScaleFactor": 1.75
+      },
+      "egress": {
+        "country": "US",
+        "verified": true,
+        "documentGeo": "unavailable"
+      },
+      "samples": {
+        "requested": 5,
+        "before": 0,
+        "after": 5,
+        "pairs": 5,
+        "rejected": 0
+      },
+      "medians": {
+        "before": null,
+        "after": {
+          "FCP": 8360.294,
+          "LCP": 9641.913,
+          "SI": 26349,
+          "CLS": 0.2381530984204131
+        },
+        "delta": null
+      },
+      "github": {
+        "runUrl": "https://github.com/adobecom/perf-tools/actions/runs/47803962840/attempts/1",
+        "sha": "79eaab2706eb59f88bfa7f947dcf96f1e4e64b99"
+      },
+      "detailPath": "data/runs/47803962840-1.json"
     },
     {
       "id": "47803962810-1",
