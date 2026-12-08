@@ -1,6 +1,6 @@
 {
   "schema": "perf-ab/history-v1",
-  "updatedAt": "2026-12-08T14:42:27.536Z",
+  "updatedAt": "2026-12-08T14:42:58.014Z",
   "runs": [
     {
       "id": "48083955530-1",
@@ -72,6 +72,77 @@
         "sha": "0741afd91ae0b12981b23b315062906a7d16333e"
       },
       "detailPath": "data/runs/48083955530-1.json"
+    },
+    {
+      "id": "48083955456-1",
+      "name": null,
+      "config": null,
+      "createdAt": "2026-12-08T14:39:11.000Z",
+      "finishedAt": "2026-12-08T14:42:40.000Z",
+      "status": "ok",
+      "conclusion": "success",
+      "url": "https://main--da-milo--adobecom.aem.live/drafts/sino/homepage-ideal",
+      "profileKey": "lh13.6.0-mobile-devtools-rtt150-tput1638.4-lat562.5-down1474.56-up675-cpu4-412x823@1.75-mobile",
+      "profile": {
+        "name": "Lighthouse mobile, DevTools throttling (Slow 4G, Moto G Power)",
+        "lighthouseVersion": "13.6.0",
+        "chromeVersion": null,
+        "formFactor": "mobile",
+        "throttlingMethod": "devtools",
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.56,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4,
+        "maxWaitForLoad": null,
+        "width": 412,
+        "height": 823,
+        "deviceScaleFactor": 1.75
+      },
+      "egress": {
+        "country": "US",
+        "verified": true,
+        "documentGeo": "unavailable"
+      },
+      "samples": {
+        "requested": 5,
+        "before": 5,
+        "after": 5,
+        "pairs": 5,
+        "rejected": 0
+      },
+      "medians": {
+        "before": {
+          "performance": 29,
+          "FCP": 7132.294,
+          "LCP": 7132.294,
+          "SI": 16835,
+          "TBT": 2304.966000000006,
+          "CLS": 0
+        },
+        "after": {
+          "performance": 28,
+          "FCP": 6753.801,
+          "LCP": 6753.801,
+          "SI": 19279,
+          "TBT": 2332.2649999999976,
+          "CLS": 0
+        },
+        "delta": {
+          "performance": 1,
+          "FCP": -646.491,
+          "LCP": -646.491,
+          "SI": 2161,
+          "TBT": -74.8999999999296,
+          "CLS": 0
+        }
+      },
+      "github": {
+        "runUrl": "https://github.com/adobecom/perf-tools/actions/runs/48083955456/attempts/1",
+        "sha": "0741afd91ae0b12981b23b315062906a7d16333e"
+      },
+      "detailPath": "data/runs/48083955456-1.json"
     },
     {
       "id": "48083955409-1",
