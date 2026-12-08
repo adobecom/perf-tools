@@ -1,6 +1,6 @@
 {
   "schema": "perf-ab/history-v1",
-  "updatedAt": "2026-12-08T14:42:03.306Z",
+  "updatedAt": "2026-12-08T14:42:27.536Z",
   "runs": [
     {
       "id": "48083955530-1",
@@ -72,6 +72,77 @@
         "sha": "0741afd91ae0b12981b23b315062906a7d16333e"
       },
       "detailPath": "data/runs/48083955530-1.json"
+    },
+    {
+      "id": "48083955409-1",
+      "name": null,
+      "config": null,
+      "createdAt": "2026-12-08T14:39:11.000Z",
+      "finishedAt": "2026-12-08T14:42:12.000Z",
+      "status": "ok",
+      "conclusion": "success",
+      "url": "https://main--da-milo--adobecom.aem.live/drafts/sino/homepage-ideal",
+      "profileKey": "lh13.6.0-desktop-devtools-rtt40-tput10240-lat150-down9216-up9216-cpu1-1350x940@1-desktop",
+      "profile": {
+        "name": "Lighthouse desktop, DevTools throttling (Dense 4G, 1350x940)",
+        "lighthouseVersion": "13.6.0",
+        "chromeVersion": null,
+        "formFactor": "desktop",
+        "throttlingMethod": "devtools",
+        "rttMs": 40,
+        "throughputKbps": 10240,
+        "requestLatencyMs": 150,
+        "downloadThroughputKbps": 9216,
+        "uploadThroughputKbps": 9216,
+        "cpuSlowdownMultiplier": 1,
+        "maxWaitForLoad": null,
+        "width": 1350,
+        "height": 940,
+        "deviceScaleFactor": 1
+      },
+      "egress": {
+        "country": "US",
+        "verified": true,
+        "documentGeo": "unavailable"
+      },
+      "samples": {
+        "requested": 5,
+        "before": 5,
+        "after": 5,
+        "pairs": 5,
+        "rejected": 0
+      },
+      "medians": {
+        "before": {
+          "performance": 53,
+          "FCP": 2200.803,
+          "LCP": 7762.555,
+          "SI": 8840,
+          "TBT": 125.2279999999937,
+          "CLS": 0.04734905510317252
+        },
+        "after": {
+          "performance": 61,
+          "FCP": 1939.726,
+          "LCP": 2940.428,
+          "SI": 8024,
+          "TBT": 217.94400000000132,
+          "CLS": 0.0009022181361818873
+        },
+        "delta": {
+          "performance": 10,
+          "FCP": -347.59799999999996,
+          "LCP": -4926.046,
+          "SI": -686,
+          "TBT": 36.593000000004395,
+          "CLS": -0.04644683696699063
+        }
+      },
+      "github": {
+        "runUrl": "https://github.com/adobecom/perf-tools/actions/runs/48083955409/attempts/1",
+        "sha": "0741afd91ae0b12981b23b315062906a7d16333e"
+      },
+      "detailPath": "data/runs/48083955409-1.json"
     },
     {
       "id": "48025895826-1",
