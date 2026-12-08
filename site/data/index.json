@@ -1,7 +1,178 @@
 {
   "schema": "perf-ab/history-v1",
-  "updatedAt": "2026-12-08T09:05:15.807Z",
+  "updatedAt": "2026-12-08T09:07:53.815Z",
   "runs": [
+    {
+      "id": "48025895826-1",
+      "name": null,
+      "config": null,
+      "createdAt": "2026-12-08T09:05:50.000Z",
+      "finishedAt": "2026-12-08T09:07:43.000Z",
+      "status": "ok",
+      "conclusion": "success",
+      "url": "https://main--da-cc--adobecom.aem.live/products/photoshop",
+      "profileKey": "lh13.6.0-desktop-devtools-rtt40-tput10240-lat150-down9216-up9216-cpu1-1350x940@1-desktop",
+      "profile": {
+        "name": "Lighthouse desktop, DevTools throttling (Dense 4G, 1350x940)",
+        "lighthouseVersion": "13.6.0",
+        "chromeVersion": null,
+        "formFactor": "desktop",
+        "throttlingMethod": "devtools",
+        "rttMs": 40,
+        "throughputKbps": 10240,
+        "requestLatencyMs": 150,
+        "downloadThroughputKbps": 9216,
+        "uploadThroughputKbps": 9216,
+        "cpuSlowdownMultiplier": 1,
+        "maxWaitForLoad": null,
+        "width": 1350,
+        "height": 940,
+        "deviceScaleFactor": 1
+      },
+      "egress": {
+        "country": "US",
+        "verified": true,
+        "documentGeo": "unavailable"
+      },
+      "samples": {
+        "requested": 5,
+        "before": 0,
+        "after": 5,
+        "pairs": 5,
+        "rejected": 0
+      },
+      "medians": {
+        "before": null,
+        "after": {
+          "performance": 48,
+          "FCP": 1770.135,
+          "LCP": 1770.135,
+          "SI": 6458,
+          "TBT": 976.5380000000027,
+          "CLS": 0.00125523159092899
+        },
+        "delta": null
+      },
+      "github": {
+        "runUrl": "https://github.com/adobecom/perf-tools/actions/runs/48025895826/attempts/1",
+        "sha": "e6a98a0451e5450411da66c6353e8bef48d336c7"
+      },
+      "detailPath": "data/runs/48025895826-1.json"
+    },
+    {
+      "id": "48025895643-1",
+      "name": null,
+      "config": null,
+      "createdAt": "2026-12-08T09:05:50.000Z",
+      "finishedAt": "2026-12-08T09:07:51.000Z",
+      "status": "ok",
+      "conclusion": "success",
+      "url": "https://main--da-milo--adobecom.aem.live/drafts/sino/photoshop-ideal",
+      "profileKey": "lh13.6.0-desktop-devtools-rtt40-tput10240-lat150-down9216-up9216-cpu1-1350x940@1-desktop",
+      "profile": {
+        "name": "Lighthouse desktop, DevTools throttling (Dense 4G, 1350x940)",
+        "lighthouseVersion": "13.6.0",
+        "chromeVersion": null,
+        "formFactor": "desktop",
+        "throttlingMethod": "devtools",
+        "rttMs": 40,
+        "throughputKbps": 10240,
+        "requestLatencyMs": 150,
+        "downloadThroughputKbps": 9216,
+        "uploadThroughputKbps": 9216,
+        "cpuSlowdownMultiplier": 1,
+        "maxWaitForLoad": null,
+        "width": 1350,
+        "height": 940,
+        "deviceScaleFactor": 1
+      },
+      "egress": {
+        "country": "US",
+        "verified": true,
+        "documentGeo": "unavailable"
+      },
+      "samples": {
+        "requested": 5,
+        "before": 0,
+        "after": 5,
+        "pairs": 5,
+        "rejected": 0
+      },
+      "medians": {
+        "before": null,
+        "after": {
+          "performance": 65,
+          "FCP": 2417.343,
+          "LCP": 2417.343,
+          "SI": 2877,
+          "TBT": 198.68399999999906,
+          "CLS": 0.16062274428684
+        },
+        "delta": null
+      },
+      "github": {
+        "runUrl": "https://github.com/adobecom/perf-tools/actions/runs/48025895643/attempts/1",
+        "sha": "e6a98a0451e5450411da66c6353e8bef48d336c7"
+      },
+      "detailPath": "data/runs/48025895643-1.json"
+    },
+    {
+      "id": "48025895631-1",
+      "name": null,
+      "config": null,
+      "createdAt": "2026-12-08T09:05:50.000Z",
+      "finishedAt": "2026-12-08T09:07:51.000Z",
+      "status": "ok",
+      "conclusion": "success",
+      "url": "https://main--da-cc--adobecom.aem.live/drafts/ilyas/photoshop",
+      "profileKey": "lh13.6.0-desktop-devtools-rtt40-tput10240-lat150-down9216-up9216-cpu1-1350x940@1-desktop",
+      "profile": {
+        "name": "Lighthouse desktop, DevTools throttling (Dense 4G, 1350x940)",
+        "lighthouseVersion": "13.6.0",
+        "chromeVersion": null,
+        "formFactor": "desktop",
+        "throttlingMethod": "devtools",
+        "rttMs": 40,
+        "throughputKbps": 10240,
+        "requestLatencyMs": 150,
+        "downloadThroughputKbps": 9216,
+        "uploadThroughputKbps": 9216,
+        "cpuSlowdownMultiplier": 1,
+        "maxWaitForLoad": null,
+        "width": 1350,
+        "height": 940,
+        "deviceScaleFactor": 1
+      },
+      "egress": {
+        "country": "US",
+        "verified": true,
+        "documentGeo": "unavailable"
+      },
+      "samples": {
+        "requested": 5,
+        "before": 0,
+        "after": 5,
+        "pairs": 5,
+        "rejected": 0
+      },
+      "medians": {
+        "before": null,
+        "after": {
+          "performance": 38,
+          "FCP": 1982.439,
+          "LCP": 3033.347,
+          "SI": 6890,
+          "TBT": 877.7209999999941,
+          "CLS": 0.006702933193240521
+        },
+        "delta": null
+      },
+      "github": {
+        "runUrl": "https://github.com/adobecom/perf-tools/actions/runs/48025895631/attempts/1",
+        "sha": "e6a98a0451e5450411da66c6353e8bef48d336c7"
+      },
+      "detailPath": "data/runs/48025895631-1.json"
+    },
     {
       "id": "48025113958-1",
       "name": null,
