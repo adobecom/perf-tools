@@ -1,6 +1,6 @@
 {
   "schema": "perf-ab/history-v1",
-  "updatedAt": "2026-12-08T09:08:21.468Z",
+  "updatedAt": "2026-12-08T09:08:54.228Z",
   "runs": [
     {
       "id": "48025895826-1",
@@ -229,6 +229,63 @@
         "sha": "e6a98a0451e5450411da66c6353e8bef48d336c7"
       },
       "detailPath": "data/runs/48025895631-1.json"
+    },
+    {
+      "id": "48025895564-1",
+      "name": null,
+      "config": null,
+      "createdAt": "2026-12-08T09:05:50.000Z",
+      "finishedAt": "2026-12-08T09:08:42.000Z",
+      "status": "ok",
+      "conclusion": "success",
+      "url": "https://main--da-milo--adobecom.aem.live/drafts/sino/homepage-ideal",
+      "profileKey": "lh13.6.0-desktop-devtools-rtt40-tput10240-lat150-down9216-up9216-cpu1-1350x940@1-desktop",
+      "profile": {
+        "name": "Lighthouse desktop, DevTools throttling (Dense 4G, 1350x940)",
+        "lighthouseVersion": "13.6.0",
+        "chromeVersion": null,
+        "formFactor": "desktop",
+        "throttlingMethod": "devtools",
+        "rttMs": 40,
+        "throughputKbps": 10240,
+        "requestLatencyMs": 150,
+        "downloadThroughputKbps": 9216,
+        "uploadThroughputKbps": 9216,
+        "cpuSlowdownMultiplier": 1,
+        "maxWaitForLoad": null,
+        "width": 1350,
+        "height": 940,
+        "deviceScaleFactor": 1
+      },
+      "egress": {
+        "country": "US",
+        "verified": true,
+        "documentGeo": "unavailable"
+      },
+      "samples": {
+        "requested": 5,
+        "before": 0,
+        "after": 5,
+        "pairs": 5,
+        "rejected": 0
+      },
+      "medians": {
+        "before": null,
+        "after": {
+          "performance": 50,
+          "FCP": 2485.189,
+          "LCP": 8121.691,
+          "SI": 9162,
+          "TBT": 191.77900000000136,
+          "CLS": 0.04734905510317252
+        },
+        "delta": null
+      },
+      "github": {
+        "runUrl": "https://github.com/adobecom/perf-tools/actions/runs/48025895564/attempts/1",
+        "sha": "e6a98a0451e5450411da66c6353e8bef48d336c7"
+      },
+      "detailPath": "data/runs/48025895564-1.json"
     },
     {
       "id": "48025113958-1",
