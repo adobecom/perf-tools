@@ -1,7 +1,72 @@
 {
   "schema": "perf-ab/history-v1",
-  "updatedAt": "2026-12-09T14:42:47.668Z",
+  "updatedAt": "2026-12-09T14:44:56.416Z",
   "runs": [
+    {
+      "id": "48326873212-1",
+      "name": null,
+      "config": null,
+      "createdAt": "2026-12-09T14:41:11.000Z",
+      "finishedAt": "2026-12-09T14:44:43.000Z",
+      "status": "ok",
+      "conclusion": "success",
+      "url": "https://www.adobe.com/creativecloud/plans.html",
+      "profileKey": "lh13.6.0-mobile-devtools-rtt150-tput1638.4-lat562.5-down1474.56-up675-cpu4-412x823@1.75-mobile",
+      "profile": {
+        "name": "Lighthouse mobile, DevTools throttling (Slow 4G, Moto G Power)",
+        "lighthouseVersion": "13.6.0",
+        "chromeVersion": null,
+        "formFactor": "mobile",
+        "throttlingMethod": "devtools",
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.56,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4,
+        "maxWaitForLoad": null,
+        "width": 412,
+        "height": 823,
+        "deviceScaleFactor": 1.75
+      },
+      "egress": {
+        "country": "US",
+        "verified": true,
+        "documentGeo": "US"
+      },
+      "samples": {
+        "requested": 5,
+        "before": 5,
+        "after": 5,
+        "pairs": 5,
+        "rejected": 0
+      },
+      "medians": {
+        "before": {
+          "FCP": 4057.171,
+          "LCP": 4057.171,
+          "SI": 9827,
+          "CLS": 0.01075331375151514
+        },
+        "after": {
+          "FCP": 5380.603,
+          "LCP": 5380.603,
+          "SI": 9936,
+          "CLS": 0.02192678961839356
+        },
+        "delta": {
+          "FCP": 1299.6720000000005,
+          "LCP": 1299.6720000000005,
+          "SI": 284,
+          "CLS": 0.00863408954206433
+        }
+      },
+      "github": {
+        "runUrl": "https://github.com/adobecom/perf-tools/actions/runs/48326873212/attempts/1",
+        "sha": "8005a6dd0727b643768ce33f7eb758eebe245017"
+      },
+      "detailPath": "data/runs/48326873212-1.json"
+    },
     {
       "id": "48326672580-1",
       "name": null,
