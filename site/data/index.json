@@ -1,7 +1,78 @@
 {
   "schema": "perf-ab/history-v1",
-  "updatedAt": "2026-12-10T10:10:55.328Z",
+  "updatedAt": "2026-12-10T10:11:42.408Z",
   "runs": [
+    {
+      "id": "48521724893-1",
+      "name": null,
+      "config": null,
+      "createdAt": "2026-12-10T10:07:39.000Z",
+      "finishedAt": "2026-12-10T10:11:28.000Z",
+      "status": "ok",
+      "conclusion": "success",
+      "url": "https://www.adobe.com/creativecloud/plans.html",
+      "profileKey": "lh13.6.0-desktop-devtools-rtt40-tput10240-lat150-down9216-up9216-cpu1-1350x940@1-desktop",
+      "profile": {
+        "name": "Lighthouse desktop, DevTools throttling (Dense 4G, 1350x940)",
+        "lighthouseVersion": "13.6.0",
+        "chromeVersion": null,
+        "formFactor": "desktop",
+        "throttlingMethod": "devtools",
+        "rttMs": 40,
+        "throughputKbps": 10240,
+        "requestLatencyMs": 150,
+        "downloadThroughputKbps": 9216,
+        "uploadThroughputKbps": 9216,
+        "cpuSlowdownMultiplier": 1,
+        "maxWaitForLoad": null,
+        "width": 1350,
+        "height": 940,
+        "deviceScaleFactor": 1
+      },
+      "egress": {
+        "country": "US",
+        "verified": true,
+        "documentGeo": "US"
+      },
+      "samples": {
+        "requested": 5,
+        "before": 5,
+        "after": 5,
+        "pairs": 5,
+        "rejected": 0
+      },
+      "medians": {
+        "before": {
+          "performance": 51,
+          "FCP": 1121.03,
+          "LCP": 1121.03,
+          "SI": 3173,
+          "TBT": 1471.621,
+          "CLS": 0.1629611348977031
+        },
+        "after": {
+          "performance": 52,
+          "FCP": 1045.3,
+          "LCP": 1045.3,
+          "SI": 3241,
+          "TBT": 2451.0830000000024,
+          "CLS": 0.1629611348977031
+        },
+        "delta": {
+          "performance": 2,
+          "FCP": -75.73000000000002,
+          "LCP": -75.73000000000002,
+          "SI": -33,
+          "TBT": -288.44199999999955,
+          "CLS": 0
+        }
+      },
+      "github": {
+        "runUrl": "https://github.com/adobecom/perf-tools/actions/runs/48521724893/attempts/1",
+        "sha": "d39ef27d5fa5cbfd14ed914f9afbaf2d9af41831"
+      },
+      "detailPath": "data/runs/48521724893-1.json"
+    },
     {
       "id": "48521724648-1",
       "name": null,
