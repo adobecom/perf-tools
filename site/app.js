@@ -38,6 +38,8 @@ const state = {
   splunkLauncher: false,
   splunkAllLocales: false,
   splunkCustomUrl: '',
+  splunkLauncherQuery: '',
+  splunkLauncherGroup: '',
   splunkError: null, // { fileName, message }
 };
 let sectionIds = new Map();
@@ -47,7 +49,7 @@ let splunkSeq = 0;
 
 const ATTRS = new Set([
   'id', 'role', 'title', 'colspan', 'rowspan', 'scope', 'type', 'datetime', 'tabindex', 'hidden', 'value', 'lang', 'target',
-  'aria-label', 'aria-live', 'aria-busy', 'aria-current', 'aria-describedby', 'aria-labelledby', 'aria-hidden', 'aria-sort', 'aria-selected', 'aria-checked',
+  'aria-label', 'aria-live', 'aria-busy', 'aria-current', 'aria-describedby', 'aria-labelledby', 'aria-hidden', 'aria-sort', 'aria-selected', 'aria-checked', 'aria-expanded',
   'data-label', 'data-tone', 'data-run', 'data-state', 'data-verdict', 'data-dir', 'data-kind', 'data-zone', 'data-bot', 'data-series', 'aria-pressed', 'disabled',
   'placeholder', 'autocomplete', 'spellcheck', 'name',
 ]);
@@ -133,6 +135,16 @@ function section(title, ...children) {
   sectionIds.set(base, count);
   const id = count === 1 ? base : `${base}-${count}`;
   return h('section', { class: 'block', 'aria-labelledby': id }, h('h3', { id, text: title }), children);
+}
+
+function sectionWithControls(title, control, ...children) {
+  const base = `sec-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+  const count = (sectionIds.get(base) ?? 0) + 1;
+  sectionIds.set(base, count);
+  const id = count === 1 ? base : `${base}-${count}`;
+  return h('section', { class: 'block', 'aria-labelledby': id },
+    h('div', { class: 'block-head' }, h('h3', { id, text: title }), control),
+    children);
 }
 
 function mono(text, cls) {
@@ -351,7 +363,9 @@ function fillProfileOptions() {
 // ---------------------------------------------------------------- rendering
 
 function render() {
-  els.layout.dataset.view = state.run || state.activeSplunkId || state.splunkError || state.splunkLauncher ? 'detail' : 'list';
+  const inSplunk = Boolean(state.activeSplunkId || state.splunkError || state.splunkLauncher);
+  els.layout.dataset.view = state.run || inSplunk ? 'detail' : 'list';
+  els.splunkUploadBtn.setAttribute('aria-pressed', inSplunk ? 'true' : 'false');
   renderMeta();
   renderSplunkList();
   renderHistory();
@@ -367,9 +381,14 @@ function renderSplunkList() {
   els.splunkList.hidden = false;
   const items = state.splunkReports.map((rep) => {
     const selected = rep.id === state.activeSplunkId;
-    const summaryText = rep.parsed.kind === 'stats'
-      ? `${rep.parsed.rowCount} element group${rep.parsed.rowCount === 1 ? '' : 's'} · stats`
-      : `${rep.parsed.events.length} events · P75 ${splunk.formatMsOrSec(rep.summaryLcpP75)}`;
+    const p75Status = splunk.cwvLcpStatus(rep.summaryLcpP75);
+    const p75Badge = rep.summaryLcpP75 != null
+      ? badge(splunk.formatMsOrSec(rep.summaryLcpP75), CWV_BADGE_TONE[p75Status], `P75 LCP ${splunk.formatMsOrSec(rep.summaryLcpP75)}`)
+      : null;
+    const countText = rep.parsed.kind === 'stats'
+      ? `${splunk.formatCount(rep.parsed.rowCount)} group${rep.parsed.rowCount === 1 ? '' : 's'} · stats`
+      : `${splunk.formatCount(rep.parsed.events.length)} events`;
+    const subText = rep.summaryWindow ? `${countText} · ${rep.summaryWindow}` : countText;
     return h('div', { class: ['splunk-item', selected && 'is-selected'] },
       h('button', {
         type: 'button',
@@ -377,8 +396,10 @@ function renderSplunkList() {
         'aria-current': selected ? 'true' : null,
         on: { click: () => selectSplunkReport(rep.id) },
       },
-      h('span', { class: 'splunk-item-name', text: rep.summaryTitle || rep.fileName }),
-      h('span', { class: 'sub', text: rep.summaryWindow ? `${rep.summaryWindow} · ${summaryText}` : summaryText })),
+      h('span', { class: 'splunk-item-top' },
+        h('span', { class: 'splunk-item-name', title: rep.summaryTitle || rep.fileName, text: rep.summaryTitle || rep.fileName }),
+        p75Badge),
+      h('span', { class: 'sub splunk-item-sub', title: subText, text: subText })),
       h('button', {
         type: 'button',
         class: 'splunk-item-remove',
@@ -390,7 +411,15 @@ function renderSplunkList() {
   els.splunkList.replaceChildren(
     h('div', { class: 'splunk-list-head' },
       h('span', { text: 'Splunk exports (local)' }),
-      h('span', { text: String(state.splunkReports.length) })),
+      h('div', { class: 'splunk-list-head-actions' },
+        h('span', { text: String(state.splunkReports.length) }),
+        h('button', {
+          type: 'button',
+          class: 'btn btn-quiet splunk-list-add',
+          text: '+ CSV',
+          title: 'Upload another Splunk CSV',
+          on: { click: () => els.splunkFile.click() },
+        }))),
     ...items);
 }
 
@@ -462,22 +491,8 @@ function statusBadge(r, compact = false) {
   return badge(!compact && r.status === 'failed' && r.errorKindLabel ? `${s.label} · ${r.errorKindLabel.toLowerCase()}` : s.label, s.tone, title);
 }
 
-function pairsText(r) {
-  const s = r.samples;
-  if (s.pairs == null && s.requested == null) return '—';
-  return s.requested == null ? `${s.pairs ?? 0}` : `${s.pairs ?? 0}/${s.requested}`;
-}
-
-function historyDeltaCell(r, key) {
-  const d = r.medians.delta?.[key];
-  const weak = d != null && (r.samples.pairs ?? 0) < core.MIN_PAIRS;
-  return h('td', { class: ['num', weak && 'weak'], 'data-label': `Δ ${METRICS[key].short}`, title: weak ? 'Fewer than 3 complete pairs: not evidence of a change' : null },
-    core.formatDelta(key, d));
-}
-
 function historyTable(runs) {
   const current = selectedId();
-  const withInp = runs.some(core.hasInp);
   const tbody = h('tbody', {});
   for (const r of runs) {
     const link = h('a', { class: 'run-link', 'data-run': r.id, 'aria-current': r.id === current ? 'true' : null },
@@ -489,18 +504,13 @@ function historyTable(runs) {
       selectRun(r.id);
     });
     link.addEventListener('keydown', onRunKey);
-    const rejected = r.samples.rejected ? h('span', { class: 'sub', text: `${r.samples.rejected} rejected` }) : null;
     const tr = h('tr', { class: ['run-row', r.id === current && 'is-selected'] },
       h('td', { class: 'cell-run', 'data-label': 'Run' }, link, mono(r.id, 'sub')),
       h('td', { class: 'cell-page', 'data-label': 'Page' },
         h('span', { class: 'page', title: r.url ?? undefined, text: core.displayUrl(r.url) || 'Unknown page' }),
         r.name ? h('span', { class: 'sub', text: r.name }) : null),
       h('td', { class: 'cell-status', 'data-label': 'Status' }, h('span', { class: 'badges' }, statusBadge(r, true), runFlags(r)),
-        r.status === 'failed' && r.errorKindLabel ? h('span', { class: 'sub sub-line', text: r.errorKindLabel }) : null),
-      h('td', { class: 'num cell-pairs', 'data-label': 'Pairs' }, h('span', { text: pairsText(r) }), rejected),
-      historyDeltaCell(r, 'LCP'),
-      historyDeltaCell(r, 'performance'),
-      withInp ? historyDeltaCell(r, 'INP') : null);
+        r.status === 'failed' && r.errorKindLabel ? h('span', { class: 'sub sub-line', text: r.errorKindLabel }) : null));
     tr.addEventListener('click', (e) => {
       if (e.target.closest('a, button') || window.getSelection()?.toString()) return;
       selectRun(r.id);
@@ -508,15 +518,11 @@ function historyTable(runs) {
     tbody.append(tr);
   }
   return h('table', { class: 'data runs' },
-    h('caption', { class: 'sr-only', text: 'Published perf-ab runs, newest first. Deltas are medians of paired after − before differences.' }),
+    h('caption', { class: 'sr-only', text: 'Published perf-ab runs, newest first. Select a run to view detailed metrics.' }),
     h('thead', {}, h('tr', {},
       h('th', { scope: 'col', text: 'Created (local)' }),
       h('th', { scope: 'col', text: 'Page' }),
-      h('th', { scope: 'col', text: 'Status' }),
-      h('th', { scope: 'col', class: 'num', text: 'Pairs', title: 'Complete pairs / requested pairs' }),
-      h('th', { scope: 'col', class: 'num', text: 'Δ LCP' }),
-      h('th', { scope: 'col', class: 'num', text: 'Δ Perf' }),
-      withInp ? h('th', { scope: 'col', class: 'num', text: 'Δ INP', title: 'Only runs with an interaction scenario have INP' }) : null)),
+      h('th', { scope: 'col', text: 'Status' }))),
     tbody);
 }
 
@@ -1059,6 +1065,7 @@ function renderSplunkLauncher() {
   });
   const customLinks = h('div', { class: 'splunk-range-links' });
   const customQueryPre = h('code', { class: 'mono break' });
+  let latestQuery = '';
   const updateCustom = () => {
     state.splunkCustomUrl = customInput.value;
     const target = state.splunkCustomUrl.trim() || 'www.adobe.com/acrobat/plans.html';
@@ -1069,9 +1076,28 @@ function renderSplunkLauncher() {
       'btn splunk-range-btn',
       { newTab: true },
     )));
-    customQueryPre.textContent = splunk.buildSplunkQuery(target, opts);
+    latestQuery = splunk.buildSplunkQuery(target, opts);
+    customQueryPre.textContent = latestQuery;
   };
   customInput.addEventListener('input', updateCustom);
+
+  const copySplBtn = h('button', {
+    type: 'button',
+    class: 'btn btn-quiet chart-tool-btn',
+    text: 'Copy SPL',
+    on: {
+      click: async () => {
+        try {
+          await navigator.clipboard.writeText(latestQuery);
+          copySplBtn.textContent = 'Copied';
+          setTimeout(() => { copySplBtn.textContent = 'Copy SPL'; }, 1500);
+        } catch {
+          copySplBtn.textContent = 'Copy unavailable';
+          setTimeout(() => { copySplBtn.textContent = 'Copy SPL'; }, 1500);
+        }
+      },
+    },
+  });
 
   const localeToggle = h('label', { class: 'splunk-check' },
     h('input', {
@@ -1089,40 +1115,87 @@ function renderSplunkLauncher() {
 
   const header = h('header', { class: 'detail-head' },
     h('h2', { tabindex: '-1', text: 'Splunk pageperf Explorer & CSV Analyzer' }),
-    h('p', { class: 'splunk-window', text: '1. Open a Splunk search below → 2. Export as CSV → 3. Drag & drop the CSV anywhere on this page' }),
     h('p', { class: 'detail-sub' },
-      h('span', { text: 'All CSV parsing and charts run 100% locally in your browser — nothing is uploaded.' }),
-      extLink('https://wiki.corp.adobe.com/pages/viewpage.action?pageId=3282103361&spaceKey=WP4&title=performance%2Bsplunk%2Bqueries', 'Splunk queries wiki', null, { newTab: true })),
-    h('div', { class: 'badges' },
-      h('button', { type: 'button', class: 'btn splunk-primary-btn', text: 'Upload Splunk CSV', on: { click: () => els.splunkFile.click() } }),
-      badge('Or drop any .csv file anywhere', 'neutral')));
+      h('span', { text: '100% local in-browser analysis — nothing is uploaded.' }),
+      extLink('https://wiki.corp.adobe.com/pages/viewpage.action?pageId=3282103361&spaceKey=WP4&title=performance%2Bsplunk%2Bqueries', 'Splunk queries wiki', null, { newTab: true })));
 
-  const tableRows = splunk.FEATURED_ADOBE_PAGES.map((p) => {
-    const opts = { allLocales: state.splunkAllLocales };
-    const samplingCell = p.rate == null
-      ? h('td', { class: 'num', title: 'No <meta name="pageperf" content="on"> found on live page' }, badge('Off', 'warn'))
-      : h('td', { class: 'num', title: `<meta name="pageperf-rate" content="${p.rate}">` }, badge(`${p.rate}%`, 'neutral'));
-    return h('tr', {},
-      h('th', { scope: 'row' },
-        h('span', { text: p.name }),
-        mono(state.splunkAllLocales && p.path.startsWith('www.adobe.com/') ? `www.adobe.com/*/${p.path.slice('www.adobe.com/'.length)}` : p.path, 'sub')),
-      h('td', { text: p.group }),
-      samplingCell,
-      h('td', { class: 'splunk-ranges-cell' },
-        h('div', { class: 'splunk-range-links' },
-          splunk.SPLUNK_TIME_RANGES.map((range) => extLink(
-            splunk.buildSplunkUrl(p.path, range, opts),
-            range.label,
-            'btn splunk-range-btn',
-            { newTab: true },
-          )))));
+  const dropzone = h('div', { class: 'splunk-dropzone' },
+    h('div', { class: 'splunk-dropzone-copy' },
+      h('p', { class: 'splunk-dropzone-title', text: 'Drop any Splunk CSV export anywhere on this page' }),
+      h('div', { class: 'splunk-steps' },
+        h('span', { class: 'splunk-step-pill', text: '1. Open Splunk search' }),
+        h('span', { class: 'splunk-step-pill', text: '2. Export as CSV' }),
+        h('span', { class: 'splunk-step-pill', text: '3. Drop or upload here' }))),
+    h('div', { class: 'splunk-dropzone-actions' },
+      h('button', { type: 'button', class: 'btn splunk-primary-btn', text: 'Upload Splunk CSV', on: { click: () => els.splunkFile.click() } })));
+
+  const groups = [...new Set(splunk.FEATURED_ADOBE_PAGES.map((p) => p.group))];
+  const pageSearchInput = h('input', {
+    type: 'search',
+    value: state.splunkLauncherQuery,
+    placeholder: 'Filter featured pages…',
+    'aria-label': 'Filter featured Adobe pages',
+    autocomplete: 'off',
+    spellcheck: 'false',
   });
-
-  const customSection = section('Custom page query',
-    h('div', { class: 'splunk-custom-row' }, customInput, localeToggle, customLinks),
-    disclosure('Generated Splunk SPL query', h('p', {}, customQueryPre)));
+  const tbody = h('tbody');
+  const renderRows = () => {
+    const q = state.splunkLauncherQuery.trim().toLowerCase();
+    const grp = state.splunkLauncherGroup;
+    const opts = { allLocales: state.splunkAllLocales };
+    const matched = splunk.FEATURED_ADOBE_PAGES.filter((p) => (
+      (!grp || p.group === grp)
+      && (!q || p.name.toLowerCase().includes(q) || p.path.toLowerCase().includes(q))
+    ));
+    if (!matched.length) {
+      fill(tbody, h('tr', {}, h('td', { colspan: 4, class: 'note', text: 'No featured pages match this filter.' })));
+      return;
+    }
+    fill(tbody, matched.map((p) => {
+      const samplingCell = p.rate == null
+        ? h('td', { class: 'num', title: 'No <meta name="pageperf" content="on"> found on live page' }, badge('Off', 'warn'))
+        : h('td', { class: 'num', title: `<meta name="pageperf-rate" content="${p.rate}">` }, badge(`${p.rate}%`, 'neutral'));
+      return h('tr', {},
+        h('th', { scope: 'row' },
+          h('span', { text: p.name }),
+          mono(state.splunkAllLocales && p.path.startsWith('www.adobe.com/') ? `www.adobe.com/*/${p.path.slice('www.adobe.com/'.length)}` : p.path, 'sub')),
+        h('td', { text: p.group }),
+        samplingCell,
+        h('td', { class: 'splunk-ranges-cell' },
+          h('div', { class: 'splunk-range-links' },
+            splunk.SPLUNK_TIME_RANGES.map((range) => extLink(
+              splunk.buildSplunkUrl(p.path, range, opts),
+              range.label,
+              'btn splunk-range-btn',
+              { newTab: true },
+            )))));
+    }));
+  };
+  pageSearchInput.addEventListener('input', () => {
+    state.splunkLauncherQuery = pageSearchInput.value;
+    renderRows();
+  });
+  const groupPills = h('div', { class: 'chart-btn-group', role: 'tablist', 'aria-label': 'Filter by page category' },
+    [['', 'All'], ...groups.map((g) => [g, g])].map(([val, lbl]) => h('button', {
+      type: 'button',
+      role: 'tab',
+      class: 'tab-btn',
+      'aria-selected': state.splunkLauncherGroup === val ? 'true' : 'false',
+      text: lbl,
+      on: {
+        click: () => {
+          state.splunkLauncherGroup = val;
+          for (const b of groupPills.querySelectorAll('.tab-btn')) {
+            b.setAttribute('aria-selected', b.textContent === lbl ? 'true' : 'false');
+          }
+          renderRows();
+        },
+      },
+    })));
+  renderRows();
 
   const pagesSection = section('Adobe product & plans pages',
+    h('div', { class: 'splunk-launcher-bar' }, pageSearchInput, groupPills, localeToggle),
     h('p', { class: 'note', text: 'Only pages with <meta name="pageperf" content="on"> send Web Vitals to Splunk (pages marked Off do not currently log). Sampling comes from each page\'s <meta name="pageperf-rate"> tag (default 50%).' }),
     h('div', { class: 'table-scroll' }, h('table', { class: 'data' },
       h('thead', {}, h('tr', {},
@@ -1130,7 +1203,12 @@ function renderSplunkLauncher() {
         h('th', { scope: 'col', text: 'Category' }),
         h('th', { scope: 'col', class: 'num', text: 'Sampling', title: 'Client-side sampling from <meta name="pageperf-rate"> (LANA always logs sample=100 after this step)' }),
         h('th', { scope: 'col', text: 'Open in Splunk (raw export)' }))),
-      h('tbody', {}, tableRows))));
+      tbody)));
+
+  const customSection = section('Custom page query',
+    h('div', { class: 'splunk-custom-row' }, customInput, customLinks),
+    disclosure('Generated Splunk SPL query',
+      h('div', { class: 'splunk-spl-row' }, customQueryPre, copySplBtn)));
 
   const discoverSection = section('Discover all active pageperf pages',
     h('p', { class: 'note', text: 'List the top URLs currently logging client=pageperf in Splunk, ranked by event volume:' }),
@@ -1145,9 +1223,10 @@ function renderSplunkLauncher() {
   els.detail.replaceChildren(h('div', { class: 'detail-inner' },
     backButton(),
     header,
-    discoverSection,
+    dropzone,
+    pagesSection,
     customSection,
-    pagesSection));
+    discoverSection));
 }
 
 function cwvBadge(status) {
@@ -1171,9 +1250,9 @@ function renderSplunkDetail(rep) {
   const deskPct = devTotal ? Math.round((desk / devTotal) * 100) : 0;
   const mobPct = devTotal ? 100 - deskPct : 0;
   const ratioBar = devTotal
-    ? svgEl('svg', { class: 'ratio-bar-svg', viewBox: '0 0 100 8', role: 'img', 'aria-label': `${deskPct}% desktop, ${mobPct}% mobile` },
-      desk > 0 ? svgEl('rect', { class: 'ratio-seg-desktop', x: 0, y: 0, width: deskPct, height: 8, rx: mob === 0 ? 4 : 2 }) : null,
-      mob > 0 ? svgEl('rect', { class: 'ratio-seg-mobile', x: deskPct, y: 0, width: mobPct, height: 8, rx: desk === 0 ? 4 : 2 }) : null)
+    ? svgEl('svg', { class: 'ratio-bar-svg', viewBox: '0 0 100 6', role: 'img', 'aria-label': `${deskPct}% desktop, ${mobPct}% mobile` },
+      desk > 0 ? svgEl('rect', { class: 'ratio-seg-desktop', x: 0, y: 0, width: deskPct, height: 6, rx: mob === 0 ? 3 : 2 }) : null,
+      mob > 0 ? svgEl('rect', { class: 'ratio-seg-mobile', x: deskPct, y: 0, width: mobPct, height: 6, rx: desk === 0 ? 3 : 2 }) : null)
     : null;
   const timeText = analysis.timeRange
     ? splunk.formatFriendlyRange(analysis.timeRange.min, analysis.timeRange.max)
@@ -1192,38 +1271,40 @@ function renderSplunkDetail(rep) {
     h('p', { class: 'detail-sub' },
       h('span', {}, 'File ', mono(rep.fileName)),
       h('span', { text: analysis.coverage.samplingText }),
-      pageHref ? extLink(pageHref, 'Open page') : null),
+      pageHref ? extLink(pageHref, 'Open page', null, { newTab: true }) : null),
     h('div', { class: 'badges' },
       lcp ? badge(`P75 LCP ${splunk.formatMsOrSec(lcp.p75)} · ${splunk.CWV_LABELS[lcp.status]}`, CWV_BADGE_TONE[lcp.status]) : null,
-      badge(`${analysis.matchedEvents} of ${analysis.totalEvents} events`),
+      badge(`${splunk.formatCount(analysis.matchedEvents)} of ${splunk.formatCount(analysis.totalEvents)} events`),
       badge('Local browser analysis', 'neutral'),
-      analysis.botCount ? badge(`${analysis.botCount} synthetic`, 'warn') : null,
-      analysis.skippedRows ? badge(`${analysis.skippedRows} non-pageperf skipped`, 'neutral') : null,
+      analysis.botCount ? badge(`${splunk.formatCount(analysis.botCount)} synthetic`, 'warn') : null,
+      analysis.skippedRows ? badge(`${splunk.formatCount(analysis.skippedRows)} non-pageperf skipped`, 'neutral') : null,
       h('button', { type: 'button', class: 'btn btn-quiet', text: 'Upload another CSV', on: { click: () => els.splunkFile.click() } }),
       h('button', { type: 'button', class: 'btn btn-quiet', text: 'Splunk queries', on: { click: openSplunkLauncher } })));
 
-  const coverageBanner = callout(analysis.coverage.tone, analysis.coverage.title,
-    h('p', { text: analysis.coverage.detail }));
-
   const kpis = h('div', { class: 'splunk-kpis' },
-    h('div', { class: 'kpi-card' },
-      h('span', { class: 'kpi-label', text: 'P75 LCP (CWV target ≤ 2.5 s)' }),
+    h('div', { class: 'kpi-card', 'data-zone': lcp?.status ?? null },
+      h('span', { class: 'kpi-label', text: 'P75 LCP · target ≤ 2.5 s' }),
       h('div', { class: 'kpi-value' }, h('span', { text: lcp ? splunk.formatMsOrSec(lcp.p75) : '—' }), lcp ? cwvBadge(lcp.status) : null),
       h('span', { class: 'kpi-sub', text: lcp ? `P50 ${splunk.formatMsOrSec(lcp.p50)} · P95 ${splunk.formatMsOrSec(lcp.p95)} · max ${splunk.formatMsOrSec(lcp.max)}` : 'No LCP values' })),
-    h('div', { class: 'kpi-card' },
-      h('span', { class: 'kpi-label', text: 'Good LCP rate (≤ 2.5 s)' }),
+    h('div', { class: 'kpi-card', 'data-zone': lcp ? (lcp.goodPct >= 75 ? 'good' : lcp.goodPct >= 50 ? 'ni' : 'poor') : null },
+      h('span', { class: 'kpi-label', text: 'Good LCP rate · ≤ 2.5 s' }),
       h('div', { class: 'kpi-value' }, h('span', { text: lcp ? `${lcp.goodPct.toFixed(1)}%` : '—' })),
-      h('span', { class: 'kpi-sub', text: lcp ? `${lcp.good} good · ${lcp.ni} needs imp. · ${lcp.poor} poor` : '—' })),
-    h('div', { class: 'kpi-card' },
-      h('span', { class: 'kpi-label', text: 'P75 CLS (CWV target ≤ 0.10)' }),
+      h('span', { class: 'kpi-sub', text: lcp ? `${splunk.formatCount(lcp.good)} good · ${splunk.formatCount(lcp.ni)} NI · ${splunk.formatCount(lcp.poor)} poor` : '—' })),
+    h('div', { class: 'kpi-card', 'data-zone': cls?.status ?? null },
+      h('span', { class: 'kpi-label', text: 'P75 CLS · target ≤ 0.10' }),
       h('div', { class: 'kpi-value' }, h('span', { text: cls ? cls.p75.toFixed(3) : '—' }), cls ? cwvBadge(cls.status) : null),
       h('span', { class: 'kpi-sub', text: cls ? `P50 ${cls.p50.toFixed(3)} · P95 ${cls.p95.toFixed(3)} · max ${cls.max.toFixed(3)}` : 'No CLS values' })),
     h('div', { class: 'kpi-card' },
       h('span', { class: 'kpi-label', text: 'Desktop / Mobile ratio' }),
       h('div', { class: 'kpi-value' },
-        h('span', { text: devTotal ? `${deskPct}% / ${mobPct}%` : `${analysis.matchedEvents}` })),
+        h('span', { text: devTotal ? `${deskPct}% / ${mobPct}%` : splunk.formatCount(analysis.matchedEvents) })),
       ratioBar,
-      h('span', { class: 'kpi-sub', text: `${desk} desktop${deskEntry?.p75 != null ? ` (${splunk.formatMsOrSec(deskEntry.p75)})` : ''} · ${mob} mobile${mobEntry?.p75 != null ? ` (${splunk.formatMsOrSec(mobEntry.p75)})` : ''}` })));
+      h('span', { class: 'kpi-sub', text: `${splunk.formatCount(desk)} desktop${deskEntry?.p75 != null ? ` (${splunk.formatMsOrSec(deskEntry.p75)})` : ''} · ${splunk.formatCount(mob)} mobile${mobEntry?.p75 != null ? ` (${splunk.formatMsOrSec(mobEntry.p75)})` : ''}` })));
+
+  const coverageStrip = h('div', { class: 'splunk-coverage-strip', 'data-tone': analysis.coverage.tone },
+    h('div', { class: 'splunk-coverage-row' },
+      h('span', { class: 'splunk-coverage-title', text: analysis.coverage.title }),
+      disclosure('Sampling & coverage details', h('p', { text: analysis.coverage.detail }))));
 
   const filterBar = splunkFilterBar(rep, analysis);
   const insightsSec = analysis.insights.length
@@ -1240,26 +1321,26 @@ function renderSplunkDetail(rep) {
         }) : null,
       ))),
       disclosure('Milo logWebVitals.js caveats',
-        h('p', { class: 'note', text: 'pageperf logs Chrome-only, consent-gated (C0002), sampled beacons once 1,000 ms after the first LCP candidate. If hero media paints later, an earlier text element or "(Element Was Replaced / Missing)" may be recorded instead.' })))
+        h('p', { class: 'note', text: 'Milo registers PerformanceObserver in loadDeferred() and logs once via XHR (pageperf-delay ms after first LCP, or 0 ms when omitted). It omits CrUX\'s firstHiddenTime / visibilityState and activationStart checks, so background-opened tabs or prerendered pages focused minutes later report idle wait time as LCP.' })))
     : null;
 
   const inner = h('div', { class: 'detail-inner' },
     backButton(),
     header,
     filterBar,
-    coverageBanner,
     kpis,
+    coverageStrip,
     analysis.matchedEvents ? [
       lcpHistogramSection(analysis),
-    lcpTrendSection(analysis),
-    lcpTimelineSection(rep, analysis),
+      lcpTrendSection(rep, analysis),
+      lcpTimelineSection(rep, analysis),
       elementsChartSection(analysis.breakdowns.element, 'Top LCP elements (P75 & share)'),
       insightsSec,
       breakdownsSection(rep, analysis),
       slowestEventsSection(analysis),
     ] : callout('warn', 'No events match the current filters',
-      h('p', { text: `All ${analysis.totalEvents} events are hidden by the filters above.` }),
-    h('button', { type: 'button', class: 'btn', text: 'Show all events', on: { click: () => { rep.filters = { ...splunk.EMPTY_SPLUNK_FILTERS, excludeBots: false }; renderSplunkDetail(rep); } } })));
+      h('p', { text: `All ${splunk.formatCount(analysis.totalEvents)} events are hidden by the filters above.` }),
+      h('button', { type: 'button', class: 'btn', text: 'Show all events', on: { click: () => { rep.filters = { ...splunk.EMPTY_SPLUNK_FILTERS, excludeBots: false }; renderSplunkDetail(rep); } } })));
 
   els.detail.replaceChildren(inner);
 }
@@ -1269,8 +1350,8 @@ function renderSplunkStatsDetail(rep, analysis) {
   const header = h('header', { class: 'detail-head' },
     h('h2', { tabindex: '-1', text: rep.fileName }),
     h('p', { class: 'detail-sub' },
-      h('span', { text: `${analysis.rowCount} element group${analysis.rowCount === 1 ? '' : 's'}` }),
-      analysis.totalCount != null ? h('span', { text: `${analysis.totalCount} total events` }) : null),
+      h('span', { text: `${splunk.formatCount(analysis.rowCount)} element group${analysis.rowCount === 1 ? '' : 's'}` }),
+      analysis.totalCount != null ? h('span', { text: `${splunk.formatCount(analysis.totalCount)} total events` }) : null),
     h('div', { class: 'badges' },
       badge('Aggregated stats CSV', 'neutral'),
       badge('Local browser analysis', 'neutral'),
@@ -1286,7 +1367,7 @@ function renderSplunkStatsDetail(rep, analysis) {
   const tableRows = analysis.rows.map((r) => h('tr', {},
     h('th', { scope: 'row', class: 'splunk-el' }, mono(r.element)),
     analysis.hasDevice ? h('td', { 'data-label': 'Device', text: r.device ?? '—' }) : null,
-    h('td', { class: 'num', 'data-label': 'Count', text: r.count != null ? String(r.count) : '—' }),
+    h('td', { class: 'num', 'data-label': 'Count', text: r.count != null ? splunk.formatCount(r.count) : '—' }),
     h('td', { class: 'num', 'data-label': 'Share', text: r.percent != null ? `${r.percent.toFixed(1)}%` : '—' }),
     h('td', { class: 'num', 'data-label': 'P50', text: splunk.formatMsOrSec(r.p50) }),
     h('td', { class: 'num', 'data-label': 'P75', text: splunk.formatMsOrSec(r.p75) }),
@@ -1297,7 +1378,9 @@ function renderSplunkStatsDetail(rep, analysis) {
     key: r.device ? `${r.element} (${r.device})` : r.element,
     count: r.count ?? 0,
     percent: r.percent ?? 0,
+    p50: r.p50,
     p75: r.p75,
+    p95: r.p95,
     status: r.cwvStatus,
   }));
 
@@ -1330,9 +1413,9 @@ function splunkFilterBar(rep, analysis) {
   const counts = analysis.deviceScopeCounts ?? { all: analysis.totalEvents, desktop: 0, mobile: 0 };
   const deviceRadios = h('div', { class: 'device-radio-group', role: 'radiogroup', 'aria-label': 'Filter by device' },
     [
-      ['', `All (${counts.all})`],
-      ['desktop', `Desktop (${counts.desktop})`],
-      ['mobile', `Mobile (${counts.mobile})`],
+      ['', `All (${splunk.formatCount(counts.all)})`],
+      ['desktop', `Desktop (${splunk.formatCount(counts.desktop)})`],
+      ['mobile', `Mobile (${splunk.formatCount(counts.mobile)})`],
     ].map(([val, label]) => h('button', {
       type: 'button',
       role: 'radio',
@@ -1348,7 +1431,7 @@ function splunkFilterBar(rep, analysis) {
         checked: f.excludeBots,
         on: { change: (e) => update({ excludeBots: e.target.checked }) },
       }),
-      `Human-only traffic (excludes ${analysis.botCount} synthetic)`) : null,
+      `Human-only traffic (excludes ${splunk.formatCount(analysis.botCount)} synthetic)`) : null,
     deviceRadios,
     analysis.options.countries.length > 1 ? h('select', {
       'aria-label': 'Filter by country',
@@ -1377,20 +1460,80 @@ function splunkFilterBar(rep, analysis) {
       text: 'Reset filters',
       on: { click: () => { rep.filters = { ...splunk.EMPTY_SPLUNK_FILTERS }; renderSplunkDetail(rep); } },
     }) : null,
-    h('span', { class: 'note', text: `${analysis.matchedEvents} of ${analysis.totalEvents} shown` }));
+    h('span', { class: 'note', text: `${splunk.formatCount(analysis.matchedEvents)} of ${splunk.formatCount(analysis.totalEvents)} shown` }));
+}
+
+function appendZoneBands(parent, pad, plotW, plotH, yMin, yMax, yOf) {
+  const bands = [
+    ['good', 0, splunk.LCP_GOOD_MS],
+    ['ni', splunk.LCP_GOOD_MS, splunk.LCP_POOR_MS],
+    ['poor', splunk.LCP_POOR_MS, yMax],
+  ];
+  for (const [zone, lo, hi] of bands) {
+    const a = Math.max(yMin, lo);
+    const b = Math.min(yMax, hi);
+    if (b <= a) continue;
+    const top = Math.max(pad.top, yOf(b));
+    const bot = Math.min(pad.top + plotH, yOf(a));
+    if (bot <= top) continue;
+    parent.append(svgEl('rect', {
+      class: 'chart-zone-band',
+      'data-zone': zone,
+      x: pad.left,
+      y: top.toFixed(1),
+      width: plotW,
+      height: (bot - top).toFixed(1),
+    }));
+  }
+}
+
+function createSvgTooltip(width = 236, lines = 3) {
+  const height = 16 + lines * 14;
+  const bg = svgEl('rect', { class: 'chart-tooltip-bg', x: 0, y: 0, width, height, rx: 6 });
+  const textEls = Array.from({ length: lines }, (_, i) => svgEl('text', {
+    class: i === 0 ? 'chart-tooltip-title' : 'chart-tooltip-line',
+    x: 10,
+    y: 16 + i * 14,
+  }));
+  const group = svgEl('g', { class: 'chart-tooltip', hidden: 'true' }, bg, ...textEls);
+  return {
+    group,
+    show(anchorX, anchorY, rows, plotBounds) {
+      for (let i = 0; i < textEls.length; i += 1) textEls[i].textContent = rows[i] ?? '';
+      group.removeAttribute('hidden');
+      let maxTextW = 0;
+      for (const t of textEls) {
+        if (!t.textContent) continue;
+        const measured = typeof t.getComputedTextLength === 'function' ? t.getComputedTextLength() : 0;
+        maxTextW = Math.max(maxTextW, measured || t.textContent.length * 6.4);
+      }
+      const maxAllowed = Math.max(180, plotBounds.right - plotBounds.left - 8);
+      const boxW = Math.min(maxAllowed, Math.max(176, Math.ceil(maxTextW) + 20));
+      bg.setAttribute('width', String(boxW));
+      let tx = anchorX + 12;
+      if (tx + boxW > plotBounds.right) tx = anchorX - boxW - 12;
+      tx = Math.max(plotBounds.left + 2, Math.min(plotBounds.right - boxW - 2, tx));
+      let ty = anchorY - height / 2;
+      ty = Math.max(plotBounds.top + 2, Math.min(plotBounds.bottom - height - 2, ty));
+      group.setAttribute('transform', `translate(${tx.toFixed(1)}, ${ty.toFixed(1)})`);
+    },
+    hide() {
+      group.setAttribute('hidden', 'true');
+    },
+  };
 }
 
 function lcpHistogramSection(analysis) {
   const lcp = analysis.lcp;
   if (!lcp) return null;
   const W = 680;
-  const H = 220;
-  const pad = { top: 24, right: 16, bottom: 34, left: 36 };
+  const H = 236;
+  const pad = { top: 40, right: 16, bottom: 34, left: 50 };
   const plotW = W - pad.left - pad.right;
   const plotH = H - pad.top - pad.bottom;
   const maxCount = Math.max(1, ...analysis.histogram.map((b) => b.count));
   const stepW = plotW / analysis.histogram.length;
-  const barW = Math.max(12, stepW - 8);
+  const barW = Math.max(14, stepW - 10);
 
   const svg = svgEl('svg', { class: 'splunk-chart-svg', viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'LCP latency distribution histogram' });
   // Horizontal gridlines
@@ -1398,17 +1541,24 @@ function lcpHistogramSection(analysis) {
     const y = pad.top + plotH * (1 - frac);
     const val = Math.round(maxCount * frac);
     svg.append(
-      svgEl('line', { class: 'chart-grid', x1: pad.left, y1: y, x2: W - pad.right, y2: y }),
-      svgEl('text', { class: 'chart-label', x: pad.left - 6, y: y + 3, 'text-anchor': 'end' }, String(val)),
+      svgEl('line', { class: 'chart-grid', x1: pad.left, y1: y.toFixed(1), x2: W - pad.right, y2: y.toFixed(1) }),
+      svgEl('text', { class: 'chart-label', x: pad.left - 8, y: (y + 3.5).toFixed(1), 'text-anchor': 'end' }, splunk.formatCompactCount(val)),
     );
   }
   svg.append(svgEl('line', { class: 'chart-axis', x1: pad.left, y1: pad.top + plotH, x2: W - pad.right, y2: pad.top + plotH }));
 
-  // Bars
+  const hoverStrip = h('p', { class: 'note chart-hover-strip', 'aria-live': 'polite' });
+  const defaultPreview = `Hover a bucket to inspect exact counts · ${splunk.formatCount(lcp.n)} loads (${lcp.goodPct.toFixed(1)}% Good ≤ 2.5 s).`;
+  hoverStrip.textContent = defaultPreview;
+
+  const zoneNames = { good: 'Good (≤ 2.5 s)', ni: 'Needs Improvement (2.5–4.0 s)', poor: 'Poor (> 4.0 s)' };
+  const barRects = [];
+
   analysis.histogram.forEach((b, i) => {
     const bh = (b.count / maxCount) * plotH;
     const x = pad.left + i * stepW + (stepW - barW) / 2;
     const y = pad.top + plotH - bh;
+    const summary = `${b.label} · ${splunk.formatCount(b.count)} load${b.count === 1 ? '' : 's'} (${b.pct.toFixed(1)}%) · ${zoneNames[b.zone]}`;
     const rect = svgEl('rect', {
       class: 'chart-bar',
       'data-zone': b.zone,
@@ -1417,43 +1567,82 @@ function lcpHistogramSection(analysis) {
       width: barW.toFixed(1),
       height: Math.max(b.count ? 2 : 0, bh).toFixed(1),
       rx: 3,
-    }, svgEl('title', {}, `${b.label}: ${b.count} event${b.count === 1 ? '' : 's'} (${b.pct.toFixed(1)}%)`));
-    svg.append(rect);
+    });
+    barRects.push(rect);
+    const hit = svgEl('rect', {
+      class: 'chart-bar-hit',
+      tabindex: '0',
+      x: (pad.left + i * stepW).toFixed(1),
+      y: pad.top,
+      width: stepW.toFixed(1),
+      height: plotH,
+      'aria-label': summary,
+    }, svgEl('title', {}, summary));
+    const activate = () => {
+      for (const r of barRects) r.removeAttribute('data-active');
+      rect.setAttribute('data-active', 'true');
+      hoverStrip.textContent = summary;
+    };
+    hit.addEventListener('mouseenter', activate);
+    hit.addEventListener('focus', activate);
+    svg.append(rect, hit);
     if (b.count > 0) {
       svg.append(svgEl('text', {
         class: 'chart-label-val',
         x: (x + barW / 2).toFixed(1),
-        y: Math.max(12, y - 5).toFixed(1),
+        y: (y - 6).toFixed(1),
         'text-anchor': 'middle',
-      }, String(b.count)));
+      }, splunk.formatCompactCount(b.count)));
     }
     svg.append(svgEl('text', {
       class: 'chart-label',
       x: (x + barW / 2).toFixed(1),
-      y: pad.top + plotH + 16,
+      y: pad.top + plotH + 17,
       'text-anchor': 'middle',
     }, b.label));
+  });
+
+  svg.addEventListener('mouseleave', () => {
+    for (const r of barRects) r.removeAttribute('data-active');
+    hoverStrip.textContent = defaultPreview;
   });
 
   // CWV threshold markers between buckets 4/5 (2.5s) and 6/7 (4.0s)
   const goodX = pad.left + 5 * stepW;
   const poorX = pad.left + 7 * stepW;
   svg.append(
-    svgEl('line', { class: 'chart-ref', 'data-zone': 'good', x1: goodX, y1: pad.top - 6, x2: goodX, y2: pad.top + plotH }),
-    svgEl('text', { class: 'chart-label-ref', x: goodX, y: pad.top - 10, 'text-anchor': 'middle' }, '2.5s Good'),
-    svgEl('line', { class: 'chart-ref', 'data-zone': 'poor', x1: poorX, y1: pad.top - 6, x2: poorX, y2: pad.top + plotH }),
-    svgEl('text', { class: 'chart-label-ref', x: poorX, y: pad.top - 10, 'text-anchor': 'middle' }, '4.0s Poor'),
+    svgEl('line', { class: 'chart-ref', 'data-zone': 'good', x1: goodX.toFixed(1), y1: 18, x2: goodX.toFixed(1), y2: pad.top + plotH }),
+    svgEl('text', { class: 'chart-label-ref', 'data-zone': 'good', x: goodX.toFixed(1), y: 12, 'text-anchor': 'middle' }, '2.5s Good'),
+    svgEl('line', { class: 'chart-ref', 'data-zone': 'poor', x1: poorX.toFixed(1), y1: 18, x2: poorX.toFixed(1), y2: pad.top + plotH }),
+    svgEl('text', { class: 'chart-label-ref', 'data-zone': 'poor', x: poorX.toFixed(1), y: 12, 'text-anchor': 'middle' }, '4.0s Poor'),
   );
 
-  // Stacked CWV split bar
+  // Stacked CWV split pill bar
   const splitW = 680;
-  const splitSvg = svgEl('svg', { class: 'splunk-chart-svg', viewBox: `0 0 ${splitW} 18`, role: 'img', 'aria-label': 'Core Web Vitals LCP pass-rate split' });
+  const splitClipId = `splunk-split-clip-${sectionIds.get('sec-lcp-distribution') ?? 1}`;
+  const splitSvg = svgEl('svg', { class: 'splunk-chart-svg', viewBox: `0 0 ${splitW} 22`, role: 'img', 'aria-label': 'Core Web Vitals LCP pass-rate split' },
+    svgEl('defs', {}, svgEl('clipPath', { id: splitClipId }, svgEl('rect', { x: 0, y: 2, width: splitW, height: 18, rx: 9 }))));
+  const splitGroup = svgEl('g', { 'clip-path': `url(#${splitClipId})` });
   const goodW = (lcp.goodPct / 100) * splitW;
   const niW = (lcp.niPct / 100) * splitW;
   const poorW = Math.max(0, splitW - goodW - niW);
-  if (goodW > 0) splitSvg.append(svgEl('rect', { class: 'chart-bar', 'data-zone': 'good', x: 0, y: 2, width: goodW.toFixed(1), height: 12, rx: 2 }, svgEl('title', {}, `Good (≤ 2.5s): ${lcp.good} (${lcp.goodPct.toFixed(1)}%)`)));
-  if (niW > 0) splitSvg.append(svgEl('rect', { class: 'chart-bar', 'data-zone': 'ni', x: goodW.toFixed(1), y: 2, width: niW.toFixed(1), height: 12 }, svgEl('title', {}, `Needs Improvement (2.5–4.0s): ${lcp.ni} (${lcp.niPct.toFixed(1)}%)`)));
-  if (poorW > 0) splitSvg.append(svgEl('rect', { class: 'chart-bar', 'data-zone': 'poor', x: (goodW + niW).toFixed(1), y: 2, width: poorW.toFixed(1), height: 12, rx: 2 }, svgEl('title', {}, `Poor (> 4.0s): ${lcp.poor} (${lcp.poorPct.toFixed(1)}%)`)));
+  const segs = [
+    ['good', 0, goodW, lcp.good, lcp.goodPct, 'Good (≤ 2.5 s)'],
+    ['ni', goodW, niW, lcp.ni, lcp.niPct, 'Needs Improvement (2.5–4.0 s)'],
+    ['poor', goodW + niW, poorW, lcp.poor, lcp.poorPct, 'Poor (> 4.0 s)'],
+  ];
+  for (const [zone, sx, sw, cnt, pct, label] of segs) {
+    if (sw <= 0) continue;
+    const segTitle = `${label}: ${splunk.formatCount(cnt)} (${pct.toFixed(1)}%)`;
+    const segRect = svgEl('rect', { class: 'chart-bar', 'data-zone': zone, x: sx.toFixed(1), y: 2, width: sw.toFixed(1), height: 18 }, svgEl('title', {}, segTitle));
+    segRect.addEventListener('mouseenter', () => { hoverStrip.textContent = segTitle; });
+    splitGroup.append(segRect);
+    if (pct >= 9) {
+      splitGroup.append(svgEl('text', { class: 'split-pct-label', x: (sx + sw / 2).toFixed(1), y: 14.5, 'text-anchor': 'middle' }, `${pct.toFixed(0)}%`));
+    }
+  }
+  splitSvg.addEventListener('mouseleave', () => { hoverStrip.textContent = defaultPreview; });
+  splitSvg.append(splitGroup);
 
   return section('LCP distribution',
     h('div', { class: 'splunk-chart-wrap' },
@@ -1462,16 +1651,22 @@ function lcpHistogramSection(analysis) {
         h('span', { class: 'legend-item' }, h('span', { class: 'legend-swatch', 'data-zone': 'good' }), `Good ≤ 2.5 s (${lcp.goodPct.toFixed(1)}%)`),
         h('span', { class: 'legend-item' }, h('span', { class: 'legend-swatch', 'data-zone': 'ni' }), `Needs Improvement (${lcp.niPct.toFixed(1)}%)`),
         h('span', { class: 'legend-item' }, h('span', { class: 'legend-swatch', 'data-zone': 'poor' }), `Poor > 4.0 s (${lcp.poorPct.toFixed(1)}%)`)),
-      svg));
+      svg,
+      hoverStrip));
 }
 
-function lcpTrendSection(analysis) {
-  const { bucketMs, buckets } = analysis.trend ?? {};
+function lcpTrendSection(rep, analysis) {
+  const allOpts = splunk.trendGranularityOptions(analysis.timeRange);
+  const validOverride = rep.trendBucketMs && allOpts.some((o) => o.bucketMs === rep.trendBucketMs) ? rep.trendBucketMs : null;
+  const trend = validOverride
+    ? splunk.buildTrendBuckets(analysis.timeline, analysis.timeRange, { bucketMs: validOverride })
+    : (analysis.trend ?? { bucketMs: 0, buckets: [] });
+  const { bucketMs, buckets } = trend;
   if (!buckets || buckets.length < 2) return null;
 
   const W = 680;
-  const H = 200;
-  const pad = { top: 20, right: 20, bottom: 30, left: 52 };
+  const H = 216;
+  const pad = { top: 20, right: 20, bottom: 32, left: 52 };
   const plotW = W - pad.left - pad.right;
   const plotH = H - pad.top - pad.bottom;
 
@@ -1479,7 +1674,7 @@ function lcpTrendSection(analysis) {
   const maxT = buckets[buckets.length - 1].mid;
   const spanT = Math.max(1, maxT - minT);
   const maxP75 = Math.max(4500, ...buckets.map((b) => b.p75 ?? 0));
-  const yMax = Math.ceil((maxP75 * 1.12) / 500) * 500;
+  const yMax = Math.ceil((maxP75 * 1.14) / 500) * 500;
   const xOf = (t) => pad.left + ((t - minT) / spanT) * plotW;
   const yOf = (ms) => pad.top + plotH - (ms / yMax) * plotH;
 
@@ -1487,70 +1682,170 @@ function lcpTrendSection(analysis) {
   const step = yMax <= 6000 ? 1500 : yMax <= 10000 ? 2500 : Math.ceil(yMax / 4 / 1000) * 1000;
 
   const svg = svgEl('svg', { class: 'splunk-chart-svg', viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'LCP P75 and P50 trend line chart' });
+  appendZoneBands(svg, pad, plotW, plotH, 0, yMax, yOf);
+
   for (let ms = 0; ms <= yMax + 1; ms += step) {
     const y = yOf(ms);
     svg.append(
       svgEl('line', { class: 'chart-grid', x1: pad.left, y1: y.toFixed(1), x2: W - pad.right, y2: y.toFixed(1) }),
-      svgEl('text', { class: 'chart-label', x: pad.left - 6, y: (y + 3).toFixed(1), 'text-anchor': 'end' }, formatTick(ms)),
+      svgEl('text', { class: 'chart-label', x: pad.left - 7, y: (y + 3.5).toFixed(1), 'text-anchor': 'end' }, formatTick(ms)),
     );
   }
+
+  // Intermediate date/time X-axis ticks + subtle vertical gridlines
+  const midTicks = splunk.niceTimeTicks(minT, maxT, 5);
+  for (const t of midTicks) {
+    const tx = xOf(t);
+    svg.append(
+      svgEl('line', { class: 'chart-grid-v', x1: tx.toFixed(1), y1: pad.top, x2: tx.toFixed(1), y2: pad.top + plotH }),
+      svgEl('text', { class: 'chart-label', x: tx.toFixed(1), y: pad.top + plotH + 18, 'text-anchor': 'middle' }, splunk.formatAxisTick(t, spanT)),
+    );
+  }
+
   for (const [ms, zone, lbl] of [[splunk.LCP_GOOD_MS, 'good', '2.5s'], [splunk.LCP_POOR_MS, 'poor', '4.0s']]) {
     if (ms <= yMax) {
       const y = yOf(ms);
       svg.append(
         svgEl('line', { class: 'chart-ref', 'data-zone': zone, x1: pad.left, y1: y.toFixed(1), x2: W - pad.right, y2: y.toFixed(1) }),
-        svgEl('text', { class: 'chart-label-ref', x: pad.left + 4, y: Math.max(pad.top + 10, y - 3).toFixed(1), 'text-anchor': 'start' }, lbl),
+        svgEl('text', { class: 'chart-label-ref', 'data-zone': zone, x: pad.left + 4, y: Math.max(pad.top + 10, y - 3).toFixed(1), 'text-anchor': 'start' }, lbl),
       );
     }
   }
 
+  const p75Valid = buckets.filter((b) => b.p75 != null);
   const p50Points = buckets.filter((b) => b.p50 != null).map((b) => `${xOf(b.mid).toFixed(1)},${yOf(b.p50).toFixed(1)}`).join(' ');
-  const p75Points = buckets.filter((b) => b.p75 != null).map((b) => `${xOf(b.mid).toFixed(1)},${yOf(b.p75).toFixed(1)}`).join(' ');
+  const p75Points = p75Valid.map((b) => `${xOf(b.mid).toFixed(1)},${yOf(b.p75).toFixed(1)}`).join(' ');
+  if (p75Valid.length >= 2) {
+    const firstX = xOf(p75Valid[0].mid).toFixed(1);
+    const lastX = xOf(p75Valid[p75Valid.length - 1].mid).toFixed(1);
+    const baseY = (pad.top + plotH).toFixed(1);
+    svg.append(svgEl('polygon', { class: 'trend-area-p75', points: `${firstX},${baseY} ${p75Points} ${lastX},${baseY}` }));
+  }
   if (p50Points) svg.append(svgEl('polyline', { class: 'trend-line-p50', points: p50Points }));
   if (p75Points) svg.append(svgEl('polyline', { class: 'trend-line-p75', points: p75Points }));
 
+  const crosshair = svgEl('line', { class: 'chart-crosshair', hidden: 'true', x1: 0, y1: pad.top, x2: 0, y2: pad.top + plotH });
+  const activeP50Dot = svgEl('circle', { class: 'trend-dot-p50', hidden: 'true', cx: 0, cy: 0, r: 3.5 });
+  const tooltip = createSvgTooltip(244, 3);
+  svg.append(crosshair, activeP50Dot);
+
   const hoverStrip = h('p', { class: 'note chart-hover-strip', 'aria-live': 'polite' });
-  const bucketMins = Math.round(bucketMs / 60000);
-  const bucketLabel = bucketMins >= 60 ? `${(bucketMins / 60).toFixed(1).replace(/\.0$/, '')} hr` : `${bucketMins} min`;
-  const defaultPreview = `Hover a point to inspect the ${bucketLabel} bucket · ${buckets.length} time buckets shown.`;
+  const bucketLabel = splunk.formatBucketSize(bucketMs);
+  const defaultPreview = `Move across the chart to inspect ${bucketLabel} buckets · ${buckets.length} buckets shown.`;
   hoverStrip.textContent = defaultPreview;
 
-  buckets.forEach((b) => {
-    const cx = xOf(b.mid).toFixed(1);
-    const cy = yOf(b.p75).toFixed(1);
-    const rangeTxt = `${splunk.formatFriendlyTime(b.start)} – ${splunk.formatFriendlyTime(b.end, { withTz: true })}`;
-    const summaryTxt = `${rangeTxt} · ${b.count} event${b.count === 1 ? '' : 's'} · P75 ${splunk.formatMsOrSec(b.p75)} · P50 ${splunk.formatMsOrSec(b.p50)} · P95 ${splunk.formatMsOrSec(b.p95)} · ${b.goodPct.toFixed(0)}% Good`;
+  const plotBounds = { left: pad.left, right: W - pad.right, top: pad.top, bottom: pad.top + plotH };
+  const dotEls = [];
+  const xs = buckets.map((b) => xOf(b.mid));
+  const activateBucket = (idx) => {
+    const b = buckets[idx];
+    const cx = xs[idx];
+    const cy = yOf(b.p75);
+    const rangeTxt = splunk.formatFriendlyRange(b.start, b.end);
+    const summaryTxt = `${rangeTxt} · ${splunk.formatCount(b.count)} event${b.count === 1 ? '' : 's'} · P75 ${splunk.formatMsOrSec(b.p75)} · P50 ${splunk.formatMsOrSec(b.p50)} · P95 ${splunk.formatMsOrSec(b.p95)} · ${b.goodPct.toFixed(0)}% Good`;
+    hoverStrip.textContent = summaryTxt;
+    crosshair.setAttribute('x1', cx.toFixed(1));
+    crosshair.setAttribute('x2', cx.toFixed(1));
+    crosshair.removeAttribute('hidden');
+    if (b.p50 != null) {
+      activeP50Dot.setAttribute('cx', cx.toFixed(1));
+      activeP50Dot.setAttribute('cy', yOf(b.p50).toFixed(1));
+      activeP50Dot.removeAttribute('hidden');
+    } else {
+      activeP50Dot.setAttribute('hidden', 'true');
+    }
+    dotEls.forEach((el, i) => {
+      if (i === idx) {
+        el.setAttribute('data-active', 'true');
+        el.setAttribute('r', '5.5');
+      } else {
+        el.removeAttribute('data-active');
+        el.setAttribute('r', '4.2');
+      }
+    });
+    tooltip.show(cx, cy, [
+      rangeTxt,
+      `P75 ${splunk.formatMsOrSec(b.p75)} · P50 ${splunk.formatMsOrSec(b.p50)} · P95 ${splunk.formatMsOrSec(b.p95)}`,
+      `${splunk.formatCount(b.count)} event${b.count === 1 ? '' : 's'} · ${b.goodPct.toFixed(0)}% Good`,
+    ], plotBounds);
+  };
+  const clearActive = () => {
+    hoverStrip.textContent = defaultPreview;
+    crosshair.setAttribute('hidden', 'true');
+    activeP50Dot.setAttribute('hidden', 'true');
+    tooltip.hide();
+    for (const el of dotEls) {
+      el.removeAttribute('data-active');
+      el.setAttribute('r', '4.2');
+    }
+  };
+
+  buckets.forEach((b, idx) => {
+    const cx = xs[idx];
+    const cy = yOf(b.p75);
+    const rangeTxt = splunk.formatFriendlyRange(b.start, b.end);
+    const summaryTxt = `${rangeTxt} · ${splunk.formatCount(b.count)} event${b.count === 1 ? '' : 's'} · P75 ${splunk.formatMsOrSec(b.p75)} · P50 ${splunk.formatMsOrSec(b.p50)} · P95 ${splunk.formatMsOrSec(b.p95)} · ${b.goodPct.toFixed(0)}% Good`;
+    const leftEdge = idx === 0 ? pad.left : (xs[idx - 1] + cx) / 2;
+    const rightEdge = idx === buckets.length - 1 ? W - pad.right : (cx + xs[idx + 1]) / 2;
+    const hit = svgEl('rect', {
+      class: 'trend-hit',
+      x: leftEdge.toFixed(1),
+      y: pad.top,
+      width: Math.max(4, rightEdge - leftEdge).toFixed(1),
+      height: plotH,
+    });
+    hit.addEventListener('mouseenter', () => activateBucket(idx));
     const dot = svgEl('circle', {
       class: 'trend-dot',
       'data-zone': b.status,
       tabindex: '0',
-      cx,
-      cy,
-      r: 4.5,
+      cx: cx.toFixed(1),
+      cy: cy.toFixed(1),
+      r: 4.2,
       'aria-label': summaryTxt,
     }, svgEl('title', {}, summaryTxt));
-    dot.addEventListener('mouseenter', () => { hoverStrip.textContent = summaryTxt; });
-    dot.addEventListener('focus', () => { hoverStrip.textContent = summaryTxt; });
-    svg.append(dot);
+    dot.addEventListener('mouseenter', () => activateBucket(idx));
+    dot.addEventListener('focus', () => activateBucket(idx));
+    dotEls.push(dot);
+    svg.append(hit, dot);
   });
-  svg.addEventListener('mouseleave', () => { hoverStrip.textContent = defaultPreview; });
+  svg.addEventListener('mouseleave', clearActive);
 
   svg.append(svgEl('line', { class: 'chart-axis', x1: pad.left, y1: pad.top + plotH, x2: W - pad.right, y2: pad.top + plotH }));
   const sameDay = core.formatLocalDay(minT) === core.formatLocalDay(maxT);
   svg.append(
     svgEl('text', { class: 'chart-label', x: pad.left, y: pad.top + plotH + 18, 'text-anchor': 'start' },
-      sameDay ? splunk.formatFriendlyTime(minT) : `${core.formatLocalDay(minT)} ${splunk.formatFriendlyTime(minT)}`),
+      sameDay ? splunk.formatFriendlyTime(minT) : splunk.formatAxisTick(minT, spanT)),
     svgEl('text', { class: 'chart-label', x: W - pad.right, y: pad.top + plotH + 18, 'text-anchor': 'end' },
-      sameDay ? splunk.formatFriendlyTime(maxT, { withTz: true }) : `${core.formatLocalDay(maxT)} ${splunk.formatFriendlyTime(maxT, { withTz: true })}`),
+      sameDay ? splunk.formatFriendlyTime(maxT, { withTz: true }) : `${splunk.formatAxisTick(maxT, spanT)}`),
+    tooltip.group,
   );
 
-  return section('LCP trend',
+  // Granularity pills (Auto + up to 4 sensible steps)
+  const pickedOpts = allOpts.length <= 4 ? allOpts : [allOpts[0], allOpts[Math.floor(allOpts.length / 3)], allOpts[Math.floor((2 * allOpts.length) / 3)], allOpts[allOpts.length - 1]];
+  const granularityControl = pickedOpts.length > 1
+    ? h('div', { class: 'chart-btn-group', role: 'group', 'aria-label': 'Trend bucket size' },
+      [{ bucketMs: null, label: 'Auto' }, ...pickedOpts].map((o) => h('button', {
+        type: 'button',
+        class: 'tab-btn',
+        'aria-selected': (validOverride ?? null) === o.bucketMs ? 'true' : 'false',
+        text: o.label,
+        on: {
+          click: () => {
+            rep.trendBucketMs = o.bucketMs;
+            renderSplunkDetail(rep);
+          },
+        },
+      })))
+    : null;
+
+  return sectionWithControls('LCP trend', granularityControl,
     h('div', { class: 'splunk-chart-wrap' },
       svg,
       h('div', { class: 'chart-legend' },
         h('span', { class: 'legend-item' }, h('span', { class: 'legend-line', 'data-series': 'p75' }), 'P75 LCP'),
         h('span', { class: 'legend-item' }, h('span', { class: 'legend-line', 'data-series': 'p50' }), 'P50 LCP (median)'),
-        h('span', { class: 'note', text: `${bucketLabel} buckets across all ${analysis.matchedEvents} filtered events.` })),
+        h('span', { class: 'note', text: `${bucketLabel} buckets across ${splunk.formatCount(analysis.matchedEvents)} filtered events.` })),
       hoverStrip));
 }
 
@@ -1566,11 +1861,8 @@ function lcpTimelineSection(rep, analysis) {
   const fullTMin = analysis.timeRange.min;
   const fullTMax = analysis.timeRange.max;
   const rawMax = Math.max(4500, analysis.lcp?.max ?? 4500);
-  const fullYMax = rawMax * 1.06;
-  const hasExtremeOutliers = rawMax > 20000;
-  const focusedYMax = hasExtremeOutliers
-    ? Math.max(6000, Math.min(15000, Math.ceil(((analysis.lcp?.p95 ?? 5000) * 1.5) / 1000) * 1000))
-    : fullYMax;
+  const focusedYMax = 10000;
+  const fullYMax = Math.max(focusedYMax, rawMax * 1.06);
 
   const filterSig = JSON.stringify(rep.filters) + `:${pts.length}`;
   if (!rep.timelineView || rep.timelineView.sig !== filterSig) {
@@ -1586,31 +1878,10 @@ function lcpTimelineSection(rep, analysis) {
   }
   const view = rep.timelineView;
 
-  // Keep SVG dot count bounded for smooth 60fps pan/zoom even on 10k-row exports.
+  // Fixed pre-allocated SVG dot pool for 60fps pan/zoom + viewport-aware stratified sampling
+  // (zooming into any window reveals full event resolution; full range keeps accurate Good/NI/Poor proportions).
   const MAX_SVG_DOTS = 1200;
-  let renderedPts = pts;
-  let downsampled = false;
-  if (pts.length > MAX_SVG_DOTS) {
-    downsampled = true;
-    const priority = [];
-    const rest = [];
-    for (const p of pts) {
-      if (p.status !== 'good' || p.bot) priority.push(p);
-      else rest.push(p);
-    }
-    const budget = Math.max(0, MAX_SVG_DOTS - priority.length);
-    if (budget === 0) {
-      const step = priority.length / MAX_SVG_DOTS;
-      renderedPts = Array.from({ length: MAX_SVG_DOTS }, (_, i) => priority[Math.floor(i * step)]);
-    } else if (rest.length <= budget) {
-      renderedPts = pts;
-      downsampled = false;
-    } else {
-      const step = rest.length / budget;
-      const sampled = Array.from({ length: budget }, (_, i) => rest[Math.floor(i * step)]);
-      renderedPts = [...priority, ...sampled].sort((a, b) => a.index - b.index);
-    }
-  }
+  const poolSize = Math.min(pts.length, MAX_SVG_DOTS);
   const ptByIndex = new Map(pts.map((p) => [p.index, p]));
 
   const wrap = h('div', { class: 'splunk-chart-wrap' });
@@ -1633,16 +1904,37 @@ function lcpTimelineSection(rep, analysis) {
     return out;
   };
 
+  const plotBounds = { left: pad.left, right: W - pad.right, top: pad.top, bottom: pad.top + plotH };
+  const hoverRing = svgEl('circle', { class: 'chart-dot-ring', hidden: 'true', cx: 0, cy: 0, r: 6.5 });
+  const tooltip = createSvgTooltip(244, 3);
+
   let lastHoverIndex = -1;
-  const setHoverPreview = (pt) => {
+  const setHoverPreview = (pt, dotEl = null) => {
     const idx = pt ? pt.index : -1;
     if (idx === lastHoverIndex) return;
     lastHoverIndex = idx;
     if (!pt) {
       hoverStrip.textContent = 'Hover a dot to preview · click a dot to inspect full details.';
+      hoverRing.setAttribute('hidden', 'true');
+      tooltip.hide();
       return;
     }
-    hoverStrip.textContent = `${splunk.formatFriendlyTime(pt.timestamp, { withTz: true })} · LCP ${splunk.formatMsOrSec(pt.lcp)}${pt.cls != null ? ` · CLS ${pt.cls.toFixed(3)}` : ''} · ${pt.device} · ${pt.country.toUpperCase()}${pt.bot ? ` · ${pt.bot}` : ''} — click dot to inspect`;
+    const whenTxt = splunk.formatFriendlyDateTime(pt.timestamp, { withTz: true });
+    hoverStrip.textContent = `${whenTxt} · LCP ${splunk.formatMsOrSec(pt.lcp)}${pt.cls != null ? ` · CLS ${pt.cls.toFixed(3)}` : ''} · ${pt.device} · ${pt.country.toUpperCase()}${pt.bot ? ` · ${pt.bot}` : ''} — click dot to inspect`;
+    if (dotEl) {
+      const cx = Number(dotEl.getAttribute('cx'));
+      const cy = Number(dotEl.getAttribute('cy'));
+      if (Number.isFinite(cx) && Number.isFinite(cy)) {
+        hoverRing.setAttribute('cx', cx.toFixed(1));
+        hoverRing.setAttribute('cy', cy.toFixed(1));
+        hoverRing.removeAttribute('hidden');
+        tooltip.show(cx, cy, [
+          whenTxt,
+          `LCP ${splunk.formatMsOrSec(pt.lcp)}${pt.cls != null ? ` · CLS ${pt.cls.toFixed(3)}` : ''}`,
+          `${pt.device} · ${pt.country.toUpperCase()}${pt.downlink != null ? ` · ${pt.downlink} Mbps` : ''}${pt.bot ? ` · ${pt.bot}` : ''}`,
+        ], plotBounds);
+      }
+    }
   };
 
   let lastInspectorIndex = -1;
@@ -1651,9 +1943,9 @@ function lcpTimelineSection(rep, analysis) {
     if (idx === lastInspectorIndex) return;
     lastInspectorIndex = idx;
 
-    for (const d of dotEls) {
-      if (pt && d.pt.index === pt.index) d.el.setAttribute('data-selected', 'true');
-      else d.el.removeAttribute('data-selected');
+    for (const el of dotPool) {
+      if (pt && !el.hasAttribute('hidden') && Number(el.getAttribute('data-index')) === pt.index) el.setAttribute('data-selected', 'true');
+      else el.removeAttribute('data-selected');
     }
     if (!pt) {
       inspector.hidden = true;
@@ -1698,8 +1990,8 @@ function lcpTimelineSection(rep, analysis) {
   const btnFull = h('button', { type: 'button', class: 'tab-btn', text: 'Full range', on: { click: () => setPreset(fullYMax) } });
   const btnBox = h('button', { type: 'button', class: 'btn btn-quiet chart-tool-btn', title: 'Drag to select zoom box', text: 'Box zoom', on: { click: () => { view.mode = 'box'; updateToolbar(); bgRect.setAttribute('data-mode', 'box'); } } });
   const btnPan = h('button', { type: 'button', class: 'btn btn-quiet chart-tool-btn', title: 'Drag to pan chart (or hold Shift while dragging)', text: 'Pan', on: { click: () => { view.mode = 'pan'; updateToolbar(); bgRect.setAttribute('data-mode', 'pan'); } } });
-  const btnZoomIn = h('button', { type: 'button', class: 'btn btn-quiet chart-tool-btn', title: 'Zoom in', 'aria-label': 'Zoom in timeline', text: '+', on: { click: () => zoomBy(0.6) } });
-  const btnZoomOut = h('button', { type: 'button', class: 'btn btn-quiet chart-tool-btn', title: 'Zoom out', 'aria-label': 'Zoom out timeline', text: '−', on: { click: () => zoomBy(1.6) } });
+  const btnZoomIn = h('button', { type: 'button', class: 'btn btn-quiet chart-tool-btn', title: 'Zoom in', 'aria-label': 'Zoom in timeline', text: '+', on: { click: () => zoomBy(0.8) } });
+  const btnZoomOut = h('button', { type: 'button', class: 'btn btn-quiet chart-tool-btn', title: 'Zoom out', 'aria-label': 'Zoom out timeline', text: '−', on: { click: () => zoomBy(1.25) } });
   const btnReset = h('button', { type: 'button', class: 'btn btn-quiet chart-tool-btn', text: 'Reset', on: { click: () => setPreset(focusedYMax) } });
   const clippedBtn = h('button', { type: 'button', class: 'badge chart-clipped-badge', 'data-tone': 'warn', hidden: true, on: { click: () => setPreset(fullYMax) } });
   const toolbar = h('div', { class: 'chart-toolbar' },
@@ -1707,70 +1999,70 @@ function lcpTimelineSection(rep, analysis) {
     h('div', { class: 'chart-btn-group' }, btnBox, btnPan, btnZoomIn, btnZoomOut, btnReset),
     clippedBtn);
 
-  // Build SVG structure & dot nodes once.
+  // Build SVG structure & pre-allocated dot pool once.
   const clipId = `splunk-tl-clip-${rep.id}`;
   const defs = svgEl('defs', {},
     svgEl('clipPath', { id: clipId },
       svgEl('rect', { x: pad.left, y: pad.top - 4, width: plotW, height: plotH + 8 })));
+  const zoneGroup = svgEl('g');
   const bgRect = svgEl('rect', { class: 'chart-plot-bg', 'data-mode': view.mode, x: pad.left, y: pad.top, width: plotW, height: plotH });
   const gridGroup = svgEl('g');
+  const xTicksGroup = svgEl('g');
   const plotGroup = svgEl('g', { 'clip-path': `url(#${clipId})` });
-  const refGroup = svgEl('g');
-  plotGroup.append(refGroup);
+  // Reference lines sit ON TOP of dots (pointer-events: none) so 2.5s / 4.0s / P75 stay legible at any density.
+  const refGroup = svgEl('g', { class: 'chart-ref-group', 'clip-path': `url(#${clipId})` });
 
-  const dotEls = renderedPts.map((p) => {
+  const dotPool = Array.from({ length: poolSize }, () => {
     const el = svgEl('circle', {
       class: 'chart-dot',
-      'data-zone': p.status,
-      'data-bot': p.bot ? 'true' : null,
-      'data-index': p.index,
-      'data-selected': view.pinnedIndex === p.index ? 'true' : null,
       tabindex: '0',
       role: 'button',
+      hidden: 'true',
       cx: 0,
       cy: 0,
-      r: p.bot ? 4.5 : 4,
+      r: 3.5,
     });
     plotGroup.append(el);
-    return { pt: p, el };
+    return el;
   });
 
   const selectBox = svgEl('rect', { class: 'chart-select-box', hidden: 'true', x: 0, y: 0, width: 0, height: 0 });
   const axisLine = svgEl('line', { class: 'chart-axis', x1: pad.left, y1: pad.top + plotH, x2: W - pad.right, y2: pad.top + plotH });
   const xStartLabel = svgEl('text', { class: 'chart-label', x: pad.left, y: pad.top + plotH + 18, 'text-anchor': 'start' });
   const xEndLabel = svgEl('text', { class: 'chart-label', x: W - pad.right, y: pad.top + plotH + 18, 'text-anchor': 'end' });
-  svg.append(defs, bgRect, gridGroup, plotGroup, selectBox, axisLine, xStartLabel, xEndLabel);
+  svg.append(defs, zoneGroup, gridGroup, xTicksGroup, bgRect, plotGroup, refGroup, hoverRing, selectBox, axisLine, xStartLabel, xEndLabel, tooltip.group);
 
   // Single delegated handlers for all dots.
   let dragState = null;
-  const dotPointFromEvent = (e) => {
+  const dotFromEvent = (e) => {
     const circle = e.target.closest?.('circle.chart-dot');
-    if (!circle) return null;
-    return ptByIndex.get(Number(circle.getAttribute('data-index'))) ?? null;
+    if (!circle || circle.hasAttribute('hidden')) return null;
+    const pt = ptByIndex.get(Number(circle.getAttribute('data-index'))) ?? null;
+    return pt ? { pt, circle } : null;
   };
   plotGroup.addEventListener('mouseover', (e) => {
     if (dragState) return;
-    const pt = dotPointFromEvent(e);
-    if (pt) setHoverPreview(pt);
+    const hit = dotFromEvent(e);
+    if (hit) setHoverPreview(hit.pt, hit.circle);
   });
   plotGroup.addEventListener('focusin', (e) => {
-    const pt = dotPointFromEvent(e);
-    if (pt) setHoverPreview(pt);
+    const hit = dotFromEvent(e);
+    if (hit) setHoverPreview(hit.pt, hit.circle);
   });
   plotGroup.addEventListener('click', (e) => {
-    const pt = dotPointFromEvent(e);
-    if (!pt) return;
+    const hit = dotFromEvent(e);
+    if (!hit) return;
     e.stopPropagation();
-    view.pinnedIndex = view.pinnedIndex === pt.index ? null : pt.index;
-    renderInspector(view.pinnedIndex == null ? null : pt);
+    view.pinnedIndex = view.pinnedIndex === hit.pt.index ? null : hit.pt.index;
+    renderInspector(view.pinnedIndex == null ? null : hit.pt);
   });
   plotGroup.addEventListener('keydown', (e) => {
     if (e.key !== 'Enter' && e.key !== ' ') return;
-    const pt = dotPointFromEvent(e);
-    if (!pt) return;
+    const hit = dotFromEvent(e);
+    if (!hit) return;
     e.preventDefault();
-    view.pinnedIndex = view.pinnedIndex === pt.index ? null : pt.index;
-    renderInspector(view.pinnedIndex == null ? null : pt);
+    view.pinnedIndex = view.pinnedIndex === hit.pt.index ? null : hit.pt.index;
+    renderInspector(view.pinnedIndex == null ? null : hit.pt);
   });
   svg.addEventListener('mouseleave', () => {
     if (!dragState) setHoverPreview(null);
@@ -1816,7 +2108,7 @@ function lcpTimelineSection(rep, analysis) {
     btnFull.setAttribute('aria-selected', isFull ? 'true' : 'false');
     btnBox.setAttribute('aria-pressed', view.mode === 'box' ? 'true' : 'false');
     btnPan.setAttribute('aria-pressed', view.mode === 'pan' ? 'true' : 'false');
-    const isZoomed = view.tMin > fullTMin + 1000 || view.tMax < fullTMax - 1000 || view.yMin > 10 || Math.abs(view.yMax - focusedYMax) > 100;
+    const isZoomed = view.tMin > fullTMin + 1 || view.tMax < fullTMax - 1 || view.yMin > 0.01 || Math.abs(view.yMax - focusedYMax) > 0.01;
     btnReset.disabled = !isZoomed;
 
     let aboveCount = 0;
@@ -1831,6 +2123,8 @@ function lcpTimelineSection(rep, analysis) {
     }
   };
 
+  const sampleNote = h('span', { class: 'note' });
+
   const draw = () => {
     const tSpan = Math.max(1, view.tMax - view.tMin);
     const ySpan = Math.max(1, view.yMax - view.yMin);
@@ -1841,6 +2135,10 @@ function lcpTimelineSection(rep, analysis) {
 
     updateToolbar();
 
+    // Update subtle CWV zone bands
+    zoneGroup.replaceChildren();
+    appendZoneBands(zoneGroup, pad, plotW, plotH, view.yMin, view.yMax, yOf);
+
     // Update Y gridlines
     const gridNodes = [];
     for (const ms of niceTicks(view.yMin, view.yMax)) {
@@ -1848,46 +2146,87 @@ function lcpTimelineSection(rep, analysis) {
       if (y < pad.top - 2 || y > pad.top + plotH + 2) continue;
       gridNodes.push(
         svgEl('line', { class: 'chart-grid', x1: pad.left, y1: y.toFixed(1), x2: W - pad.right, y2: y.toFixed(1) }),
-        svgEl('text', { class: 'chart-label', x: pad.left - 6, y: (y + 3).toFixed(1), 'text-anchor': 'end' }, formatTickMs(ms)),
+        svgEl('text', { class: 'chart-label', x: pad.left - 7, y: (y + 3.5).toFixed(1), 'text-anchor': 'end' }, formatTickMs(ms)),
       );
     }
     gridGroup.replaceChildren(...gridNodes);
 
-    // Update CWV & P75 reference lines
+    // Update intermediate X-axis date/time ticks
+    const xTickNodes = [];
+    for (const t of splunk.niceTimeTicks(view.tMin, view.tMax, 5)) {
+      const tx = xOf(t);
+      xTickNodes.push(
+        svgEl('line', { class: 'chart-grid-v', x1: tx.toFixed(1), y1: pad.top, x2: tx.toFixed(1), y2: pad.top + plotH }),
+        svgEl('text', { class: 'chart-label', x: tx.toFixed(1), y: pad.top + plotH + 18, 'text-anchor': 'middle' }, splunk.formatAxisTick(t, tSpan)),
+      );
+    }
+    xTicksGroup.replaceChildren(...xTickNodes);
+
+    // Update CWV & P75 reference lines ON TOP of dots with crisp pill backgrounds
     const refNodes = [];
     for (const [ms, zone, lbl] of [[splunk.LCP_GOOD_MS, 'good', '2.5s'], [splunk.LCP_POOR_MS, 'poor', '4.0s']]) {
       if (ms >= view.yMin && ms <= view.yMax) {
         const y = yOf(ms);
+        const ly = Math.max(pad.top + 12, y - 4);
         refNodes.push(
           svgEl('line', { class: 'chart-ref', 'data-zone': zone, x1: pad.left, y1: y.toFixed(1), x2: W - pad.right, y2: y.toFixed(1) }),
-          svgEl('text', { class: 'chart-label-ref', x: pad.left + 4, y: Math.max(pad.top + 10, y - 3).toFixed(1), 'text-anchor': 'start' }, lbl),
+          svgEl('rect', { class: 'chart-ref-pill', x: pad.left + 3, y: (ly - 10).toFixed(1), width: 32, height: 13, rx: 3 }),
+          svgEl('text', { class: 'chart-label-ref', 'data-zone': zone, x: pad.left + 6, y: ly.toFixed(1), 'text-anchor': 'start' }, lbl),
         );
       }
     }
     if (analysis.lcp?.p75 != null && analysis.lcp.p75 >= view.yMin && analysis.lcp.p75 <= view.yMax) {
       const p75Y = yOf(analysis.lcp.p75);
+      const p75Lbl = `P75 ${splunk.formatMsOrSec(analysis.lcp.p75)}`;
+      const pillW = Math.max(58, Math.round(p75Lbl.length * 6.2) + 10);
+      const ly = Math.max(pad.top + 12, p75Y - 4);
       refNodes.push(
         svgEl('line', { class: 'chart-ref', 'data-zone': 'p75', x1: pad.left, y1: p75Y.toFixed(1), x2: W - pad.right, y2: p75Y.toFixed(1) }),
-        svgEl('text', { class: 'chart-label-ref', x: W - pad.right - 4, y: Math.max(pad.top + 10, p75Y - 4).toFixed(1), 'text-anchor': 'end' }, `P75 ${splunk.formatMsOrSec(analysis.lcp.p75)}`),
+        svgEl('rect', { class: 'chart-ref-pill', x: (W - pad.right - pillW - 2).toFixed(1), y: (ly - 10).toFixed(1), width: pillW, height: 13, rx: 3 }),
+        svgEl('text', { class: 'chart-label-ref', 'data-zone': 'p75', x: W - pad.right - 6, y: ly.toFixed(1), 'text-anchor': 'end' }, p75Lbl),
       );
     }
     refGroup.replaceChildren(...refNodes);
 
-    // Fast attribute-only update of existing dot nodes.
-    for (let i = 0; i < dotEls.length; i += 1) {
-      const { pt, el } = dotEls[i];
-      if (pt.timestamp < view.tMin || pt.timestamp > view.tMax || pt.lcp < view.yMin || pt.lcp > view.yMax) {
-        el.setAttribute('hidden', 'true');
-      } else {
-        el.removeAttribute('hidden');
-        el.setAttribute('cx', xOf(pt.timestamp).toFixed(1));
-        el.setAttribute('cy', yOf(pt.lcp).toFixed(1));
+    // Viewport-aware stratified proportional sampling into the fixed dot pool
+    const visiblePts = [];
+    for (let i = 0; i < pts.length; i += 1) {
+      const p = pts[i];
+      if (p.timestamp >= view.tMin && p.timestamp <= view.tMax && p.lcp >= view.yMin && p.lcp <= view.yMax) {
+        visiblePts.push(p);
       }
     }
+    const { points: shownPts, sampled } = splunk.sampleTimelinePoints(visiblePts, poolSize, view.pinnedIndex);
+    const density = shownPts.length > 500 ? 'high' : shownPts.length > 160 ? 'med' : 'low';
+    const baseR = density === 'high' ? 2.6 : density === 'med' ? 3.2 : 4.2;
+
+    for (let i = 0; i < dotPool.length; i += 1) {
+      const el = dotPool[i];
+      if (i >= shownPts.length) {
+        el.setAttribute('hidden', 'true');
+        continue;
+      }
+      const pt = shownPts[i];
+      el.removeAttribute('hidden');
+      el.setAttribute('cx', xOf(pt.timestamp).toFixed(1));
+      el.setAttribute('cy', yOf(pt.lcp).toFixed(1));
+      el.setAttribute('r', String(pt.bot ? Math.max(baseR + 0.8, 3.6) : baseR));
+      el.setAttribute('data-zone', pt.status);
+      el.setAttribute('data-density', density);
+      el.setAttribute('data-index', String(pt.index));
+      if (pt.bot) el.setAttribute('data-bot', 'true');
+      else el.removeAttribute('data-bot');
+      if (view.pinnedIndex === pt.index) el.setAttribute('data-selected', 'true');
+      else el.removeAttribute('data-selected');
+    }
+
+    sampleNote.textContent = sampled
+      ? `Showing ${splunk.formatCount(shownPts.length)} of ${splunk.formatCount(visiblePts.length)} visible events (proportional across Good / NI / Poor; zoom in for full resolution).`
+      : `Showing all ${splunk.formatCount(shownPts.length)} visible event${shownPts.length === 1 ? '' : 's'}.`;
 
     const sameDay = core.formatLocalDay(view.tMin) === core.formatLocalDay(view.tMax);
-    xStartLabel.textContent = sameDay ? splunk.formatFriendlyTime(view.tMin) : `${core.formatLocalDay(view.tMin)} ${splunk.formatFriendlyTime(view.tMin)}`;
-    xEndLabel.textContent = sameDay ? splunk.formatFriendlyTime(view.tMax, { withTz: true }) : `${core.formatLocalDay(view.tMax)} ${splunk.formatFriendlyTime(view.tMax, { withTz: true })}`;
+    xStartLabel.textContent = sameDay ? splunk.formatFriendlyTime(view.tMin) : splunk.formatAxisTick(view.tMin, tSpan);
+    xEndLabel.textContent = sameDay ? splunk.formatFriendlyTime(view.tMax, { withTz: true }) : splunk.formatAxisTick(view.tMax, tSpan);
   };
 
   let rafId = 0;
@@ -1998,11 +2337,14 @@ function lcpTimelineSection(rep, analysis) {
   });
   bgRect.addEventListener('dblclick', () => setPreset(focusedYMax));
   svg.addEventListener('wheel', (e) => {
+    if (e.deltaY === 0) return;
     e.preventDefault();
     const pos = toSvgCoords(e);
     const ax = Math.max(0, Math.min(1, (pos.x - pad.left) / plotW));
     const ay = Math.max(0, Math.min(1, (pad.top + plotH - pos.y) / plotH));
-    zoomBy(e.deltaY < 0 ? 0.85 : 1.18, ax, ay, false);
+    const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? plotH : 1;
+    const delta = Math.max(-100, Math.min(100, e.deltaY * unit));
+    zoomBy(Math.exp(delta * 0.001), ax, ay, false);
   }, { passive: false });
 
   const legend = h('div', { class: 'chart-legend' },
@@ -2010,7 +2352,7 @@ function lcpTimelineSection(rep, analysis) {
     h('span', { class: 'legend-item' }, h('span', { class: 'legend-swatch', 'data-zone': 'ni' }), 'Needs Imp. (2.5–4.0 s)'),
     h('span', { class: 'legend-item' }, h('span', { class: 'legend-swatch', 'data-zone': 'poor' }), 'Poor (> 4.0 s)'),
     analysis.botCount ? h('span', { class: 'legend-item' }, h('span', { class: 'legend-swatch', 'data-zone': 'bot' }), 'Synthetic / bot UA') : null,
-    downsampled ? h('span', { class: 'note', text: `Plotting ${renderedPts.length} of ${pts.length} points (all slow/synthetic preserved).` }) : null,
+    sampleNote,
     h('span', { class: 'note', text: 'Drag to zoom box · Shift+drag or Pan to move · Scroll to zoom · Double-click to reset.' }));
 
   const pinnedPt = view.pinnedIndex != null ? pts.find((p) => p.index === view.pinnedIndex) : null;
@@ -2025,72 +2367,167 @@ function elementsChartSection(rows, title) {
   const shown = rows.filter((r) => r.p75 != null).slice(0, 8);
   if (!shown.length) return null;
   const W = 680;
-  const rowH = 28;
-  const pad = { top: 22, right: 86, bottom: 22, left: 210 };
+  const rowH = 30;
+  const pad = { top: 26, right: 128, bottom: 26, left: 224 };
   const H = pad.top + pad.bottom + shown.length * rowH;
   const plotW = W - pad.left - pad.right;
   const maxP75 = Math.max(4500, ...shown.map((r) => r.p75));
-  const xOf = (ms) => pad.left + (ms / maxP75) * plotW;
+  const xMax = Math.ceil((maxP75 * 1.08) / 500) * 500;
+  const xOf = (ms) => pad.left + (ms / xMax) * plotW;
 
   const svg = svgEl('svg', { class: 'splunk-chart-svg', viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': title });
-  const goodX = xOf(splunk.LCP_GOOD_MS);
-  const poorX = xOf(splunk.LCP_POOR_MS);
-  svg.append(
-    svgEl('line', { class: 'chart-ref', 'data-zone': 'good', x1: goodX.toFixed(1), y1: pad.top - 4, x2: goodX.toFixed(1), y2: H - pad.bottom }),
-    svgEl('text', { class: 'chart-label-ref', x: goodX.toFixed(1), y: pad.top - 8, 'text-anchor': 'middle' }, '2.5s'),
-    svgEl('line', { class: 'chart-ref', 'data-zone': 'poor', x1: poorX.toFixed(1), y1: pad.top - 4, x2: poorX.toFixed(1), y2: H - pad.bottom }),
-    svgEl('text', { class: 'chart-label-ref', x: poorX.toFixed(1), y: pad.top - 8, 'text-anchor': 'middle' }, '4.0s'),
-  );
+  const hoverStrip = h('p', { class: 'note chart-hover-strip', 'aria-live': 'polite' });
+  const defaultPreview = `Hover a bar to inspect the full LCP element selector and P50 / P75 / P95 timings.`;
+  hoverStrip.textContent = defaultPreview;
 
+  // Draw bar tracks and bars first, then crisp threshold lines inside the plot area (never colliding with right-aligned values!)
   shown.forEach((r, idx) => {
     const y = pad.top + idx * rowH;
-    const bw = Math.max(3, (r.p75 / maxP75) * plotW);
-    const shortLabel = r.key.length > 30 ? `${r.key.slice(0, 29)}…` : r.key;
-    svg.append(
-      svgEl('text', { class: 'chart-label', x: pad.left - 8, y: y + 16, 'text-anchor': 'end' }, shortLabel, svgEl('title', {}, r.key)),
+    const bw = Math.max(4, (r.p75 / xMax) * plotW);
+    const shortLabel = r.key.length > 31 ? `${r.key.slice(0, 30)}…` : r.key;
+    const detailTxt = `${r.key} · ${splunk.formatCount(r.count)} loads (${r.percent.toFixed(1)}%) · P75 ${splunk.formatMsOrSec(r.p75)}${r.p50 != null ? ` · P50 ${splunk.formatMsOrSec(r.p50)}` : ''}${r.p95 != null ? ` · P95 ${splunk.formatMsOrSec(r.p95)}` : ''}`;
+    const rowGroup = svgEl('g', { class: 'chart-bar-row', tabindex: '0', 'aria-label': detailTxt },
+      svgEl('title', {}, detailTxt),
+      svgEl('rect', { class: 'chart-bar-track', x: pad.left, y: y + 5, width: plotW, height: 16, rx: 4 }),
+      svgEl('text', { class: 'chart-label-mono', x: pad.left - 10, y: y + 17, 'text-anchor': 'end' }, shortLabel),
       svgEl('rect', {
         class: 'chart-bar',
         'data-zone': r.status,
         x: pad.left,
         y: y + 5,
         width: bw.toFixed(1),
-        height: 14,
-        rx: 3,
-      }, svgEl('title', {}, `${r.key}: P75 ${splunk.formatMsOrSec(r.p75)} · ${r.count} events (${r.percent.toFixed(1)}%)`)),
+        height: 16,
+        rx: 4,
+      }),
       svgEl('text', {
         class: 'chart-label-val',
-        x: (pad.left + bw + 6).toFixed(1),
-        y: y + 16,
-      }, `${splunk.formatMsOrSec(r.p75)} (${r.percent.toFixed(0)}%)`),
-    );
+        x: (W - 4).toFixed(1),
+        y: y + 17,
+        'text-anchor': 'end',
+      }, `${splunk.formatMsOrSec(r.p75)} · ${r.percent.toFixed(0)}%`));
+    rowGroup.addEventListener('mouseenter', () => { hoverStrip.textContent = detailTxt; });
+    rowGroup.addEventListener('focus', () => { hoverStrip.textContent = detailTxt; });
+    svg.append(rowGroup);
   });
 
-  return section(title, svg);
+  const goodX = xOf(splunk.LCP_GOOD_MS);
+  const poorX = xOf(splunk.LCP_POOR_MS);
+  svg.append(
+    svgEl('line', { class: 'chart-axis', x1: pad.left, y1: pad.top - 2, x2: pad.left, y2: H - pad.bottom }),
+    svgEl('line', { class: 'chart-ref', 'data-zone': 'good', x1: goodX.toFixed(1), y1: pad.top - 4, x2: goodX.toFixed(1), y2: H - pad.bottom }),
+    svgEl('text', { class: 'chart-label-ref', 'data-zone': 'good', x: goodX.toFixed(1), y: pad.top - 9, 'text-anchor': 'middle' }, '2.5s'),
+    svgEl('line', { class: 'chart-ref', 'data-zone': 'poor', x1: poorX.toFixed(1), y1: pad.top - 4, x2: poorX.toFixed(1), y2: H - pad.bottom }),
+    svgEl('text', { class: 'chart-label-ref', 'data-zone': 'poor', x: poorX.toFixed(1), y: pad.top - 9, 'text-anchor': 'middle' }, '4.0s'),
+    svgEl('text', { class: 'chart-label', x: pad.left, y: H - 6, 'text-anchor': 'start' }, '0'),
+    svgEl('text', { class: 'chart-label', x: (pad.left + plotW).toFixed(1), y: H - 6, 'text-anchor': 'end' }, splunk.formatMsOrSec(xMax)),
+    svgEl('text', { class: 'chart-label', x: (W - 4).toFixed(1), y: pad.top - 9, 'text-anchor': 'end' }, 'P75 · Share'),
+  );
+  svg.addEventListener('mouseleave', () => { hoverStrip.textContent = defaultPreview; });
+
+  return section(title, h('div', { class: 'splunk-chart-wrap' }, svg, hoverStrip));
 }
 
-function breakdownTable(rows, firstColLabel, { showElementMeta = false, limit = 30 } = {}) {
+function breakdownTable(rows, firstColLabel, { showElementMeta = false, limit = 50 } = {}) {
   if (!rows.length) return h('p', { class: 'note', text: 'No data in this breakdown.' });
-  return h('div', { class: 'table-scroll' }, h('table', { class: 'data' },
-    h('thead', {}, h('tr', {},
-      h('th', { scope: 'col', text: firstColLabel }),
-      showElementMeta ? h('th', { scope: 'col', text: 'Type' }) : null,
-      h('th', { scope: 'col', class: 'num', text: 'Count' }),
-      h('th', { scope: 'col', class: 'num', text: 'Share %' }),
-      h('th', { scope: 'col', class: 'num', text: 'P50 LCP' }),
-      h('th', { scope: 'col', class: 'num', text: 'P75 LCP' }),
-      h('th', { scope: 'col', class: 'num', text: 'P95 LCP' }),
-      h('th', { scope: 'col', class: 'num', text: 'Good %' }),
-      h('th', { scope: 'col', text: 'Status' }))),
-    h('tbody', {}, rows.slice(0, limit).map((r) => h('tr', {},
+  let sortKey = 'count';
+  let sortDir = 'descending';
+  let query = '';
+
+  const tbody = h('tbody');
+  const countNote = h('span', { class: 'note' });
+  const headers = new Map();
+
+  const sortCol = (key, label, isNum = true) => {
+    const th = h('th', { scope: 'col', class: isNum ? 'num' : null },
+      h('button', {
+        type: 'button',
+        class: 'breakdown-sort',
+        title: `Sort by ${label}`,
+        on: {
+          click: () => {
+            if (sortKey === key) sortDir = sortDir === 'descending' ? 'ascending' : 'descending';
+            else {
+              sortKey = key;
+              sortDir = isNum ? 'descending' : 'ascending';
+            }
+            renderBody();
+          },
+        },
+      }, label, h('span', { class: 'sort-icon', 'aria-hidden': 'true' })));
+    headers.set(key, th);
+    return th;
+  };
+
+  const renderBody = () => {
+    const q = query.trim().toLowerCase();
+    const filtered = q
+      ? rows.filter((r) => r.key.toLowerCase().includes(q) || (r.extra?.type && r.extra.type.toLowerCase().includes(q)))
+      : rows;
+    const dir = sortDir === 'ascending' ? 1 : -1;
+    const sorted = [...filtered].sort((a, b) => {
+      if (sortKey === 'key') return dir * a.key.localeCompare(b.key);
+      const av = a[sortKey];
+      const bv = b[sortKey];
+      if (av == null && bv == null) return 0;
+      if (av == null) return 1;
+      if (bv == null) return -1;
+      return dir * (av - bv) || b.count - a.count;
+    });
+    for (const [k, th] of headers) {
+      if (k === sortKey) th.setAttribute('aria-sort', sortDir);
+      else th.removeAttribute('aria-sort');
+    }
+    const shown = sorted.slice(0, limit);
+    countNote.textContent = filtered.length > shown.length
+      ? `Showing top ${shown.length} of ${splunk.formatCount(filtered.length)}`
+      : `${splunk.formatCount(filtered.length)} item${filtered.length === 1 ? '' : 's'}`;
+    if (!shown.length) {
+      fill(tbody, h('tr', {}, h('td', { colspan: showElementMeta ? 9 : 8, class: 'note', text: 'No matching rows.' })));
+      return;
+    }
+    fill(tbody, shown.map((r) => h('tr', {},
       h('th', { scope: 'row', class: showElementMeta ? 'splunk-el' : null }, showElementMeta ? mono(r.key) : r.key),
       showElementMeta ? h('td', { text: `${r.extra?.type ?? '—'}${r.extra?.sectionOne === false ? ' (below fold)' : ''}` }) : null,
-      h('td', { class: 'num', text: String(r.count) }),
+      h('td', { class: 'num', text: splunk.formatCount(r.count) }),
       h('td', { class: 'num', text: `${r.percent.toFixed(1)}%` }),
       h('td', { class: 'num', text: splunk.formatMsOrSec(r.p50) }),
       h('td', { class: 'num', text: splunk.formatMsOrSec(r.p75) }),
       h('td', { class: 'num', text: splunk.formatMsOrSec(r.p95) }),
       h('td', { class: 'num', text: r.goodPct != null ? `${r.goodPct.toFixed(0)}%` : '—' }),
-      h('td', {}, cwvBadge(r.status)))))));
+      h('td', {}, cwvBadge(r.status)))));
+  };
+
+  let controls = null;
+  if (rows.length > 6) {
+    const search = h('input', {
+      type: 'search',
+      placeholder: `Filter ${firstColLabel.toLowerCase()}…`,
+      'aria-label': `Filter ${firstColLabel}`,
+      autocomplete: 'off',
+      spellcheck: 'false',
+    });
+    search.addEventListener('input', () => {
+      query = search.value;
+      renderBody();
+    });
+    controls = h('div', { class: 'breakdown-controls' }, search, countNote);
+  }
+
+  renderBody();
+  return h('div', {},
+    controls,
+    h('div', { class: 'table-scroll' }, h('table', { class: 'data' },
+      h('thead', {}, h('tr', {},
+        sortCol('key', firstColLabel, false),
+        showElementMeta ? h('th', { scope: 'col', text: 'Type' }) : null,
+        sortCol('count', 'Count'),
+        sortCol('percent', 'Share %'),
+        sortCol('p50', 'P50 LCP'),
+        sortCol('p75', 'P75 LCP'),
+        sortCol('p95', 'P95 LCP'),
+        sortCol('goodPct', 'Good %'),
+        h('th', { scope: 'col', text: 'Status' }))),
+      tbody)));
 }
 
 function breakdownsSection(rep, analysis) {
@@ -2130,8 +2567,64 @@ function breakdownsSection(rep, analysis) {
 
 function slowestEventsSection(analysis) {
   if (!analysis.slowest.length) return null;
+  let openIdx = -1;
+  const tbody = h('tbody');
+  const renderRows = () => {
+    const out = [];
+    analysis.slowest.forEach((ev, idx) => {
+      const isOpen = openIdx === idx;
+      const flags = [];
+      if (ev.lcp != null && ev.lcp >= 30_000) flags.push(badge('bg tab?', 'warn', 'LCP ≥ 30 s — likely background-opened tab or prerender'));
+      if (ev.bot) flags.push(badge(ev.bot, 'warn'));
+      if (ev.lcpSectionOne === false) flags.push(badge('below fold', 'neutral'));
+      for (const m of ev.manifests) flags.push(badge(m.label, 'neutral'));
+      const tr = h('tr', {
+        class: ['slow-row', isOpen && 'is-selected'],
+        tabindex: '0',
+        'aria-expanded': isOpen ? 'true' : 'false',
+        on: {
+          click: (e) => {
+            if (e.target.closest('a, button') || window.getSelection()?.toString()) return;
+            openIdx = isOpen ? -1 : idx;
+            renderRows();
+          },
+          keydown: (e) => {
+            if (e.key !== 'Enter' && e.key !== ' ') return;
+            e.preventDefault();
+            openIdx = isOpen ? -1 : idx;
+            renderRows();
+          },
+        },
+      },
+      h('td', { text: ev.timestamp != null ? core.formatDateTime(ev.timestamp) : '—' }),
+      h('td', { class: 'num', text: splunk.formatMsOrSec(ev.lcp) }),
+      h('td', { class: 'num', text: ev.cls != null ? ev.cls.toFixed(3) : '—' }),
+      h('td', { text: ev.windowWidth && ev.windowHeight ? `${ev.device} (${ev.windowWidth}×${ev.windowHeight})` : ev.device }),
+      h('td', { text: ev.country.toUpperCase() }),
+      h('td', { class: 'num', text: ev.downlink != null ? `${ev.downlink} Mbps` : '—' }),
+      h('td', { class: 'splunk-el' }, mono(ev.lcpEl)),
+      h('td', {}, flags.length ? h('div', { class: 'badges' }, flags) : '—'));
+      out.push(tr);
+      if (isOpen) {
+        const clues = splunk.eventDriverClues(ev);
+        const refererHref = ev.referer ? core.safeExternalUrl(ev.referer) : null;
+        const foldText = ev.lcpSectionOne === true ? 'Section 1 (above fold)' : ev.lcpSectionOne === false ? 'Below Section 1 (off-fold)' : 'Unknown';
+        out.push(h('tr', { class: 'slow-detail-row' },
+          h('td', { colspan: 8, class: 'slow-detail-cell' },
+            h('div', { class: 'event-inspector' },
+              clues.length ? h('div', { class: 'badges' }, clues.map((c) => badge(c, 'warn'))) : null,
+              h('dl', { class: 'kv' },
+                kv('Element Type & Fold', `${ev.lcpElType ?? '—'} · ${foldText}`),
+                kv('OS & Browser', [ev.os !== 'unknown' ? ev.os : null, ev.chromeVer ? `Chrome ${ev.chromeVer}` : null].filter(Boolean).join(' · ') || '—'),
+                ev.referer ? kv('Referer', refererHref ? extLink(refererHref, ev.referer, 'break', { newTab: true }) : h('span', { class: 'break', text: ev.referer })) : null,
+                ev.userAgent ? kv('User-Agent', h('span', { class: 'mono break', text: ev.userAgent })) : null)))));
+      }
+    });
+    fill(tbody, out);
+  };
+  renderRows();
   return section('Slowest events (tail inspection)',
-    h('p', { class: 'note', text: `Top ${analysis.slowest.length} slowest loads in the filtered dataset.` }),
+    h('p', { class: 'note', text: `Top ${analysis.slowest.length} slowest loads in the filtered dataset. Click any row to inspect clues, referer, and User-Agent.` }),
     h('div', { class: 'table-scroll' }, h('table', { class: 'data compact' },
       h('thead', {}, h('tr', {},
         h('th', { scope: 'col', text: 'Time (local)' }),
@@ -2142,21 +2635,7 @@ function slowestEventsSection(analysis) {
         h('th', { scope: 'col', class: 'num', text: 'Downlink' }),
         h('th', { scope: 'col', text: 'LCP Element' }),
         h('th', { scope: 'col', text: 'Flags / Manifest' }))),
-      h('tbody', {}, analysis.slowest.map((ev) => {
-        const flags = [];
-        if (ev.bot) flags.push(badge(ev.bot, 'warn'));
-        if (ev.lcpSectionOne === false) flags.push(badge('below fold', 'neutral'));
-        for (const m of ev.manifests) flags.push(badge(m.label, 'neutral'));
-        return h('tr', {},
-          h('td', { text: ev.timestamp != null ? core.formatDateTime(ev.timestamp) : '—' }),
-          h('td', { class: 'num', text: splunk.formatMsOrSec(ev.lcp) }),
-          h('td', { class: 'num', text: ev.cls != null ? ev.cls.toFixed(3) : '—' }),
-          h('td', { text: ev.windowWidth && ev.windowHeight ? `${ev.device} (${ev.windowWidth}×${ev.windowHeight})` : ev.device }),
-          h('td', { text: ev.country.toUpperCase() }),
-          h('td', { class: 'num', text: ev.downlink != null ? `${ev.downlink} Mbps` : '—' }),
-          h('td', { class: 'splunk-el' }, mono(ev.lcpEl)),
-          h('td', {}, flags.length ? h('div', { class: 'badges' }, flags) : '—'));
-      })))));
+      tbody)));
 }
 
 // ---------------------------------------------------------------- file upload & drag-drop

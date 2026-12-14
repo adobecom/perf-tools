@@ -266,7 +266,7 @@ describe('history dashboard in a real browser', { skip }, () => {
     assert.equal(await page.$eval('a.run-link[aria-current="true"]', (a) => a.dataset.run), '41631000001-1');
     const smokeRow = await text(page, 'tr.run-row.is-selected');
     assert.match(smokeRow, /1-pair smoke/);
-    assert.match(smokeRow, /1\/1/);
+    assert.equal(await page.locator('#history-body td.num').count(), 0, 'numeric metric cells stay in run details');
     const detail = await text(page, '#detail');
     assert.match(detail, /Smoke: one pair; no conclusion/);
     assert.match(detail, /1\/1 pair/);
@@ -444,11 +444,10 @@ describe('history dashboard in a real browser', { skip }, () => {
     assert.equal(await page.locator('#detail svg').count(), 0);
     assert.doesNotMatch(await text(page, '#detail'), /Interaction scenario|INP/);
 
-    // A list containing an INP run gets the column (other rows show a dash); the run's detail gets the row and scenario.
+    // A list containing an INP run keeps the sidebar uncluttered; the run's detail gets the INP row, pairs column and scenario.
     await open(page, 'inp', `?run=${INP_RUN}`);
-    assert.match(await text(page, '#history-body thead'), /Δ INP/);
-    assert.match(await text(page, `#history-body tr.run-row:has(a[data-run="${INP_RUN}"])`), /−310 ms/);
-    assert.match(await text(page, '#history-body tr.run-row:has(a[data-run="41700000001-1"])'), /—$/);
+    assert.doesNotMatch(await text(page, '#history-body thead'), /INP/);
+    assert.equal(await page.locator('#history-body td.num').count(), 0);
     assert.deepEqual(await page.$$eval('#detail table.medians tbody .metric-short', (e) => e.map((x) => x.textContent)), ['Perf', 'FCP', 'LCP', 'SI', 'TBT', 'CLS', 'INP']);
     assert.match(await text(page, '#detail table.medians tbody tr:nth-child(7)'), /610 ms300 ms−310 ms/);
     assert.equal(await page.$eval('#detail table.medians tbody tr:nth-child(7)', (tr) => tr.dataset.verdict), 'better');
@@ -709,7 +708,8 @@ describe('history dashboard in a real browser', { skip }, () => {
     await page.click('#splunk-upload-btn');
     await page.waitForSelector('#detail h2:has-text("Splunk pageperf Explorer")');
     assert.ok(await page.locator('#detail table tbody tr').count() >= 10);
-    assert.match(await text(page, '#detail table tbody tr:has-text("Creative Cloud Plans")'), /Off/);
+    assert.match(await text(page, '#detail table tbody tr:has-text("Creative Cloud Plans")'), /20%/);
+    assert.match(await text(page, '#detail table tbody tr:has-text("Creative Cloud Pro Plans")'), /creativecloud\/pro\/plans\.html.*20%/);
     assert.match(await text(page, '#detail table tbody tr:has-text("Acrobat Plans")'), /20%/);
     assert.match(await text(page, '#detail table tbody tr:has-text("Products Catalog")'), /30%/);
     const acrobat1hHref = await page.locator('#detail table tbody tr', { hasText: 'Acrobat Plans' }).locator('a', { hasText: '1 hour' }).getAttribute('href');
@@ -746,6 +746,31 @@ describe('history dashboard in a real browser', { skip }, () => {
     assert.match(await text(page, '#detail .splunk-filters'), /2 of 2 shown/);
     assert.equal(await page.locator('#detail svg').count(), 6);
     assert.equal(await page.locator('#detail svg[aria-label="LCP P75 and P50 trend line chart"] polyline').count(), 2);
+    assert.equal(await page.getAttribute('.chart-toolbar button:has-text("0–10 s")', 'aria-selected'), 'true');
+    const scatter = page.locator('svg[aria-label="LCP over time scatter plot"]');
+    assert.ok((await scatter.locator('.chart-label').allTextContents()).includes('10s'));
+    for (const [deltaMode, deltaY, maxRatio] of [[0, -4, 1.01], [1, -1, 1.025], [2, -1, 1.115], [0, -1000, 1.115]]) {
+      const ratio = await scatter.evaluate(async (svg, wheel) => {
+        const distance = () => Math.abs(
+          Number(svg.querySelector('.chart-ref[data-zone="good"]').getAttribute('y1'))
+          - Number(svg.querySelector('.chart-ref[data-zone="poor"]').getAttribute('y1')),
+        );
+        const before = distance();
+        const rect = svg.getBoundingClientRect();
+        svg.dispatchEvent(new WheelEvent('wheel', { ...wheel, clientX: rect.left + rect.width / 2, clientY: rect.top + rect.height / 2, cancelable: true }));
+        await new Promise(requestAnimationFrame);
+        return distance() / before;
+      }, { deltaMode, deltaY });
+      assert.ok(ratio > 1 && ratio < maxRatio, `Wheel mode ${deltaMode}: ${ratio}`);
+      await page.click('.chart-tool-btn:has-text("Reset")');
+    }
+    const trendDot = page.locator('.trend-dot').first();
+    await trendDot.hover();
+    const trendPreview = page.locator('section[aria-labelledby="sec-lcp-trend"] .chart-hover-strip');
+    assert.match(await trendPreview.textContent(), /Nov 19, 2026/);
+    assert.match(await trendDot.getAttribute('aria-label'), /Nov 19, 2026/);
+    await trendDot.focus();
+    assert.match(await trendPreview.textContent(), /Nov 19, 2026/);
     assert.match(await text(page, '#detail .splunk-kpis'), /50% \/ 50%/);
     await page.click('.device-radio-btn:has-text("Mobile")');
     assert.equal(await page.getAttribute('.device-radio-btn:has-text("Mobile")', 'aria-checked'), 'true');
@@ -787,13 +812,22 @@ describe('history dashboard in a real browser', { skip }, () => {
     const outlierCsv = `${rawCsv}"2026-11-19T13:50:00.000+0000","${outlierLine.replace(/"/g, '""')}"\n`;
     await page.setInputFiles('#splunk-file', { name: 'acrobat-outlier.csv', mimeType: 'text/csv', buffer: Buffer.from(outlierCsv) });
     await page.waitForSelector('.chart-clipped-badge');
-    assert.match(await text(page, '.chart-clipped-badge'), /1 outlier > \d+s hidden/);
+    assert.match(await text(page, '.chart-clipped-badge'), /1 outlier > 10s hidden/);
     await page.click('.chart-clipped-badge');
     assert.equal(await page.isVisible('.chart-clipped-badge'), false);
     await page.click('.chart-tool-btn:has-text("+")');
     assert.equal(await page.isDisabled('.chart-tool-btn:has-text("Reset")'), false);
     await page.click('.chart-tool-btn:has-text("Reset")');
     await page.waitForSelector('.chart-clipped-badge');
+    assert.equal(await page.getAttribute('.chart-toolbar button:has-text("0–10 s")', 'aria-selected'), 'true');
+    // Verify extreme LCP background-tab insight & expandable slowest-events detail row.
+    assert.match(await text(page, '#detail'), /extreme LCP outlier.*firstHiddenTime/i);
+    await page.locator('.slow-row').first().click();
+    await page.waitForSelector('.slow-detail-row');
+    assert.match(await text(page, '.slow-detail-row'), /background-opened tab/i);
+    // Verify breakdown column sorting works without errors.
+    await page.click('section[aria-labelledby="sec-breakdowns"] button.breakdown-sort:has-text("P75 LCP")');
+    assert.equal(await page.locator('section[aria-labelledby="sec-breakdowns"] th[aria-sort="descending"]').count(), 1);
     await assertSafe(page);
 
     // 2. Drag and drop a non-CSV file directly onto the page -> smooth rejection.

@@ -32,7 +32,10 @@
     <section class="history" aria-labelledby="history-title">
       <div class="history-head">
         <h2 id="history-title">Runs</h2>
-        <p class="history-count" id="history-count" aria-live="polite"></p>
+        <div class="history-head-meta">
+          <p class="history-count" id="history-count" aria-live="polite"></p>
+          <button type="button" class="btn btn-quiet history-clear-btn" id="filter-clear" disabled>Clear filters</button>
+        </div>
       </div>
       <div class="splunk-list" id="splunk-list" hidden></div>
       <form class="filters" id="filters" role="search" aria-label="Filter runs" novalidate>
@@ -63,9 +66,6 @@
           <span class="field-label">To (local date)</span>
           <input type="date" name="to" id="filter-to">
         </label>
-        <div class="field field-actions">
-          <button type="button" class="btn btn-quiet" id="filter-clear" disabled>Clear filters</button>
-        </div>
       </form>
       <div class="history-body" id="history-body"></div>
     </section>

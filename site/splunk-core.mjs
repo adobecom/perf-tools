@@ -591,13 +591,43 @@ const TREND_BUCKET_MS = [
   24 * 60 * 60 * 1000,
 ];
 
-export function buildTrendBuckets(timeline, timeRange, targetBuckets = 16) {
+export function formatBucketSize(bucketMs) {
+  const mins = Math.round(bucketMs / 60000);
+  if (mins >= 1440 && mins % 1440 === 0) {
+    const days = mins / 1440;
+    return days === 1 ? '1 day' : `${days} days`;
+  }
+  if (mins >= 60) {
+    const hrs = (mins / 60).toFixed(1).replace(/\.0$/, '');
+    return `${hrs} hr`;
+  }
+  return `${Math.max(1, mins)} min`;
+}
+
+export function trendGranularityOptions(timeRange) {
+  if (!timeRange || timeRange.max <= timeRange.min) return [];
+  const span = timeRange.max - timeRange.min;
+  return TREND_BUCKET_MS
+    .filter((ms) => {
+      const n = Math.ceil(span / ms);
+      return n >= 2 && n <= 60;
+    })
+    .map((ms) => ({ bucketMs: ms, label: formatBucketSize(ms) }));
+}
+
+export function buildTrendBuckets(timeline, timeRange, targetBucketsOrOpts = 16) {
   if (!Array.isArray(timeline) || timeline.length < 2 || !timeRange || timeRange.max <= timeRange.min) {
     return { bucketMs: 0, buckets: [] };
   }
+  const opts = typeof targetBucketsOrOpts === 'object' && targetBucketsOrOpts !== null
+    ? targetBucketsOrOpts
+    : { targetBuckets: targetBucketsOrOpts };
+  const targetBuckets = Math.max(2, opts.targetBuckets ?? 16);
   const span = timeRange.max - timeRange.min;
-  const minStep = span / Math.max(2, targetBuckets);
-  const bucketMs = TREND_BUCKET_MS.find((s) => s >= minStep) ?? Math.ceil(span / targetBuckets);
+  const minStep = span / targetBuckets;
+  const bucketMs = opts.bucketMs && Number.isFinite(opts.bucketMs) && opts.bucketMs > 0
+    ? opts.bucketMs
+    : (TREND_BUCKET_MS.find((s) => s >= minStep) ?? Math.ceil(span / targetBuckets));
   const startBase = Math.floor(timeRange.min / bucketMs) * bucketMs;
   const groups = new Map();
   for (const pt of timeline) {
@@ -633,6 +663,110 @@ export function buildTrendBuckets(timeline, timeRange, targetBuckets = 16) {
       };
     });
   return { bucketMs, buckets };
+}
+
+function evenlySample(arr, limit) {
+  if (limit <= 0) return [];
+  if (arr.length <= limit) return arr;
+  const out = [];
+  const step = arr.length / limit;
+  for (let i = 0; i < limit; i += 1) out.push(arr[Math.floor(i * step)]);
+  return out;
+}
+
+const ZONE_DRAW_ORDER = { good: 0, ni: 1, poor: 2, none: 0 };
+
+// Stratified proportional sampling across CWV zones so dense exports keep an accurate Good / NI / Poor visual
+// distribution instead of dropping Good events when slow events exceed maxDots.
+export function sampleTimelinePoints(visiblePts, maxDots = 1200, pinnedIndex = null) {
+  const orderForDraw = (a, b) => {
+    const ba = a.bot ? 1 : 0;
+    const bb = b.bot ? 1 : 0;
+    if (ba !== bb) return ba - bb;
+    const za = ZONE_DRAW_ORDER[a.status] ?? 0;
+    const zb = ZONE_DRAW_ORDER[b.status] ?? 0;
+    if (za !== zb) return za - zb;
+    return a.index - b.index;
+  };
+  if (visiblePts.length <= maxDots) {
+    return { points: [...visiblePts].sort(orderForDraw), sampled: false };
+  }
+  const picked = new Set();
+  const out = [];
+  const addPt = (p) => {
+    if (!p || picked.has(p.index)) return;
+    picked.add(p.index);
+    out.push(p);
+  };
+
+  if (pinnedIndex != null) {
+    const pinned = visiblePts.find((p) => p.index === pinnedIndex);
+    addPt(pinned);
+  }
+
+  const bots = [];
+  const good = [];
+  const ni = [];
+  const poor = [];
+  for (const p of visiblePts) {
+    if (picked.has(p.index)) continue;
+    if (p.bot) bots.push(p);
+    else if (p.status === 'good') good.push(p);
+    else if (p.status === 'ni') ni.push(p);
+    else poor.push(p);
+  }
+
+  const botLimit = Math.min(bots.length, Math.max(20, Math.floor(maxDots * 0.12)));
+  for (const p of evenlySample(bots, botLimit)) addPt(p);
+
+  // Preserve the top slowest visible poor outliers so peak spikes stay inspectable.
+  if (poor.length > 0) {
+    const topSlow = [...poor].sort((a, b) => b.lcp - a.lcp).slice(0, Math.min(15, poor.length));
+    for (const p of topSlow) addPt(p);
+  }
+
+  const groups = [
+    good.filter((p) => !picked.has(p.index)),
+    ni.filter((p) => !picked.has(p.index)),
+    poor.filter((p) => !picked.has(p.index)),
+  ];
+  const remaining = Math.max(0, maxDots - out.length);
+  const totalRem = groups.reduce((s, g) => s + g.length, 0);
+  if (remaining > 0 && totalRem > 0) {
+    const minFloor = Math.min(40, Math.floor(remaining / 4));
+    const quotas = groups.map((g) => {
+      if (!g.length) return 0;
+      const prop = Math.round((g.length / totalRem) * remaining);
+      return Math.min(g.length, Math.max(Math.min(g.length, minFloor), prop));
+    });
+    let sumQ = quotas.reduce((s, q) => s + q, 0);
+    // Trim excess from the largest quota if floors pushed sum above remaining.
+    while (sumQ > remaining) {
+      let maxIdx = 0;
+      for (let i = 1; i < quotas.length; i += 1) if (quotas[i] > quotas[maxIdx]) maxIdx = i;
+      if (quotas[maxIdx] <= 0) break;
+      quotas[maxIdx] -= 1;
+      sumQ -= 1;
+    }
+    // Distribute any leftover budget to groups with spare points.
+    while (sumQ < remaining) {
+      let grew = false;
+      for (let i = 0; i < groups.length && sumQ < remaining; i += 1) {
+        if (quotas[i] < groups[i].length) {
+          quotas[i] += 1;
+          sumQ += 1;
+          grew = true;
+        }
+      }
+      if (!grew) break;
+    }
+    groups.forEach((g, i) => {
+      for (const p of evenlySample(g, quotas[i])) addPt(p);
+    });
+  }
+
+  out.sort(orderForDraw);
+  return { points: out, sampled: true };
 }
 
 function buildHistogram(lcpValues) {
@@ -723,6 +857,18 @@ function buildInsights(events, lcpSummary, clsSummary, byElement, byDevice, byNe
     });
   }
 
+  // Extreme LCP outliers (likely background-opened tabs or prerendered pages in Milo)
+  const extremeEvents = events.filter((e) => e.lcp != null && e.lcp >= 30_000);
+  if (extremeEvents.length > 0) {
+    const maxExtreme = Math.max(...extremeEvents.map((e) => e.lcp));
+    const sec1Count = extremeEvents.filter((e) => e.lcpSectionOne === true).length;
+    insights.push({
+      tone: 'warn',
+      title: `${formatCount(extremeEvents.length)} extreme LCP outlier${extremeEvents.length === 1 ? '' : 's'} ≥ 30 s (max ${formatMsOrSec(maxExtreme)})`,
+      detail: `${sec1Count ? `${formatCount(sec1Count)} painted in Section 1. ` : ''}Milo's logWebVitals.js omits CrUX's firstHiddenTime and activationStart guards, so tabs opened in the background (or prerendered) and focused minutes later log idle wait time as LCP.`,
+    });
+  }
+
   // Heavy-tail detection
   const tailGap = (lcpSummary.p95 ?? 0) - (lcpSummary.p75 ?? 0);
   const tailRatio = lcpSummary.p75 ? lcpSummary.p95 / lcpSummary.p75 : 1;
@@ -751,7 +897,7 @@ function buildInsights(events, lcpSummary, clsSummary, byElement, byDevice, byNe
     insights.push({
       tone: 'neutral',
       title: `Text elements drive ${textPct.toFixed(1)}% of LCP events`,
-      detail: `${topEl ? `Top element (${topEl.key}) accounts for ${topEl.percent.toFixed(1)}%. ` : ''}In Milo, text wins LCP either because the hero text is the largest element above the fold, or because hero media painted after logWebVitals.js sent its single beacon (1,000 ms after first LCP).`,
+      detail: `${topEl ? `Top element (${topEl.key}) accounts for ${topEl.percent.toFixed(1)}%. ` : ''}In Milo, text wins LCP either because the hero text is the largest element above the fold, or because hero media painted after logWebVitals.js sent its single beacon from loadDeferred().`,
     });
   }
 
@@ -960,13 +1106,13 @@ export function analyzeSplunk(parsed, filters = EMPTY_SPLUNK_FILTERS) {
     : 'sampled via pageperf-rate metadata';
 
   let trustTone = 'ok';
-  let trustLabel = `Good sample (${realCount} real-user events)`;
+  let trustLabel = `Good sample (${formatCount(realCount)} real-user events)`;
   if (realCount < 30) {
     trustTone = 'warn';
-    trustLabel = `Small sample (${realCount} real-user event${realCount === 1 ? '' : 's'} — directional only)`;
+    trustLabel = `Small sample (${formatCount(realCount)} real-user event${realCount === 1 ? '' : 's'} — directional only)`;
   } else if (realCount < 100) {
     trustTone = 'warn';
-    trustLabel = `Moderate sample (${realCount} real-user events — P75 is directional, P95 is noisy)`;
+    trustLabel = `Moderate sample (${formatCount(realCount)} real-user events — P75 is directional, P95 is noisy)`;
   }
 
   const coverageParts = [
@@ -975,8 +1121,8 @@ export function analyzeSplunk(parsed, filters = EMPTY_SPLUNK_FILTERS) {
   if (botCount) {
     coverageParts.push(
       f.excludeBots
-        ? `${botCount} synthetic/automation event${botCount === 1 ? '' : 's'} excluded (human-only active).`
-        : `${botCount} of ${events.length} rows are synthetic/automation traffic.`,
+        ? `${formatCount(botCount)} synthetic/automation event${botCount === 1 ? '' : 's'} excluded (human-only active).`
+        : `${formatCount(botCount)} of ${formatCount(events.length)} rows are synthetic/automation traffic.`,
     );
   }
   if (parsed.totalRows === 10000) {
@@ -1029,6 +1175,9 @@ export function analyzeSplunk(parsed, filters = EMPTY_SPLUNK_FILTERS) {
 export function eventDriverClues(ev) {
   if (!ev) return [];
   const clues = [];
+  if (ev.lcp != null && ev.lcp >= 30_000) {
+    clues.push('Likely background-opened tab or prerender (Milo logWebVitals.js omits firstHiddenTime / activationStart)');
+  }
   if (ev.downlink != null && ev.downlink < 1.5) clues.push(`Slow connection (downlink ${ev.downlink} Mbps)`);
   if (ev.lcpSectionOne === false) clues.push('Painted below Section 1 (deep link, early scroll, or late banner)');
   if (ev.lcpEl === '(Element Was Replaced / Missing)') clues.push('LCP element replaced/missing during hydration');
@@ -1053,7 +1202,8 @@ export const SPLUNK_TIME_RANGES = Object.freeze([
 ]);
 
 export const FEATURED_ADOBE_PAGES = Object.freeze([
-  { group: 'Plans & Pricing', name: 'Creative Cloud Plans', path: 'www.adobe.com/creativecloud/plans.html', rate: null },
+  { group: 'Plans & Pricing', name: 'Creative Cloud Plans', path: 'www.adobe.com/creativecloud/plans.html', rate: 20 },
+  { group: 'Plans & Pricing', name: 'Creative Cloud Pro Plans', path: 'www.adobe.com/creativecloud/pro/plans.html', rate: 20 },
   { group: 'Plans & Pricing', name: 'Products Catalog', path: 'www.adobe.com/products/catalog.html', rate: 30 },
   { group: 'Plans & Pricing', name: 'Acrobat Plans', path: 'www.adobe.com/acrobat/plans.html', rate: 20 },
   { group: 'Plans & Pricing', name: 'Acrobat Pricing', path: 'www.adobe.com/acrobat/pricing.html', rate: 20 },
@@ -1111,8 +1261,27 @@ export function buildSplunkUrl(pageHostPath, range, opts) {
 
 export function formatMsOrSec(ms) {
   if (ms == null || !Number.isFinite(ms)) return '—';
+  if (ms >= 3_600_000) {
+    const hrs = Math.floor(ms / 3_600_000);
+    const mins = Math.round((ms % 3_600_000) / 60_000);
+    return mins === 60 ? `${hrs + 1}h\u00a00m` : `${hrs}h\u00a0${mins}m`;
+  }
+  if (ms >= 60_000) return `${(ms / 60_000).toFixed(1)}\u00a0min`;
   if (ms >= 1000) return `${(ms / 1000).toFixed(2)}\u00a0s`;
   return `${Math.round(ms)}\u00a0ms`;
+}
+
+export function formatCount(n) {
+  if (n == null || !Number.isFinite(n)) return '—';
+  return Math.round(n).toLocaleString('en-US');
+}
+
+export function formatCompactCount(n) {
+  if (n == null || !Number.isFinite(n)) return '—';
+  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1).replace(/\.0$/, '')}M`;
+  if (n >= 10_000) return `${(n / 1_000).toFixed(0)}k`;
+  if (n >= 1_000) return `${(n / 1_000).toFixed(1).replace(/\.0$/, '')}k`;
+  return String(Math.round(n));
 }
 
 function formatDurationFriendly(ms) {
@@ -1133,6 +1302,8 @@ function formatDurationFriendly(ms) {
 
 const friendlyTimeFormats = new Map();
 const friendlyDateFormats = new Map();
+const shortDateFormats = new Map();
+const weekdayDateFormats = new Map();
 const dayKeyFormats = new Map();
 
 function cachedFormat(cache, key, factory) {
@@ -1155,6 +1326,65 @@ export function formatFriendlyTime(ms, { withTz = false, timeZone } = {}) {
     ...(withTz ? { timeZoneName: 'short' } : {}),
   }));
   return fmt.format(new Date(ms));
+}
+
+export function formatFriendlyDateTime(ms, { withTz = false, withWeekday = false, timeZone } = {}) {
+  if (ms == null || !Number.isFinite(ms)) return '—';
+  const tzKey = timeZone ?? '';
+  const dateFmt = withWeekday
+    ? cachedFormat(weekdayDateFormats, tzKey, () => new Intl.DateTimeFormat('en-US', {
+      ...(timeZone ? { timeZone } : {}),
+      weekday: 'short',
+      month: 'short',
+      day: 'numeric',
+    }))
+    : cachedFormat(friendlyDateFormats, tzKey, () => new Intl.DateTimeFormat('en-US', {
+      ...(timeZone ? { timeZone } : {}),
+      month: 'short',
+      day: 'numeric',
+      year: 'numeric',
+    }));
+  return `${dateFmt.format(new Date(ms))} · ${formatFriendlyTime(ms, { withTz, timeZone })}`;
+}
+
+export function formatAxisTick(ms, spanMs, timeZone) {
+  if (ms == null || !Number.isFinite(ms)) return '';
+  const tzKey = timeZone ?? '';
+  if (spanMs >= 36 * 3600_000) {
+    const fmt = cachedFormat(shortDateFormats, tzKey, () => new Intl.DateTimeFormat('en-US', {
+      ...(timeZone ? { timeZone } : {}),
+      month: 'short',
+      day: 'numeric',
+    }));
+    return fmt.format(new Date(ms));
+  }
+  if (spanMs >= 16 * 3600_000) {
+    const fmt = cachedFormat(shortDateFormats, tzKey, () => new Intl.DateTimeFormat('en-US', {
+      ...(timeZone ? { timeZone } : {}),
+      month: 'short',
+      day: 'numeric',
+    }));
+    return `${fmt.format(new Date(ms))} ${formatFriendlyTime(ms, { timeZone })}`;
+  }
+  return formatFriendlyTime(ms, { timeZone });
+}
+
+export function niceTimeTicks(minMs, maxMs, count = 5) {
+  if (!Number.isFinite(minMs) || !Number.isFinite(maxMs) || maxMs <= minMs) return [];
+  const span = maxMs - minMs;
+  const steps = [
+    60_000, 5 * 60_000, 15 * 60_000, 30 * 60_000,
+    3600_000, 2 * 3600_000, 3 * 3600_000, 6 * 3600_000, 12 * 3600_000,
+    24 * 3600_000, 48 * 3600_000, 72 * 3600_000, 7 * 24 * 3600_000,
+  ];
+  const rough = span / Math.max(2, count);
+  const step = steps.find((s) => s >= rough) ?? Math.ceil(rough);
+  const ticks = [];
+  const first = Math.ceil(minMs / step) * step;
+  for (let t = first; t <= maxMs; t += step) {
+    if (t - minMs >= span * 0.08 && maxMs - t >= span * 0.08) ticks.push(t);
+  }
+  return ticks;
 }
 
 export function formatFriendlyRange(minMs, maxMs, timeZone) {
