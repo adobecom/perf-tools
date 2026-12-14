@@ -708,6 +708,7 @@ describe('history dashboard in a real browser', { skip }, () => {
     await page.click('#splunk-upload-btn');
     await page.waitForSelector('#detail h2:has-text("Splunk pageperf Explorer")');
     assert.ok(await page.locator('#detail table tbody tr').count() >= 10);
+    assert.match(await text(page, '#detail table tbody tr:has-text("www.adobe.com/pricing.html")'), /Pricing.*20%/);
     assert.match(await text(page, '#detail table tbody tr:has-text("Creative Cloud Plans")'), /20%/);
     assert.match(await text(page, '#detail table tbody tr:has-text("Creative Cloud Pro Plans")'), /creativecloud\/pro\/plans\.html.*20%/);
     assert.match(await text(page, '#detail table tbody tr:has-text("Acrobat Plans")'), /20%/);

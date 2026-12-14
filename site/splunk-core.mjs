@@ -1202,6 +1202,7 @@ export const SPLUNK_TIME_RANGES = Object.freeze([
 ]);
 
 export const FEATURED_ADOBE_PAGES = Object.freeze([
+  { group: 'Plans & Pricing', name: 'Pricing', path: 'www.adobe.com/pricing.html', rate: 20 },
   { group: 'Plans & Pricing', name: 'Creative Cloud Plans', path: 'www.adobe.com/creativecloud/plans.html', rate: 20 },
   { group: 'Plans & Pricing', name: 'Creative Cloud Pro Plans', path: 'www.adobe.com/creativecloud/pro/plans.html', rate: 20 },
   { group: 'Plans & Pricing', name: 'Products Catalog', path: 'www.adobe.com/products/catalog.html', rate: 30 },
