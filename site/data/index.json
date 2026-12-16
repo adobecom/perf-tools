@@ -1,7 +1,72 @@
 {
   "schema": "perf-ab/history-v1",
-  "updatedAt": "2026-12-16T15:17:05.206Z",
+  "updatedAt": "2026-12-16T15:17:34.767Z",
   "runs": [
+    {
+      "id": "49829832903-1",
+      "name": null,
+      "config": null,
+      "createdAt": "2026-12-16T15:13:53.000Z",
+      "finishedAt": "2026-12-16T15:17:19.000Z",
+      "status": "ok",
+      "conclusion": "success",
+      "url": "https://www.adobe.com/de/creativecloud/plans.html",
+      "profileKey": "lh13.6.0-mobile-devtools-rtt150-tput1638.4-lat562.5-down1474.56-up675-cpu4-412x823@1.75-mobile",
+      "profile": {
+        "name": "Lighthouse mobile, DevTools throttling (Slow 4G, Moto G Power)",
+        "lighthouseVersion": "13.6.0",
+        "chromeVersion": null,
+        "formFactor": "mobile",
+        "throttlingMethod": "devtools",
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.56,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4,
+        "maxWaitForLoad": null,
+        "width": 412,
+        "height": 823,
+        "deviceScaleFactor": 1.75
+      },
+      "egress": {
+        "country": "US",
+        "verified": true,
+        "documentGeo": "US"
+      },
+      "samples": {
+        "requested": 5,
+        "before": 5,
+        "after": 5,
+        "pairs": 5,
+        "rejected": 0
+      },
+      "medians": {
+        "before": {
+          "FCP": 7162.058,
+          "LCP": 16751.413,
+          "SI": 11254,
+          "CLS": 0.01100262534736851
+        },
+        "after": {
+          "FCP": 6621.489,
+          "LCP": 16219.368,
+          "SI": 10846,
+          "CLS": 0.01100262534736851
+        },
+        "delta": {
+          "FCP": -787.7960000000003,
+          "LCP": -868.5310000000009,
+          "SI": -775,
+          "CLS": 0
+        }
+      },
+      "github": {
+        "runUrl": "https://github.com/adobecom/perf-tools/actions/runs/49829832903/attempts/1",
+        "sha": "ceac52f800b4a7dbf78a24be46005dce343e1271"
+      },
+      "detailPath": "data/runs/49829832903-1.json"
+    },
     {
       "id": "49829832792-1",
       "name": null,
@@ -72,6 +137,71 @@
         "sha": "ceac52f800b4a7dbf78a24be46005dce343e1271"
       },
       "detailPath": "data/runs/49829832792-1.json"
+    },
+    {
+      "id": "49829832663-1",
+      "name": null,
+      "config": null,
+      "createdAt": "2026-12-16T15:13:53.000Z",
+      "finishedAt": "2026-12-16T15:17:11.000Z",
+      "status": "ok",
+      "conclusion": "success",
+      "url": "https://www.adobe.com/de/creativecloud/plans.html",
+      "profileKey": "lh13.6.0-mobile-devtools-rtt150-tput1638.4-lat562.5-down1474.56-up675-cpu4-412x823@1.75-mobile",
+      "profile": {
+        "name": "Lighthouse mobile, DevTools throttling (Slow 4G, Moto G Power)",
+        "lighthouseVersion": "13.6.0",
+        "chromeVersion": null,
+        "formFactor": "mobile",
+        "throttlingMethod": "devtools",
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.56,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4,
+        "maxWaitForLoad": null,
+        "width": 412,
+        "height": 823,
+        "deviceScaleFactor": 1.75
+      },
+      "egress": {
+        "country": "US",
+        "verified": true,
+        "documentGeo": "US"
+      },
+      "samples": {
+        "requested": 5,
+        "before": 5,
+        "after": 5,
+        "pairs": 5,
+        "rejected": 0
+      },
+      "medians": {
+        "before": {
+          "FCP": 7879.45,
+          "LCP": 17828.585,
+          "SI": 12170,
+          "CLS": 0.01100262534736851
+        },
+        "after": {
+          "FCP": 6297.211,
+          "LCP": 16272.755,
+          "SI": 10551,
+          "CLS": 0.01100262534736851
+        },
+        "delta": {
+          "FCP": -1582.2389999999996,
+          "LCP": -1681.8719999999994,
+          "SI": -1619,
+          "CLS": 0
+        }
+      },
+      "github": {
+        "runUrl": "https://github.com/adobecom/perf-tools/actions/runs/49829832663/attempts/1",
+        "sha": "ceac52f800b4a7dbf78a24be46005dce343e1271"
+      },
+      "detailPath": "data/runs/49829832663-1.json"
     },
     {
       "id": "49267928009-1",
